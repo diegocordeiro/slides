@@ -46,7 +46,7 @@ public class DeckActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN | WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         if (getSharedPreferences("seguranca", MODE_PRIVATE).getBoolean("bloquear_capturas", true))
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-        u = getResources().getDisplayMetrics().widthPixels / 1920f;
+        u = CastActivity.scaleFor(this);
 
         final String url = getIntent().getStringExtra(EXTRA_URL);
         String title = getIntent().getStringExtra(EXTRA_TITLE);

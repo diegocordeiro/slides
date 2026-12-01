@@ -84,6 +84,25 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         get { defaults.string(forKey: "ip") ?? "" }
         set { defaults.set(newValue, forKey: "ip") }
     }
+    /// Nome do aparelho escolhido (TV, Galaxy Z Fold…); vazio = automático
+    private var chosenDevice: String {
+        get { defaults.string(forKey: "aparelho") ?? "" }
+        set { defaults.set(newValue, forKey: "aparelho") }
+    }
+    /// Tamanho do texto quando um celular/tablet é o monitor estendido (mac, maior, espaco, nativo)
+    private var textSize: String {
+        get { defaults.string(forKey: "texto") ?? "mac" }
+        set { defaults.set(newValue, forKey: "texto") }
+    }
+    private var target: [String] {
+        if !manualIP.isEmpty { return [manualIP] }
+        if !chosenDevice.isEmpty { return ["--aparelho", chosenDevice] }
+        return []
+    }
+    /// Aparelhos com o Diego Cast aberto na rede: (ip, nome, tamanho, tipo)
+    private var devices: [(ip: String, name: String, size: String, kind: String)] = []
+    private var devicesAt: Date?
+    private var devicesLoading = false
     private var running: Bool { proc?.isRunning ?? false }
 
     // MARK: ciclo de vida
@@ -116,7 +135,50 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.button?.title = (running && procKind == "projetar") ? " Ao vivo" : ""
     }
 
-    func menuNeedsUpdate(_ menu: NSMenu) { loadLessons(force: false); rebuild(menu) }
+    func menuNeedsUpdate(_ menu: NSMenu) { loadLessons(force: false); loadDevices(force: false); rebuild(menu) }
+
+    // MARK: aparelhos na rede
+
+    private func loadDevices(force: Bool) {
+        if devicesLoading { return }
+        if !force, let t = devicesAt, Date().timeIntervalSince(t) < 20 { return }
+        devicesLoading = true
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/bash")
+        p.arguments = [res + "/projetar.sh", "--listar"]
+        p.currentDirectoryURL = URL(fileURLWithPath: res)
+        var env = ProcessInfo.processInfo.environment
+        env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:" + (env["PATH"] ?? "")
+        p.environment = env
+        p.standardInput = FileHandle.nullDevice
+        let pipe = Pipe()
+        p.standardOutput = pipe
+        p.standardError = FileHandle.nullDevice
+        p.terminationHandler = { [weak self] _ in
+            let out = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            DispatchQueue.main.async { self?.devicesLoaded(out) }
+        }
+        do { try p.run() } catch { devicesLoading = false }
+    }
+
+    private func devicesLoaded(_ out: String) {
+        devicesLoading = false
+        devicesAt = Date()
+        devices = out.split(separator: "\n").compactMap { line -> (ip: String, name: String, size: String, kind: String)? in
+            let f = line.split(separator: "|", omittingEmptySubsequences: false).map(String.init)
+            guard f.count >= 2, f[0].contains(".") else { return nil }
+            return (ip: f[0], name: f[1], size: f.count > 2 ? f[2] : "", kind: f.count > 3 ? f[3] : "tv")
+        }.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
+        if let m = statusItem.menu, m.highlightedItem == nil { rebuild(m) }
+    }
+
+    @objc private func reloadDevices() { loadDevices(force: true) }
+
+    @objc private func chooseDevice(_ it: NSMenuItem) {
+        chosenDevice = (it.representedObject as? String) ?? ""
+        manualIP = ""
+        restartIfRunning()
+    }
 
     // MARK: aulas do site
 
@@ -166,7 +228,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/bash")
         var args = [res + "/projetar.sh"]
-        if !manualIP.isEmpty { args.append(manualIP) }
+        args += target
         args += ["--abrir", a.url, "--titulo", a.titulo]
         p.arguments = args
         p.currentDirectoryURL = URL(fileURLWithPath: res)
@@ -292,8 +354,47 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let q = NSMenuItem(title: "Qualidade", action: nil, keyEquivalent: "")
         q.submenu = qMenu
         m.addItem(q)
+        let tMenu = NSMenu()
+        let ts: [(String, String)] = [("mac", "Igual ao Mac (recomendado)"), ("maior", "Maior"),
+                                      ("espaco", "Mais espaço"), ("nativo", "Nativo · pixel a pixel, letra menor")]
+        for (k, t) in ts { _ = add(tMenu, t, #selector(setTextSize(_:)), on: textSize == k, obj: k) }
+        tMenu.addItem(.separator())
+        let tInfo = NSMenuItem(title: "Vale para celular/tablet como monitor estendido", action: nil, keyEquivalent: "")
+        tInfo.isEnabled = false
+        tMenu.addItem(tInfo)
+        let tItem = NSMenuItem(title: "Tamanho do texto no celular", action: nil, keyEquivalent: "")
+        tItem.submenu = tMenu
+        m.addItem(tItem)
         _ = add(m, "Passar slides pelo controle do Fire TV", #selector(toggleControl), on: remoteControl)
-        _ = add(m, manualIP.isEmpty ? "TV: encontrar automaticamente…" : "TV: \(manualIP)…", #selector(setIP))
+        let dMenu = NSMenu()
+        dMenu.autoenablesItems = false
+        _ = add(dMenu, "Automático (a TV, ou o último usado)", #selector(chooseDevice(_:)),
+                on: manualIP.isEmpty && chosenDevice.isEmpty, obj: "")
+        dMenu.addItem(.separator())
+        if devices.isEmpty {
+            let it = NSMenuItem(title: devicesLoading ? "Procurando na rede…" : "Nenhum aparelho com o Diego Cast aberto",
+                                action: nil, keyEquivalent: "")
+            it.isEnabled = false
+            dMenu.addItem(it)
+        }
+        for d in devices {
+            let kind = d.kind == "toque" ? "celular/tablet" : "TV"
+            let size = d.size.isEmpty ? "" : " · " + d.size.replacingOccurrences(of: "x", with: "×")
+            let it = add(dMenu, "\(d.name)  ·  \(kind)\(size)", #selector(chooseDevice(_:)),
+                         on: manualIP.isEmpty && chosenDevice == d.name, obj: d.name)
+            it.image = NSImage(systemSymbolName: d.kind == "toque" ? "ipad.landscape" : "tv", accessibilityDescription: nil)
+        }
+        if !chosenDevice.isEmpty && !devices.contains(where: { $0.name == chosenDevice }) {
+            _ = add(dMenu, "\(chosenDevice) (não está na rede agora)", #selector(chooseDevice(_:)), on: manualIP.isEmpty, obj: chosenDevice)
+        }
+        dMenu.addItem(.separator())
+        _ = add(dMenu, "Procurar de novo", #selector(reloadDevices))
+        _ = add(dMenu, manualIP.isEmpty ? "Usar um IP…" : "IP fixo: \(manualIP)…", #selector(setIP), on: !manualIP.isEmpty)
+        let dTitle = !manualIP.isEmpty ? manualIP : (chosenDevice.isEmpty ? "automático" : chosenDevice)
+        let dItem = NSMenuItem(title: "Projetar em: \(dTitle)", action: nil, keyEquivalent: "")
+        dItem.image = NSImage(systemSymbolName: "rectangle.on.rectangle", accessibilityDescription: nil)
+        dItem.submenu = dMenu
+        m.addItem(dItem)
         m.addItem(.separator())
 
         let sec = NSMenu()
@@ -346,8 +447,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func pair() {
         let a = NSAlert()
-        a.messageText = "Parear com a TV"
-        a.informativeText = "Na TV, abra o Diego Cast e escolha “Parear um Mac”. Digite o código de 20 caracteres que aparece (os traços são opcionais). Ele fica guardado no Chaveiro deste Mac."
+        a.messageText = chosenDevice.isEmpty ? "Parear com a TV" : "Parear com \(chosenDevice)"
+        a.informativeText = "No aparelho (TV ou celular), abra o Diego Cast e escolha “Parear um Mac”. Para outro aparelho, escolha-o antes em “Projetar em”. Digite o código de 20 caracteres que aparece (os traços são opcionais). Ele fica guardado no Chaveiro deste Mac."
         let f = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
         f.placeholderString = "XXXX-XXXX-XXXX-XXXX-XXXX"
         a.accessoryView = f
@@ -359,7 +460,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let code = f.stringValue.trimmingCharacters(in: .whitespaces)
         guard !code.isEmpty else { return }
         var args = [res + "/projetar.sh", "--parear"]
-        if !manualIP.isEmpty { args.append(manualIP) }
+        args += target
         status = "Pareando com a TV…"
         launch(kind: "parear", args: args, input: code + "\n")   // código pela entrada padrão, nunca na linha de comando
     }
@@ -370,7 +471,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func disableADB() {
         var args = [res + "/projetar.sh", "--desligar-adb"]
-        if !manualIP.isEmpty { args.append(manualIP) }
+        args += target
         status = "Desligando o ADB da TV…"
         launch(kind: "adb", args: args)
     }
@@ -378,7 +479,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func isPaired() -> Bool {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/security")
-        p.arguments = ["find-generic-password", "-s", "DiegoCast", "-a", "tv"]
+        p.arguments = ["find-generic-password", "-s", "DiegoCast"]
         p.standardOutput = FileHandle.nullDevice
         p.standardError = FileHandle.nullDevice
         do { try p.run(); p.waitUntilExit(); return p.terminationStatus == 0 } catch { return false }
@@ -388,6 +489,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         userStopped = true
         status = "Parando…"
         stopProcess()
+    }
+
+    @objc private func setTextSize(_ s: NSMenuItem) {
+        textSize = (s.representedObject as? String) ?? "mac"
+        if currentMode == 2 { restartIfRunning() }
     }
 
     @objc private func setQuality(_ s: NSMenuItem) {
@@ -420,7 +526,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func installTV() {
         var args = [res + "/instalar-cast.sh"]
-        if !manualIP.isEmpty { args.append(manualIP) }
+        args += target
         status = "Instalando o app na TV…"
         launch(kind: "instalar", args: args)
     }
@@ -492,8 +598,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         lastMode = mode; lastExtra = extra
         var args = [res + "/projetar.sh"]
-        if !manualIP.isEmpty && extra.isEmpty { args.append(manualIP) }
-        args += ["--tela", String(mode), "--qualidade", quality]
+        if extra.isEmpty { args += target }
+        args += ["--tela", String(mode), "--qualidade", quality, "--texto", textSize]
         if !remoteControl { args.append("--sem-controle") }
         args += extra
         currentMode = mode
@@ -597,6 +703,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             } else if line.hasPrefix("✘") {
                 lastError = String(line.dropFirst()).trimmingCharacters(in: .whitespaces)
                     .replacingOccurrences(of: "./projetar.sh --parear", with: "menu Segurança → Parear com a TV…")
+            } else if line.hasPrefix("AVISO_RETINA") {
+                detail = "O macOS não ativou o modo Retina na tela virtual (veja o registro)"
+            } else if line.hasPrefix("Retina:") {
+                detail = line
             } else if line.hasPrefix("AVISO_ACESSIBILIDADE") {
                 detail = "Libere o Diego Cast em Acessibilidade para passar slides pelo controle"
             } else if line.contains("bloqueou a Gravação de Tela") || line.contains("SEM_PERMISSAO") {

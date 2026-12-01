@@ -33,10 +33,107 @@ func fail(_ msg: String, _ code: Int32) -> Never {
 let host = arg("--host", "")
 let port = UInt16(arg("--port", "7000")) ?? 7000
 let displayN = Int(arg("--display", "1")) ?? 1
-let W = Int(arg("--width", "1920")) ?? 1920
-let H = Int(arg("--height", "1080")) ?? 1080
+var W = Int(arg("--width", "1920")) ?? 1920
+var H = Int(arg("--height", "1080")) ?? 1080
+/// Celular/tablet: tela virtual "Retina" (texto nítido, metade do tamanho em pontos)
+let hiDPI = CommandLine.arguments.contains("--hidpi")
+/// Espelhar num aparelho que não é 16:9: envia na proporção da tela do Mac (sem faixas extras)
+let fitAspect = CommandLine.arguments.contains("--fit-aspect")
+/// Tamanho da tela do aparelho quando a projeção começou ("2184x1968"); se mudar (Fold aberto/fechado), sai com código 9
+let deviceSize = arg("--device-size", "")
+let screenName = arg("--screen-name", "Diego Cast (TV)")
+var followDeviceSize = false
+
+// MARK: - Monitor Retina no celular/tablet
+//
+// "--panel 2184x1968@368": a tela do aparelho (pixels e pixels por polegada). "--texto mac|maior|espaco|nativo":
+// quantos pontos por polegada (130 = como o Mac e o iPad no Sidecar). A área de trabalho é escolhida em PONTOS
+// pelo tamanho físico da tela e desenhada com 2 pixels por ponto (Retina), como o Sidecar faz.
+struct Panel {
+    let nativeW: Int, nativeH: Int, dpi: Double
+    let ptsW: Int, ptsH: Int            // área de trabalho escolhida (pontos)
+    var pixW: Int { ptsW * 2 }
+    var pixH: Int { ptsH * 2 }
+    /// Todas as opções de tamanho, em pixels (Retina = metade em pontos), da maior área para a menor
+    let options: [(w: Int, h: Int)]
+    var mm: CGSize { CGSize(width: Double(nativeW) / dpi * 25.4, height: Double(nativeH) / dpi * 25.4) }
+}
+
+let textoArg = arg("--texto", "mac").lowercased()
+let panel: Panel? = {
+    let spec = arg("--panel", "")
+    let parts = spec.split(separator: "@")
+    guard parts.count == 2, let dpi = Double(parts[1]), dpi > 50 else { return nil }
+    let wh = parts[0].split(separator: "x")
+    guard wh.count == 2, let nw = Int(wh[0]), let nh = Int(wh[1]), nw > 0, nh > 0 else { return nil }
+    // Pontos para uma densidade (pontos por polegada), sem passar da tela nativa em 2×
+    func pts(_ d: Double) -> (Int, Int) {
+        let w = min(nw / 2, Int((Double(nw) / dpi * d).rounded()))
+        let h = min(nh / 2, Int((Double(nh) / dpi * d).rounded()))
+        return (max(320, w), max(240, h))
+    }
+    let densities: [String: Double] = ["maior": 120, "mac": 130, "espaco": 150]
+    var opts: [(w: Int, h: Int)] = [(nw / 2 * 2, nh / 2 * 2)]                       // nativo (pixel a pixel)
+    for d in [150.0, 130.0, 120.0] { let p = pts(d); opts.append((p.0 * 2, p.1 * 2)) }
+    var seen = Set<String>()
+    opts = opts.filter { seen.insert("\($0.w)x\($0.h)").inserted }
+    let chosen = textoArg == "nativo" ? (nw / 2, nh / 2) : pts(densities[textoArg] ?? 130)
+    return Panel(nativeW: nw, nativeH: nh, dpi: dpi, ptsW: chosen.0, ptsH: chosen.1, options: opts)
+}()
+/// Mandado ao aparelho no canal de controle: o tamanho de tela para o qual o monitor foi montado
+var extAnnounce = ""
+
+// Toque no celular → mouse do Mac: área da tela capturada (pontos globais) e onde ela fica dentro da imagem (0–1)
+var ptrBounds = CGRect.zero
+var ptrContent = CGRect(x: 0, y: 0, width: 1, height: 1)
+var ptrDown = false
+var lastClickAt = 0.0
+var lastClickPt = CGPoint.zero
+var clickCount: Int64 = 1
+
+func handleSize(_ cmd: String) {
+    let p = cmd.split(separator: " ")
+    guard p.count == 3, let w = Int(p[1]), let h = Int(p[2]), w > 0, h > 0 else { return }
+    let now = "\(w)x\(h)"
+    // Monitor estendido fica no tamanho da tela interna; com o Fold fechado o aparelho pede para abrir.
+    step("tela do aparelho agora: \(now)")
+}
+
+func pointer(_ cmd: String) {
+    let p = cmd.split(separator: " ")
+    guard p.count == 4, ptrBounds.width > 0 else { return }
+    let kind = String(p[1])
+    let src = CGEventSource(stateID: .hidSystemState)
+    if kind == "S" {
+        guard let dx = Int32(p[2]), let dy = Int32(p[3]) else { return }
+        CGEvent(scrollWheelEvent2Source: src, units: .pixel, wheelCount: 2, wheel1: dy, wheel2: dx, wheel3: 0)?
+            .post(tap: .cghidEventTap)
+        return
+    }
+    guard let fx = Double(p[2]), let fy = Double(p[3]) else { return }
+    let nx = CGFloat(min(1.0, max(0.0, (fx - Double(ptrContent.minX)) / Double(ptrContent.width))))
+    let ny = CGFloat(min(1.0, max(0.0, (fy - Double(ptrContent.minY)) / Double(ptrContent.height))))
+    let pt = CGPoint(x: ptrBounds.minX + nx * (ptrBounds.width - 1), y: ptrBounds.minY + ny * (ptrBounds.height - 1))
+    func post(_ t: CGEventType, _ b: CGMouseButton = .left, clicks: Int64 = 1) {
+        guard let e = CGEvent(mouseEventSource: src, mouseType: t, mouseCursorPosition: pt, mouseButton: b) else { return }
+        if t != .mouseMoved { e.setIntegerValueField(.mouseEventClickState, value: clicks) }
+        e.post(tap: .cghidEventTap)
+    }
+    switch kind {
+    case "C":
+        let now = CFAbsoluteTimeGetCurrent()
+        clickCount = (now - lastClickAt < 0.4 && hypot(pt.x - lastClickPt.x, pt.y - lastClickPt.y) < 24) ? clickCount + 1 : 1
+        lastClickAt = now; lastClickPt = pt
+        post(.mouseMoved); post(.leftMouseDown, clicks: clickCount); post(.leftMouseUp, clicks: clickCount)
+    case "D": post(.mouseMoved); post(.leftMouseDown); ptrDown = true
+    case "M": post(ptrDown ? .leftMouseDragged : .mouseMoved)
+    case "U": post(ptrDown ? .leftMouseUp : .mouseMoved); ptrDown = false
+    case "R": post(.mouseMoved); post(.rightMouseDown, .right); post(.rightMouseUp, .right)
+    default: break
+    }
+}
 let FPS = Int(arg("--fps", "30")) ?? 30
-let BR = Int(arg("--bitrate", "6000000")) ?? 6_000_000
+var BR = Int(arg("--bitrate", "6000000")) ?? 6_000_000
 let outFile = arg("--out", "")
 let seconds = Double(arg("--seconds", "0")) ?? 0
 let listOnly = CommandLine.arguments.contains("--list")
@@ -216,9 +313,12 @@ func startControl(host: String, port: UInt16, onKeyFrameRequest: @escaping @Send
                     var tv = timeval(tv_sec: 0, tv_usec: 0)   // sem tempo-limite depois de autenticado
                     setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
                     step("controle autenticado")
+                    if !extAnnounce.isEmpty, let r = link.seal(Array("EXT \(extAnnounce)".utf8)) { _ = writeAll(fd, r) }
                     while let rec = link.readRecord() {
                         guard let cmd = String(bytes: rec, encoding: .ascii) else { continue }
                         if cmd == "KEY" { onKeyFrameRequest(); continue }    // a TV precisa de um quadro-chave
+                        if cmd.hasPrefix("SIZE ") { handleSize(cmd); continue }   // tamanho da tela do aparelho
+                        if cmd.hasPrefix("P ") { if !ignoreSlideKeys { pointer(cmd) }; continue }   // toque → mouse
                         if cmd == "NOHEVC" { fail("SEM_HEVC: a TV não decodifica HEVC; voltando para H.264", 7) }
                         guard !ignoreSlideKeys, let code = keys[cmd] else { continue }
                         let src = CGEventSource(stateID: .hidSystemState)
@@ -478,6 +578,31 @@ final class Capture: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked Send
 
 // MARK: - Principal
 
+/// Põe a tela virtual no modo "Retina" (cada ponto = 2×2 pixels): no celular o texto fica nítido e legível.
+@discardableResult
+func useRetinaMode(_ id: CGDirectDisplayID, pixelsWide: Int, pixelsHigh: Int) -> Bool {
+    var listed = ""
+    for _ in 0..<20 {
+        let opts = [kCGDisplayShowDuplicateLowResolutionModes: kCFBooleanTrue] as CFDictionary
+        let modes = (CGDisplayCopyAllDisplayModes(id, opts) as? [CGDisplayMode]) ?? []
+        listed = modes.map { "\($0.width)x\($0.height)" + ($0.pixelWidth > $0.width ? "@2x" : "") }.joined(separator: " ")
+        if let m = modes.first(where: { $0.pixelWidth == pixelsWide && $0.pixelHeight == pixelsHigh && $0.width * 2 == $0.pixelWidth }) {
+            var cfg: CGDisplayConfigRef?
+            if CGBeginDisplayConfiguration(&cfg) == .success {
+                CGConfigureDisplayWithDisplayMode(cfg, id, m, nil)
+                if CGCompleteDisplayConfiguration(cfg, .forSession) == .success {
+                    say("Retina: \(m.width)x\(m.height) pontos desenhados em \(m.pixelWidth)x\(m.pixelHeight) pixels")
+                    return true
+                } else { CGCancelDisplayConfiguration(cfg) }
+            }
+            break
+        }
+        Thread.sleep(forTimeInterval: 0.15)
+    }
+    say("AVISO_RETINA: o macOS não ativou o modo Retina (modos oferecidos: \(listed.isEmpty ? "nenhum" : listed))")
+    return false
+}
+
 @main
 struct DiegoCap {
     static func main() async {
@@ -533,23 +658,39 @@ struct DiegoCap {
             display = content.displays[displayN - 1]
         } else {
             // Não existe essa tela: cria um monitor virtual para a TV (tela estendida)
-            say("Criando a tela virtual \"Diego Cast (TV)\" (\(W)x\(H)) para usar a TV como monitor estendido…")
+            if let p = panel, hiDPI {
+                // Captura e envio na resolução Retina da opção escolhida; taxa de bits acompanha a área
+                let area = Double(p.pixW * p.pixH) / Double(1920 * 1080)
+                BR = min(25_000_000, Int(Double(BR) * max(1, area)))
+                W = p.pixW; H = p.pixH
+                extAnnounce = "\(p.nativeW)x\(p.nativeH)"
+            }
+            say("Criando a tela virtual \"\(screenName)\" (\(W)x\(H)) para usar o aparelho como monitor estendido…")
             let desc = CGVirtualDisplayDescriptor()
             desc.queue = DispatchQueue(label: "diegocap.vdisplay")
-            desc.name = "Diego Cast (TV)"
-            desc.maxPixelsWide = UInt32(W)
-            desc.maxPixelsHigh = UInt32(H)
-            desc.sizeInMillimeters = CGSize(width: 1210, height: 680)
+            desc.name = screenName
+            desc.maxPixelsWide = UInt32(panel.map { $0.options.map { $0.w }.max() ?? W } ?? W)
+            desc.maxPixelsHigh = UInt32(panel.map { $0.options.map { $0.h }.max() ?? H } ?? H)
+            desc.sizeInMillimeters = panel?.mm ?? CGSize(width: 1210, height: 680)
             desc.productID = 0x4C43
             desc.vendorID = 0x1E6D
             desc.serialNum = 1
             desc.terminationHandler = { _, _ in }
             guard let vd = CGVirtualDisplay(descriptor: desc) else { fail("O macOS recusou criar a tela virtual", 4) }
             let settings = CGVirtualDisplaySettings()
-            settings.hiDPI = 0
-            settings.modes = [CGVirtualDisplayMode(width: UInt32(W), height: UInt32(H), refreshRate: 60)]
+            settings.hiDPI = hiDPI ? 1 : 0
+            if let p = panel, hiDPI {
+                // Todas as opções aparecem em Ajustes → Telas; a escolhida vem primeiro
+                var list = [(w: p.pixW, h: p.pixH)]
+                for o in p.options where !(o.w == p.pixW && o.h == p.pixH) { list.append(o) }
+                settings.modes = list.map { CGVirtualDisplayMode(width: UInt32($0.w), height: UInt32($0.h), refreshRate: 60) }
+            } else {
+                settings.modes = [CGVirtualDisplayMode(width: UInt32(W), height: UInt32(H), refreshRate: 60)]
+            }
             if !vd.applySettings(settings) { fail("O macOS recusou criar a tela virtual", 4) }
             virtualDisplay = vd
+            followDeviceSize = true
+            if hiDPI { useRetinaMode(vd.displayID, pixelsWide: W, pixelsHigh: H) }
             let wantedID = vd.displayID
             step("tela virtual criada (id \(wantedID)), aguardando o macOS reconhecê-la")
             var found: SCDisplay? = nil
@@ -564,6 +705,17 @@ struct DiegoCap {
         }
         step("tela \(displayN): \(display.width)x\(display.height)")
 
+        if fitAspect && virtualDisplay == nil && display.height > 0 {
+            // Espelhando num celular: imagem na proporção do Mac (o aparelho põe as faixas, se precisar)
+            let a = Double(display.width) / Double(display.height)
+            H = max(2, Int((Double(W) / a).rounded()) & ~1)
+        }
+        ptrBounds = CGDisplayBounds(display.displayID)
+        do {
+            let a = Double(ptrBounds.width) / Double(max(1, ptrBounds.height)), b = Double(W) / Double(H)
+            ptrContent = a > b ? CGRect(x: 0, y: (1 - b / a) / 2, width: 1, height: b / a)
+                               : CGRect(x: (1 - a / b) / 2, y: 0, width: a / b, height: 1)
+        }
         let cfg = SCStreamConfiguration()
         cfg.width = W
         cfg.height = H
