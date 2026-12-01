@@ -20,7 +20,7 @@ VPORT=7000; CPORT=7002
 CONF="$HOME/.diegocast"; [ -f "$CONF" ] || { [ -f "$HOME/.lumencast" ] && cp "$HOME/.lumencast" "$CONF"; }
 DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="$DIR/diegocap.swift"; BIN="$DIR/.bin/diegocap"
-CODEC=hevc; TELA=1; QUAL=normal; CONTROLE=1; IP=""; SSID=""; SENHA=""; TESTE=0; MODO=projetar; ABRIR=""; TITULO="Aula"
+CODEC=hevc; TELA=1; QUAL=normal; CONTROLE=1; IP=""; SSID=""; SENHA=""; TESTE=0; MODO=projetar; ABRIR=""; TITULO="Aula"; APARELHO=""; NOME=""; TAMANHO=""; TIPO="tv"; MONITOR=""; TEXTO=mac
 
 ok()   { printf "\033[32m✔\033[0m %s\n" "$1"; }
 info() { printf "\033[36m→\033[0m %s\n" "$1"; }
@@ -49,6 +49,15 @@ mostrar_ajuda() {
 
   ONDE PROJETAR
     (sem nada)              acha o Fire TV na rede sozinho (abre o app na TV pelo ADB)
+    --aparelho "NOME"       escolhe o aparelho pelo nome quando há mais de um (TV, Galaxy Z Fold…)
+    --listar                mostra os aparelhos com o Diego Cast aberto na rede
+                            Celular/tablet: instale o mesmo DiegoCast.apk e abra o app. Com --tela 2
+                            ele vira um monitor estendido do tamanho exato da tela dele (Retina), e
+                            tocar na imagem controla o mouse do Mac: tocar = clique, arrastar,
+                            segurar = clique direito, dois dedos = rolar. Voltar mostra o painel.
+    --texto mac|maior|espaco|nativo
+                            tamanho do texto no celular/tablet como monitor (padrão: mac = igual ao Mac;
+                            nativo = pixel a pixel, letra menor). Também em Ajustes → Telas.
     192.168.1.22            usa este IP direto
     --rede "NOME"           conecta o Mac a uma rede Wi‑Fi antes (ex.: hotspot do celular
                             com dados desligados, para projetar sem internet) e acha a TV nela.
@@ -111,6 +120,9 @@ while [ $# -gt 0 ]; do
     --esquecer-pareamento) MODO=esquecer; shift ;;
     --desligar-adb) MODO=adb; shift ;;
     --abrir) MODO=abrir; ABRIR="$2"; shift 2 ;;
+    --aparelho) APARELHO="$2"; shift 2 ;;
+    --listar) MODO=listar; shift ;;
+    --texto) TEXTO="$2"; shift 2 ;;
     --titulo) TITULO="$2"; shift 2 ;;
     --tela) TELA="$2"; shift 2 ;;
     --codec) CODEC="$2"; shift 2 ;;
@@ -142,7 +154,7 @@ if [ "$MODO" = "parear" ] && [ ! -t 0 ]; then IFS= read -r CODIGO; fi
 if [ -n "$SSID" ] && [ -z "$SENHA" ] && [ ! -t 0 ]; then IFS= read -r SENHA_STDIN; fi
 
 if [ "$MODO" = "esquecer" ]; then
-  security delete-generic-password -s DiegoCast -a tv >/dev/null 2>&1
+  while security delete-generic-password -s DiegoCast >/dev/null 2>&1; do :; done
   printf "\033[32m✔\033[0m %s\n" "Pareamento apagado deste Mac. Para projetar de novo: ./projetar.sh --parear"
   exit 0
 fi
@@ -150,6 +162,36 @@ CHAVE=$(kc_get DiegoCast tv)
 
 PY=""
 python3 -c 1 >/dev/null 2>&1 && PY=python3
+
+# ---------------------------------------------------------------- achar aparelhos na rede
+descobrir() {
+  [ -n "$PY" ] || return
+  $PY - "$1" <<'EOF'
+# Escuta os anúncios por alguns segundos e lista cada aparelho uma vez: IP|nome|LxA|tipo
+import socket, sys, time
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+try: s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+except Exception: pass
+s.bind(("", 7001))
+fim = time.time() + float(sys.argv[1]); vistos = {}
+while time.time() < fim:
+    s.settimeout(max(0.05, fim - time.time()))
+    try: d, a = s.recvfrom(512)
+    except Exception: break
+    p = d.decode("utf-8", "ignore").split("|")
+    if p[0] not in ("DIEGOCAST", "LUMENCAST") or a[0] in vistos: continue
+    vistos[a[0]] = "|".join([a[0], p[1] if len(p) > 1 else "TV", p[3] if len(p) > 3 else "", p[4] if len(p) > 4 else "tv", p[5] if len(p) > 5 else ""])
+    if len(sys.argv) > 2 and sys.argv[2] == "1": break          # basta o primeiro
+for v in vistos.values(): print(v)
+EOF
+}
+
+if [ "$MODO" = "listar" ]; then
+  descobrir 2.5
+  exit 0
+fi
+
 WIFI=$(networksetup -listallhardwareports 2>/dev/null | awk '/Wi-Fi|AirPort/{getline; print $2; exit}')
 CTRL_PID=""; CAF_PID=""; CAP_PID=""; PAROU=0; NA_REDE_DIRETA=0
 
@@ -220,10 +262,6 @@ if [ "$TESTE" = "1" ]; then
   exit 0
 fi
 
-if [ "$MODO" = "projetar" ] && [ -z "$CHAVE" ]; then
-  erro "Este Mac ainda não foi pareado com a TV. Na TV: Diego Cast → \"Parear um Mac\". Depois: ./projetar.sh --parear"
-fi
-
 # ---------------------------------------------------------------- rede escolhida
 if [ -n "$SSID" ]; then
   [ -n "$WIFI" ] || erro "Não achei a placa Wi‑Fi do Mac"
@@ -251,22 +289,6 @@ if [ -n "$SSID" ]; then
 fi
 
 # ---------------------------------------------------------------- achar o Fire TV
-descobrir() {
-  [ -n "$PY" ] || return
-  $PY - "$1" <<'EOF'
-import socket, sys
-s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-try: s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
-except Exception: pass
-s.bind(("", 7001)); s.settimeout(float(sys.argv[1]))
-try:
-    d, a = s.recvfrom(512)
-    p = d.decode("utf-8", "ignore").split("|")
-    if p[0] in ("DIEGOCAST", "LUMENCAST"): print(a[0] + "|" + p[1])
-except Exception: pass
-EOF
-}
 
 abrir_app_via_adb() {
   command -v adb >/dev/null 2>&1 || return
@@ -274,22 +296,73 @@ abrir_app_via_adb() {
   perl -e 'alarm 5; exec @ARGV' adb -s "$1:5555" shell am start -n dev.diego.cast/.CastActivity </dev/null >/dev/null 2>&1
 }
 
+usar_linha() {  # IP|nome|LxA|tipo
+  IP="${1%%|*}"; local r="${1#*|}"
+  NOME="${r%%|*}"; r="${r#*|}"; TAMANHO="${r%%|*}"; r="${r#*|}"
+  TIPO="${r%%|*}"; MONITOR=""; [ "$r" != "$TIPO" ] && MONITOR="${r#*|}"
+  [ -n "$TIPO" ] || TIPO=tv
+}
+
 SALVO=""; [ -f "$CONF" ] && SALVO=$(cat "$CONF")
 if [ -z "$IP" ]; then
-  [ -n "$SALVO" ] && [ -z "$SSID" ] && { info "Abrindo o Diego Cast na TV..."; abrir_app_via_adb "$SALVO"; }
-  info "Procurando o Fire TV na rede..."
-  R=$(descobrir 5)
-  if [ -n "$R" ]; then
-    IP="${R%%|*}"; ok "Encontrado: ${R#*|} ($IP)"
+  if [ -z "$APARELHO" ] && [ -n "$SALVO" ] && [ -z "$SSID" ]; then info "Abrindo o Diego Cast na TV..."; abrir_app_via_adb "$SALVO"; fi
+  info "Procurando o Diego Cast na rede..."
+  LISTA=$(descobrir 3)
+  ESCOLHA=""
+  if [ -n "$APARELHO" ]; then
+    ESCOLHA=$(printf '%s\n' "$LISTA" | awk -F'|' -v n="$APARELHO" 'index(tolower($2), tolower(n)) {print; exit}')
+    [ -n "$ESCOLHA" ] || erro "Não encontrei \"$APARELHO\" na rede. Abra o Diego Cast nele. Aparelhos vistos: $(printf '%s\n' "$LISTA" | cut -d'|' -f2 | paste -sd, -)"
+  else
+    [ -n "$SALVO" ] && ESCOLHA=$(printf '%s\n' "$LISTA" | awk -F'|' -v ip="$SALVO" '$1 == ip {print; exit}')
+    [ -n "$ESCOLHA" ] || ESCOLHA=$(printf '%s\n' "$LISTA" | awk -F'|' '$4 == "tv" {print; exit}')
+    [ -n "$ESCOLHA" ] || ESCOLHA=$(printf '%s\n' "$LISTA" | head -1)
+  fi
+  if [ -n "$ESCOLHA" ]; then
+    usar_linha "$ESCOLHA"
+    ok "Encontrado: $NOME ($IP)"
+    N=$(printf '%s\n' "$LISTA" | grep -c '|')
+    [ "$N" -gt 1 ] && echo "   Há $N aparelhos na rede; para escolher outro: --aparelho \"NOME\" (veja com --listar)"
   elif [ -n "$SALVO" ]; then
     IP="$SALVO"; aviso "Não respondeu ao anúncio; tentando o último IP usado ($IP)"
   else
-    erro "Não encontrei o Fire TV. Abra o Diego Cast na TV e rode: ./projetar.sh IP_DA_TV"
+    erro "Não encontrei o Diego Cast na rede. Abra o app no aparelho e rode: ./projetar.sh IP_DO_APARELHO"
   fi
 else
   abrir_app_via_adb "$IP"
+  R=$(descobrir 2.5 | awk -F'|' -v ip="$IP" '$1 == ip {print; exit}')
+  [ -n "$R" ] && usar_linha "$R"
 fi
 echo "$IP" > "$CONF"
+
+# Cada aparelho tem o seu pareamento (código próprio); o antigo, sem nome, vale para a TV
+CHAVE=""
+[ -n "$NOME" ] && CHAVE=$(kc_get DiegoCast "aparelho:$NOME")
+[ -n "$CHAVE" ] || CHAVE=$(kc_get DiegoCast tv)
+if [ "$MODO" = "projetar" ] && [ -z "$CHAVE" ]; then
+  erro "Este Mac ainda não foi pareado com ${NOME:-a TV}. No aparelho: Diego Cast → \"Parear um Mac\". Depois: ./projetar.sh --parear"
+fi
+
+# Celular/tablet: monitor estendido do tamanho exato da tela, em modo Retina
+EXTRA_CAP=()
+if [ "$TIPO" = "toque" ]; then
+  ajustar_tamanho() {
+    local w="${TAMANHO%x*}" h="${TAMANHO#*x}"
+    case "$w$h" in ''|*[!0-9]*) return ;; esac
+    local m=$(( w > h ? w : h ))
+    if [ "$m" -gt 2560 ]; then w=$(( w * 2560 / m )); h=$(( h * 2560 / m )); fi
+    W=$(( w / 2 * 2 )); H=$(( h / 2 * 2 ))
+    BR=$(( BR * (W * H / 1000) / 2073 )); [ "$BR" -gt 25000000 ] && BR=25000000
+  }
+  if [ "$TELA" = "2" ] && [ -n "$MONITOR" ]; then
+    # Monitor Retina no tamanho da tela interna (Fold aberto), texto do tamanho escolhido
+    EXTRA_CAP=(--hidpi --panel "$MONITOR" --texto "$TEXTO" --device-size "$TAMANHO" --screen-name "Diego Cast ($NOME)")
+  elif [ "$TELA" = "2" ]; then
+    ajustar_tamanho
+    EXTRA_CAP=(--hidpi --device-size "$TAMANHO" --screen-name "Diego Cast ($NOME)")
+  else
+    EXTRA_CAP=(--fit-aspect --device-size "$TAMANHO")
+  fi
+fi
 
 if [ "$MODO" = "adb" ]; then
   command -v adb >/dev/null 2>&1 || erro "adb não encontrado (brew install android-platform-tools)"
@@ -321,9 +394,10 @@ if [ "$MODO" = "parear" ]; then
     6) erro "A TV em $IP não respondeu ao pareamento: o app da TV está desatualizado. Rode ./instalar-cast.sh" ;;
     *) erro "Não consegui falar com a TV em $IP." ;;
   esac
-  kc_put DiegoCast tv "$CODIGO" "Diego Cast (pareamento com a TV)"
-  [ "$(kc_get DiegoCast tv)" = "$CODIGO" ] || erro "Não consegui guardar o código no Chaveiro."
-  ok "Mac pareado com a TV. O código ficou guardado no Chaveiro; não precisa digitar de novo."
+  CONTA=tv; [ -n "$NOME" ] && CONTA="aparelho:$NOME"
+  kc_put DiegoCast "$CONTA" "$CODIGO" "Diego Cast (pareamento com ${NOME:-a TV})"
+  [ "$(kc_get DiegoCast "$CONTA")" = "$CODIGO" ] || erro "Não consegui guardar o código no Chaveiro."
+  ok "Mac pareado com ${NOME:-a TV}. O código ficou guardado no Chaveiro; não precisa digitar de novo."
   exit 0
 fi
 
@@ -344,7 +418,11 @@ fi
 # O canal de controle fica sempre ligado: além das teclas, a TV pede por ele os quadros-chave
 CTRL_ARGS=(--control-port "$CPORT")
 if [ "$CONTROLE" = "1" ]; then
-  ok "Controle do Fire TV ligado (cifrado): ◀ ▶ e OK passam os slides"
+  if [ "$TIPO" = "toque" ]; then
+    ok "Toque ligado (cifrado): tocar na tela de $NOME controla o mouse do Mac"
+  else
+    ok "Controle do Fire TV ligado (cifrado): ◀ ▶ e OK passam os slides"
+  fi
 else
   CTRL_ARGS+=(--no-keys)
 fi
@@ -358,13 +436,22 @@ ok "Projetando a tela $TELA em $IP  (qualidade: $QUAL · ${W}x${H} · até ${FPS
 echo "   Ctrl+C para parar."
 echo
 while [ "$PAROU" = "0" ]; do
-  capturar --host "$IP" --port "$VPORT" "${CTRL_ARGS[@]}"
+  capturar --host "$IP" --port "$VPORT" "${CTRL_ARGS[@]}" "${EXTRA_CAP[@]}"
   RC=$?
   [ "$PAROU" = "1" ] && break
   case "$RC" in
     3) permissao; limpar; exit 1 ;;
     4) erro "Não foi possível usar a tela $TELA" ;;
     7) aviso "A TV não decodifica HEVC: passando para H.264"; CODEC=h264; continue ;;
+    9)  # a tela do aparelho mudou (Fold aberto/fechado ou girou): refaz a tela virtual no novo tamanho
+      sleep 1.2
+      R=$(descobrir 2.5 | awk -F'|' -v ip="$IP" '$1 == ip {print; exit}')
+      [ -n "$R" ] && usar_linha "$R"
+      case "$QUAL" in alta) BR=14000000 ;; leve) BR=4000000 ;; slides) BR=6000000 ;; *) BR=9000000 ;; esac
+      ajustar_tamanho
+      EXTRA_CAP=(--hidpi --device-size "$TAMANHO" --screen-name "Diego Cast ($NOME)")
+      echo; ok "A tela de $NOME mudou: ${W}x${H}"
+      continue ;;
     6) erro "O app da TV está desatualizado para esta versão do Mac. Rode ./instalar-cast.sh" ;;
     5) erro "A TV não reconheceu este Mac (o código foi trocado na TV?). Pareie de novo: ./projetar.sh --parear" ;;
   esac

@@ -1,6 +1,10 @@
 package dev.diego.cast;
 
 import android.app.Activity;
+import android.app.UiModeManager;
+import android.content.res.Configuration;
+import android.util.DisplayMetrics;
+import android.view.MotionEvent;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
@@ -40,6 +44,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.Locale;
 
 /** Receptor de projeção: recebe a tela do Mac (H.264 via TCP) e devolve os comandos do controle. */
 public class CastActivity extends Activity implements SurfaceHolder.Callback {
@@ -54,6 +61,19 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
     private volatile android.view.Surface surface;
     private FrameLayout panel;
     private PanelUi dash;
+    private FrameLayout root;
+    /** Fire TV/Android TV (controle remoto) ou celular/tablet (toque). */
+    private boolean tv = true;
+    private volatile int videoW, videoH;
+    private volatile String screenSize = "";
+    /** Maior tela já vista neste aparelho ("2184x1968@368"): no Fold, a tela interna, mesmo com ele fechado agora. */
+    private volatile String monitorSpec = "";
+    /** Tamanho que o Mac usa no modo monitor estendido (mensagem "EXT LxA"); null = espelhando. */
+    private volatile String extSize;
+    private View foldOverlay;
+    private int stState = -1; private String stTitle, stDetail;
+    /** Envio ordenado dos comandos para o Mac (teclas, toques, tamanho da tela). */
+    private final ExecutorService sender = Executors.newSingleThreadExecutor();
 
     private volatile boolean running = false;
     private volatile boolean streaming = false;
@@ -105,7 +125,17 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
         super.onCreate(b);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
                 | WindowManager.LayoutParams.FLAG_FULLSCREEN);
-        u = getResources().getDisplayMetrics().widthPixels / 1920f;
+        tv = isTv();
+        u = scaleFor(this);
+        screenSize = realSize();
+        if (!tv) {
+            // Celular: usa a tela inteira, inclusive a área do recorte da câmera (Android 9+)
+            try {
+                WindowManager.LayoutParams lp = getWindow().getAttributes();
+                WindowManager.LayoutParams.class.getField("layoutInDisplayCutoutMode").setInt(lp, 1);
+                getWindow().setAttributes(lp);
+            } catch (Throwable ignored) { }
+        }
         prefs = getSharedPreferences("seguranca", MODE_PRIVATE);
         // Bloqueia capturas de tela e gravações da TV (ADB screencap, outros apps): saem pretas.
         // Desligável na tela, porque projetores/divisores HDMI sem HDCP também ficariam pretos.
@@ -121,7 +151,7 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
         super.onStart();
         if (!running) {
             running = true;
-            try { if (!wifi().isWifiEnabled()) wifi().setWifiEnabled(true); } catch (Throwable ignored) { }
+            if (tv) try { if (!wifi().isWifiEnabled()) wifi().setWifiEnabled(true); } catch (Throwable ignored) { }
             startServers();
         }
         refreshInfo();
@@ -140,12 +170,103 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
     protected void onDestroy() {
         running = false;
         stopServers();
+        sender.shutdownNow();
         super.onDestroy();
     }
 
     // ------------------------------------------------------------ interface
 
     private int px(float v) { return Math.round(v * u); }
+
+    /** Escala da interface: o desenho é de 1920×1080 e cabe inteiro em qualquer tela (TV, Fold aberto ou fechado). */
+    static float scaleFor(Activity a) {
+        DisplayMetrics dm = a.getResources().getDisplayMetrics();
+        return Math.min(dm.widthPixels / 1920f, dm.heightPixels / 1080f);
+    }
+
+    private boolean isTv() {
+        try {
+            UiModeManager um = (UiModeManager) getSystemService(Context.UI_MODE_SERVICE);
+            if (um != null && um.getCurrentModeType() == Configuration.UI_MODE_TYPE_TELEVISION) return true;
+        } catch (Throwable ignored) { }
+        return getPackageManager().hasSystemFeature("android.software.leanback")
+                || getPackageManager().hasSystemFeature("amazon.hardware.fire_tv");
+    }
+
+    /** Tamanho físico da tela agora, em pixels (muda ao abrir/fechar o Fold). */
+    private String realSize() {
+        DisplayMetrics dm = new DisplayMetrics();
+        getWindowManager().getDefaultDisplay().getRealMetrics(dm);
+        rememberMonitor(dm);
+        return dm.widthPixels + "x" + dm.heightPixels;
+    }
+
+    /** Guarda a maior tela já vista (com os pixels por polegada reais) para o Mac montar o monitor no tamanho certo. */
+    private void rememberMonitor(DisplayMetrics dm) {
+        int dpi = Math.round((dm.xdpi + dm.ydpi) / 2f);
+        if (dpi < 80 || dpi > 900) dpi = dm.densityDpi;
+        String spec = dm.widthPixels + "x" + dm.heightPixels + "@" + dpi;
+        android.content.SharedPreferences sp = getSharedPreferences("tela", MODE_PRIVATE);
+        String old = sp.getString("monitor", "");
+        long area = (long) dm.widthPixels * dm.heightPixels, oldArea = 0;
+        try { String[] p = old.split("@")[0].split("x"); oldArea = Long.parseLong(p[0]) * Long.parseLong(p[1]); } catch (Exception ignored) { }
+        if (area > oldArea) { sp.edit().putString("monitor", spec).apply(); old = spec; }
+        monitorSpec = old;
+    }
+
+    /** Monitor estendido e a tela atual não é a que o Mac montou (Fold fechado): pede para abrir. */
+    private void updateFoldOverlay() {
+        if (foldOverlay == null) return;
+        String ext = extSize;
+        boolean show = !tv && streaming && ext != null && !ext.equals(screenSize);
+        foldOverlay.setVisibility(show ? View.VISIBLE : View.GONE);
+    }
+
+    private void immersive() {
+        if (tv) return;
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) immersive();
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        // Fold aberto ↔ fechado ou girou: refaz o painel na nova escala, reencaixa o vídeo e avisa o Mac
+        u = scaleFor(this);
+        boolean shown = panel.getVisibility() == View.VISIBLE;
+        buildPanel();
+        panel.setVisibility(shown ? View.VISIBLE : View.GONE);
+        panel.setAlpha(shown ? 1f : 0f);
+        buildFoldOverlay();
+        root.post(new Runnable() { @Override public void run() { fitVideo(); } });
+        String now = realSize();
+        if (!now.equals(screenSize)) {
+            screenSize = now;
+            sendControl("SIZE " + now.replace('x', ' '));
+        }
+        updateFoldOverlay();
+    }
+
+    /** Mantém a proporção da imagem do Mac (sem esticar), centralizada com faixas pretas. */
+    private void fitVideo() {
+        int vw = videoW, vh = videoH, rw = root.getWidth(), rh = root.getHeight();
+        FrameLayout.LayoutParams lp;
+        if (vw <= 0 || vh <= 0 || rw <= 0 || rh <= 0) {
+            lp = new FrameLayout.LayoutParams(-1, -1);
+        } else {
+            float s = Math.min(rw / (float) vw, rh / (float) vh);
+            lp = new FrameLayout.LayoutParams(Math.round(vw * s), Math.round(vh * s), Gravity.CENTER);
+        }
+        surfaceView.setLayoutParams(lp);
+    }
 
     private TextView text(float size, int color, boolean bold) {
         TextView t = new TextView(this);
@@ -158,14 +279,41 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     private void buildUi() {
-        FrameLayout root = new FrameLayout(this);
+        root = new FrameLayout(this);
         root.setBackgroundColor(Color.BLACK);
 
         surfaceView = new SurfaceView(this);
         surfaceView.setSecure(secureOn());          // a camada do vídeo também (precisa ser antes de anexar)
         surfaceView.getHolder().addCallback(this);
+        surfaceView.setOnTouchListener(new TouchPointer());
         root.addView(surfaceView, new FrameLayout.LayoutParams(-1, -1));
+        buildPanel();
+        buildFoldOverlay();
+        setContentView(root);
+        dash.slidesButton.requestFocus();
+    }
 
+    private void buildFoldOverlay() {
+        if (foldOverlay != null) root.removeView(foldOverlay);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER);
+        box.setBackgroundColor(0xF2000000);
+        box.setClickable(true);
+        TextView t = text(56, Color.WHITE, true);
+        t.setText("Abra o Fold para continuar");
+        box.addView(t);
+        TextView d = text(30, 0xB3FFFFFF, false);
+        d.setText("O Mac está usando a tela interna como monitor estendido.\nAo abrir, a imagem volta no mesmo lugar.");
+        d.setPadding(px(60), px(24), px(60), 0);
+        box.addView(d);
+        foldOverlay = box;
+        foldOverlay.setVisibility(View.GONE);
+        root.addView(foldOverlay, new FrameLayout.LayoutParams(-1, -1));
+    }
+
+    private void buildPanel() {
+        if (panel != null) root.removeView(panel);
         dash = new PanelUi(this, u);
         dash.setDeviceName(deviceName());
         dash.slidesButton.setOnClickListener(new View.OnClickListener() {
@@ -186,8 +334,8 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
         });
         panel = dash.root;
         root.addView(panel, new FrameLayout.LayoutParams(-1, -1));
-        setContentView(root);
-        dash.slidesButton.requestFocus();
+        if (stState >= 0) dash.setState(stState, stTitle, stDetail);
+        refreshInfo();
     }
 
     // ------------------------------------------------------------ pareamento
@@ -277,7 +425,11 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     private void setState(final int state, final String title, final String detail) {
-        ui.post(new Runnable() { @Override public void run() { dash.setState(state, title, detail); refreshInfo(); } });
+        ui.post(new Runnable() { @Override public void run() {
+            stState = state; stTitle = title; stDetail = detail;
+            dash.setState(state, title, detail);
+            refreshInfo();
+        } });
     }
 
     // ------------------------------------------------------------ superfície
@@ -362,13 +514,18 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
                     streaming = true;
                     setState(PanelUi.LIVE, "Projetando", "Mac em " + s.getInetAddress().getHostAddress());
                     showPanel(false);
+                    ui.post(new Runnable() { @Override public void run() { updateFoldOverlay(); } });
                 }
                 @Override public void onNeedKeyFrame() { sendControl("KEY"); }
                 @Override public void onCodecUnsupported() {
                     sendControl("NOHEVC");
                     setState(PanelUi.WARN, "Ajustando o vídeo", "Esta TV não decodifica HEVC; o Mac volta para H.264");
                 }
-            }, hevc);
+                @Override public void onVideoSize(int w, int h) {
+                    videoW = w; videoH = h;
+                    ui.post(new Runnable() { @Override public void run() { fitVideo(); } });
+                }
+            }, hevc, maxDim(true), maxDim(false));
             curDec = dec;
             AnnexBParser parser = new AnnexBParser(dec, hevc);
             final boolean v2 = ch.purpose == 'v' || ch.purpose == 'h';   // Mac novo: cada registro traz o horário
@@ -397,10 +554,18 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
             if (videoClient == s) {
                 videoClient = null;
                 streaming = false;
+                extSize = null;
+                ui.post(new Runnable() { @Override public void run() { updateFoldOverlay(); } });
                 setState(PanelUi.WAITING, "Pronto para projetar", "O Mac desconectou · aguardando");
                 showPanel(true);
             }
         }
+    }
+
+    private int maxDim(boolean w) {
+        String[] p = screenSize.split("x");
+        try { int a = Integer.parseInt(p[0]), b = Integer.parseInt(p[1]);
+              return (w ? Math.max(a, b) : Math.max(a, b)) + 16; } catch (Exception e) { return w ? 1920 : 1088; }
     }
 
     private void controlLoop() {
@@ -420,10 +585,18 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
                             s.setSoTimeout(0);
                             Ctrl me = new Ctrl(s, ch);
                             controls.add(me);
+                            final String sz = screenSize;
+                            sendTo(me, "SIZE " + sz.replace('x', ' '));
                             try {
                                 byte[] r;
                                 while (running && (r = ch.readRecord()) != null) {
                                     String cmd = new String(r, "UTF-8");
+                                    if (cmd.startsWith("EXT ")) {
+                                        String v = cmd.substring(4).trim();
+                                        extSize = v.isEmpty() || v.equals("0") ? null : v;
+                                        ui.post(new Runnable() { @Override public void run() { updateFoldOverlay(); } });
+                                        continue;
+                                    }
                                     if (cmd.startsWith("OPEN ")) {
                                         boolean ok = openDeckFromMac(cmd.substring(5));
                                         ch.writeRecord((ok ? "OPEN_OK" : "OPEN_NO").getBytes("UTF-8"));
@@ -468,14 +641,106 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
     }
 
     private void sendControl(final String cmd) {
-        new Thread(new Runnable() {
-            @Override public void run() {
-                byte[] b = cmd.getBytes();
-                for (Ctrl c : controls) {
-                    try { c.ch.writeRecord(b); } catch (Exception e) { controls.remove(c); closeQuietly(c.sock); }
+        try {
+            sender.execute(new Runnable() {
+                @Override public void run() {
+                    byte[] b = cmd.getBytes();
+                    for (Ctrl c : controls) {
+                        try { c.ch.writeRecord(b); } catch (Exception e) { controls.remove(c); closeQuietly(c.sock); }
+                    }
                 }
+            });
+        } catch (Exception ignored) { }
+    }
+
+    private void sendTo(final Ctrl c, final String cmd) {
+        try {
+            sender.execute(new Runnable() {
+                @Override public void run() {
+                    try { c.ch.writeRecord(cmd.getBytes()); } catch (Exception e) { controls.remove(c); closeQuietly(c.sock); }
+                }
+            });
+        } catch (Exception ignored) { }
+    }
+
+    /**
+     * Toque na imagem → mouse do Mac (só no celular/tablet). Coordenadas vão de 0 a 1 dentro da imagem.
+     * Tocar = clique · arrastar = clicar e arrastar · segurar = clique direito · dois dedos = rolar.
+     */
+    private final class TouchPointer implements View.OnTouchListener {
+        private float downX, downY, lastX, lastY;
+        private long downAt, lastMove;
+        private boolean dragging, scrolling, longFired;
+        private final float slop = 12 * getResources().getDisplayMetrics().density;
+        private final Runnable longPress = new Runnable() {
+            @Override public void run() {
+                if (!dragging && !scrolling) { longFired = true; send("R", downX, downY); }
             }
-        }).start();
+        };
+
+        private String f(float v) { return String.format(Locale.US, "%.4f", Math.max(0f, Math.min(1f, v))); }
+        private void send(String kind, float x, float y) {
+            View v = surfaceView;
+            sendControl("P " + kind + " " + f(x / v.getWidth()) + " " + f(y / v.getHeight()));
+        }
+
+        @Override public boolean onTouch(View v, MotionEvent e) {
+            if (tv || !streaming || panel.getVisibility() == View.VISIBLE) return false;
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    downX = lastX = e.getX(); downY = lastY = e.getY();
+                    downAt = System.currentTimeMillis();
+                    dragging = scrolling = longFired = false;
+                    ui.postDelayed(longPress, 550);
+                    return true;
+                case MotionEvent.ACTION_POINTER_DOWN:
+                    ui.removeCallbacks(longPress);
+                    if (dragging) { send("U", lastX, lastY); dragging = false; }
+                    scrolling = true;
+                    lastX = avg(e, true); lastY = avg(e, false);
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    if (scrolling) {
+                        float x = avg(e, true), y = avg(e, false);
+                        long now = System.currentTimeMillis();
+                        if (now - lastMove >= 16) {
+                            sendControl("P S " + Math.round(x - lastX) + " " + Math.round(y - lastY));
+                            lastX = x; lastY = y; lastMove = now;
+                        }
+                        return true;
+                    }
+                    if (longFired) return true;
+                    if (!dragging && Math.hypot(e.getX() - downX, e.getY() - downY) > slop) {
+                        ui.removeCallbacks(longPress);
+                        dragging = true;
+                        send("D", downX, downY);
+                    }
+                    if (dragging) {
+                        long now = System.currentTimeMillis();
+                        if (now - lastMove >= 12) { send("M", e.getX(), e.getY()); lastMove = now; }
+                        lastX = e.getX(); lastY = e.getY();
+                    }
+                    return true;
+                case MotionEvent.ACTION_UP:
+                    ui.removeCallbacks(longPress);
+                    if (dragging) send("U", e.getX(), e.getY());
+                    else if (!scrolling && !longFired) send("C", e.getX(), e.getY());
+                    dragging = scrolling = false;
+                    return true;
+                case MotionEvent.ACTION_CANCEL:
+                    ui.removeCallbacks(longPress);
+                    if (dragging) send("U", lastX, lastY);
+                    dragging = scrolling = false;
+                    return true;
+            }
+            return true;
+        }
+
+        private float avg(MotionEvent e, boolean x) {
+            float t = 0;
+            for (int i = 0; i < e.getPointerCount(); i++) t += x ? e.getX(i) : e.getY(i);
+            return t / e.getPointerCount();
+        }
     }
 
     /** Anuncia o receptor na rede para o Mac achar sozinho. */
@@ -485,7 +750,8 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
             ds = new DatagramSocket();
             ds.setBroadcast(true);
             while (running && !Thread.currentThread().isInterrupted()) {
-                byte[] msg = ("DIEGOCAST|" + deviceName() + "|" + VIDEO_PORT).getBytes("UTF-8");
+                byte[] msg = ("DIEGOCAST|" + deviceName().replace("|", " ") + "|" + VIDEO_PORT + "|" + screenSize
+                        + "|" + (tv ? "tv" : "toque") + "|" + monitorSpec).getBytes("UTF-8");
                 List<InetAddress> targets = new ArrayList<>();
                 targets.add(InetAddress.getByName("255.255.255.255"));
                 try {
@@ -524,6 +790,11 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
             return true;
         }
         if (k == KeyEvent.KEYCODE_MENU) {
+            if (e.getAction() == KeyEvent.ACTION_UP) showPanel(!panelShown);
+            return true;
+        }
+        if (k == KeyEvent.KEYCODE_BACK && streaming && (panelShown || !tv)) {
+            // Projetando: Voltar esconde o painel; no celular, Voltar sobre a imagem mostra o painel
             if (e.getAction() == KeyEvent.ACTION_UP) showPanel(!panelShown);
             return true;
         }

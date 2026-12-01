@@ -1,0 +1,852 @@
+{
+  "versao": 1,
+  "motor": "editor",
+  "estado": "editor",
+  "meta": {
+    "titulo": "Encontro 3 · A IA nas mãos dos alunos: como funciona, ética e suporte à aprendizagem",
+    "titulo_barra": "Minicurso Letramento Digital em IA · IFPI — Campus Barras",
+    "arquivo": "aula-03.html",
+    "cronometro_min": 120,
+    "rodape": "<strong>Encontro 3 · A IA nas mãos dos alunos</strong> · Minicurso Letramento Digital em IA — IFPI Campus Barras",
+    "numerar": true,
+    "mostrar_pdf": true,
+    "lang": "pt-BR"
+  },
+  "tema": {
+    "base": "ifpi",
+    "vars": {},
+    "logos": {}
+  },
+  "css_extra": "/* ===== Componentes herdados da versão manual da aula ===== */\n.mini { font-size:.78em; color:var(--tx-apoio); line-height:1.35 }\n/* caixa de prompt (campos a preencher destacados) */\n.prompt { background:#F7FAF8; border:2px dashed var(--ve); border-radius:12px; padding:10px 14px 12px; margin:8px 0 }\n.prompt .pt { font-family:var(--fonte-tit); font-weight:800; font-size:.74em; letter-spacing:.08em; text-transform:uppercase; color:var(--ve); margin:0 0 6px }\n.prompt pre { white-space:pre-wrap; word-break:break-word; font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace; font-size:.78em; line-height:1.5; color:var(--p); margin:0 }\n.prompt pre i { font-style:normal; background:var(--mk); border-radius:4px; padding:0 3px; font-weight:700 }\n.bege .prompt { background:#fff }\n.rev .resp .prompt { margin:8px 0 0; text-align:left }\n/* frase com lacuna e barras de probabilidade */\n.frase { font-family:var(--fonte-tit); font-weight:800; font-size:1.3em; color:var(--bem); text-align:center; margin:6px 0 14px }\n.frase .lac { display:inline-block; min-width:4em; border-bottom:4px solid var(--ve); color:var(--ve) }\n.prob { margin:6px 0 }\n.prob .ln { display:grid; grid-template-columns:8.5em 1fr 3.4em; align-items:center; gap:12px; margin:8px 0; font-weight:700 }\n.prob .br { height:1.15em; background:var(--linha); border-radius:6px; overflow:hidden }\n.prob .br span { display:block; height:100%; background:linear-gradient(90deg,var(--ve),var(--bem)); border-radius:6px }\n.prob .pc { text-align:right; color:var(--tx-apoio); font-variant-numeric:tabular-nums }\n/* etiqueta, selo de nível e caixa de atividade */\n.tag { display:inline-block; border:2px solid var(--ve); color:var(--bem); background:#fff; border-radius:999px; padding:1px 10px; font-weight:800; font-size:.74em; font-family:var(--fonte-tit); margin:0 4px 0 0; vertical-align:middle }\n.nivel { display:inline-flex; align-items:center; justify-content:center; width:1.8em; height:1.8em; border-radius:8px; background:var(--ve); color:#fff; font-weight:900; font-family:var(--fonte-tit); margin-right:6px }\n.ativ { border:3px solid var(--ve); border-radius:14px; background:var(--vd-bg); padding:12px 18px }\n.ativ .rot { font-family:var(--fonte-tit); font-weight:800; font-size:.74em; letter-spacing:.14em; text-transform:uppercase; color:var(--ve) }\n.ativ h3 { margin:2px 0 0 !important }\n/* encaixe em 1280×720 */\n#s3 .bege, #s6 .bege, #s16 .bege, #s21 .bege { margin:0; padding:12px 14px }\n#s3 .bege p, #s6 .bege p { font-size:.95em }\n#s16 .bege h3 { font-size:.98em }\n#s16 .bege p { font-size:.9em; line-height:1.4 }\n#s16 .tag { font-size:.66em; padding:1px 8px }\n#s13 .tb2 td, #s13 .tb2 th, #s14 .tb2 td, #s14 .tb2 th { padding:7px 11px }\n#s14 .tb2 { font-size:15px }\n#s17 .prompt pre, #s18 .prompt pre, #s19 .prompt pre { font-size:.74em; line-height:1.45 }\n#s18 .prompt, #s19 .prompt { margin:0 }\n#s18 .col, #s19 .col, #s21 .col, #s23 .col { justify-content:center }\n#s23 .rev { margin:4px 0; padding:8px 14px }\n/* tabelas com texto corrido: alinhadas à esquerda */\n#s2 .tb2 td, #s2 .tb2 th, #s10 .tb2 td, #s10 .tb2 th, #s12 .tb2 td, #s12 .tb2 th, #s13 .tb2 td, #s13 .tb2 th { text-align:left }\n/* conteúdo curto centralizado na altura do slide */\n#s4 .col, #s7 .col, #s8 .col, #s15 .col, #s17 .col, #s20 .col, #s22 .col, #s25 .col, #s26 .col { justify-content:center }\n/* o produto final tem a caixa de atividade logo acima da lista */\n#s24 .col { justify-content:flex-start }\n/* cartões compactos: não esticam até o rodapé */\n#s3 .grade, #s6 .grade, #s9 .grade, #s16 .grade, #s20 .grade, #s21 .grade, #s22 .grade { align-content:center; grid-auto-rows:min-content }\n/* listas sozinhas na coluna não devem crescer (para centralizar de verdade) */\n#s8 .col > :only-child, #s15 .col > :only-child, #s24 .col > :only-child, #s26 .col > :only-child { flex:0 0 auto }",
+  "slides": [
+    {
+      "layout": "capa",
+      "rotulo": "Minicurso · Encontro 3 de 3",
+      "titulo": "A IA nas mãos dos alunos",
+      "subtitulos": [
+        "Como a IA funciona e como estruturar atividades com uso ético",
+        "02/12/2026 · 19h às 21h · IFPI Campus Barras",
+        "Prof. Diego Cordeiro de Oliveira e equipe",
+        "Instituto Federal do Piauí — Letramento Digital em Ferramentas de IA para Professores"
+      ],
+      "imagem": "img/logo-ifpi-barras-vertical.png"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Roteiro de hoje",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "tabela",
+            "preencher": true,
+            "cabecalho": [
+              "Horário",
+              "Momento"
+            ],
+            "linhas": [
+              [
+                "19h00",
+                "<strong>Revisão</strong>&nbsp;do Encontro 2"
+              ],
+              [
+                "19h05",
+                "<strong>Socialização da Atividade 2</strong> — “Minha aula com IA”&nbsp;"
+              ],
+              [
+                "19h40",
+                "<strong>Como essa tecnologia funciona</strong> — e por que ela erra"
+              ],
+              [
+                "20h00",
+                "<strong>Os alunos usando IA</strong> — níveis de uso, modelos de atividades e prompts para estudantes"
+              ],
+              [
+                "20h35",
+                "<strong>Ética</strong>"
+              ],
+              [
+                "20h50",
+                "<strong>Produto final, avaliação do minicurso e encerramento</strong>"
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Revisão do Encontro 2",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "grade",
+            "proporcao": "1fr 1fr 1fr 1fr",
+            "colunas": [
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "Prompt P·C·T·F·R",
+                  "html": "<p><strong>P</strong>apel, <strong>C</strong>ontexto, <strong>T</strong>arefa, <strong>F</strong>ormato e <strong>R</strong>estrições.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "Fluxo em 7 passos",
+                  "html": "<p>Contexto → plano → apresentação → atividades → rubrica → inclusão → revisão.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "Privacidade",
+                  "html": "<p>Desativar o treinamento, usar chat temporário e seguir o <strong>semáforo</strong>.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "Revisão humana",
+                  "html": "<p>BNCC, conteúdo, gabarito, tempo e vieses: <strong>a aula é sua</strong>.</p>"
+                }
+              ]
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "<p><strong>E quando são os alunos que usam a IA?</strong></p>"
+          }
+        ]
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Socialização · Atividade 2 “Minha aula com IA”",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "texto",
+            "html": "<p><strong>5 minutos:</strong></p>"
+          },
+          {
+            "tipo": "lista",
+            "numerada": true,
+            "itens": [
+              "Qual aula, turma e <strong>ferramenta</strong> você usou?",
+              "Mostre <strong>um prompt</strong> que funcionou bem.",
+              "Conte <strong>algo que a IA errou</strong> e como você corrigiu.",
+              "Como os <strong>alunos reagiram</strong>? O que você faria diferente?",
+              "Quanto <strong>tempo</strong> levou, comparado ao planejamento sem IA?"
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "titulo": "",
+            "html": "<p>Enquanto os colegas apresentam, anote <strong>uma ideia que você vai copiar</strong> e <strong>um erro da IA</strong> que você não tinha imaginado.</p>"
+          }
+        ]
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Parte 1",
+      "titulo": "Como essa tecnologia funciona",
+      "texto": "<p>Para orientar os alunos, precisamos entender o que acontece “por dentro”.</p>"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Como funciona uma LLM",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "grade",
+            "proporcao": "1fr 1fr 1fr",
+            "colunas": [
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "1. Leu muito",
+                  "html": "<p>Foi treinado com <strong>bilhões de textos</strong> da internet, livros e outros materiais.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "2. Aprendeu padrões",
+                  "html": "<p>Não guarda as respostas: aprende <strong>quais palavras costumam vir depois de quais</strong>, em cada contexto.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "3. Prevê a próxima palavra",
+                  "html": "<p>Ao responder, escolhe uma palavra provável, depois outra, e outra… até formar o texto.</p>"
+                }
+              ]
+            ]
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "cd",
+          "titulo": "Comparação útil para os alunos",
+          "html": "<p>É como o <strong>autocompletar do teclado do celular</strong>, só que treinado com uma quantidade gigantesca de textos e capaz de manter o assunto por páginas.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Na prática: qual é a próxima palavra?",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<p class=\"frase\">“Depois da chuva, o rio Marataoan ficou <span class=\"lac\">___</span>”</p>\n<div class=\"prob\">\n  <div class=\"ln\"><span>cheio</span><div class=\"br\"><span style=\"width:46%\"></span></div><span class=\"pc\">46%</span></div>\n  <div class=\"ln\"><span>barrento</span><div class=\"br\"><span style=\"width:21%\"></span></div><span class=\"pc\">21%</span></div>\n  <div class=\"ln\"><span>bonito</span><div class=\"br\"><span style=\"width:12%\"></span></div><span class=\"pc\">12%</span></div>\n  <div class=\"ln\"><span>perigoso</span><div class=\"br\"><span style=\"width:8%\"></span></div><span class=\"pc\">8%</span></div>\n  <div class=\"ln\"><span>azul</span><div class=\"br\"><span style=\"width:2%\"></span></div><span class=\"pc\">2%</span></div>\n</div>"
+          },
+          {
+            "tipo": "texto",
+            "html": "<p class=\"mini\">Valores ilustrativos, para fins didáticos.</p>"
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "ca",
+          "html": "<p><strong>Dinâmica desplugada para a turma:</strong> leia o começo de uma frase e peça aos alunos que “votem” na próxima palavra. Eles acabaram de fazer o que um modelo de linguagem faz!</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Como ela aprendeu a conversar",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "lista",
+            "numerada": true,
+            "itens": [
+              "<strong>Pré-treinamento:</strong> lê enormes quantidades de texto e aprende a prever palavras.",
+              "<strong>Ajuste com exemplos:</strong> pessoas escrevem exemplos de boas perguntas e respostas.",
+              "<strong>Feedback humano:</strong> avaliadores comparam respostas e indicam as melhores e o modelo se ajusta.",
+              "<strong>Regras de segurança:</strong> a empresa define limites (recusar pedidos perigosos, por exemplo)."
+            ]
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "ca",
+          "titulo": "Consequência importante",
+          "html": "<p>Os modelos aprendem a <strong>soar úteis e convincentes</strong>. Isso não garante que ele esteja <strong>certo</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Por que a IA erra (e por que isso importa na escola)",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "grade",
+            "proporcao": "1fr 1fr",
+            "colunas": [
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "Alucinação",
+                  "html": "<p>Gera texto <strong>fluente e falso</strong>: datas, autores, livros e citações que não existem.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "Vieses",
+                  "html": "<p>Reproduz <strong>estereótipos</strong> dos dados (sobre gênero, raça, região, profissões).</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "Bajulação",
+                  "html": "<p>Tende a <strong>concordar com quem pergunta</strong>, mesmo quando a pessoa está errada.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "Limites de conhecimento",
+                  "html": "<p>Tem data de corte, erra contas e <strong>não conhece</strong> a realidade da sua cidade e da sua sala de aula.</p>"
+                }
+              ]
+            ]
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "cd",
+          "html": "<p><strong>Teste:</strong> peça a uma IA “3 livros brasileiros sobre a história de Barras-PI, com autor e ano”. Depois, verifique se eles existem.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "O que parece × o que é",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "tabela",
+            "preencher": true,
+            "cabecalho": [
+              "Parece…",
+              "Mas é…",
+              "Então o aluno deve…"
+            ],
+            "linhas": [
+              [
+                "um <strong>buscador</strong>",
+                "um gerador de texto provável",
+                "conferir em <strong>fontes confiáveis</strong>"
+              ],
+              [
+                "um <strong>professor</strong>",
+                "um assistente sem compromisso com a aprendizagem dele",
+                "usar para <strong>entender</strong>, não para terminar"
+              ],
+              [
+                "uma <strong>pessoa</strong> amiga",
+                "um programa de uma empresa",
+                "proteger os <strong>próprios dados</strong> e os dos colegas"
+              ],
+              [
+                "um <strong>oráculo</strong> imparcial",
+                "um sistema treinado com dados enviesados",
+                "<strong>questionar</strong> e comparar pontos de vista"
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Parte 2",
+      "titulo": "Os alunos usando IA",
+      "texto": "<p>Como estruturar as atividades para que a IA apoie a aprendizagem.</p>"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Eles já usam: muleta ou suporte?",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "tabela",
+            "cabecalho": [
+              "🔴 Muleta (substitui o pensar)",
+              "🟢 Suporte (amplia o pensar)"
+            ],
+            "linhas": [
+              [
+                "Copia a resposta sem ler",
+                "Pede uma <strong>explicação</strong> e tenta resolver sozinho"
+              ],
+              [
+                "Pede a redação pronta",
+                "Escreve primeiro e pede <strong>feedback</strong> para revisar"
+              ],
+              [
+                "Aceita tudo o que a IA diz",
+                "<strong>Confere</strong> em outras fontes e aponta erros"
+              ],
+              [
+                "Esconde que usou",
+                "<strong>Declara</strong> como e para que usou"
+              ]
+            ]
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "ca",
+          "html": "<p>Quando a IA faz o esforço pelo aluno, ele <strong>não aprende</strong>: o pensamento é “terceirizado”. O papel do professor é desenhar atividades em que o esforço continue sendo do estudante.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Antes de tudo: idade mínima e supervisão",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "tabela",
+            "preencher": true,
+            "cabecalho": [
+              "Etapa",
+              "Como os alunos podem usar IA"
+            ],
+            "linhas": [
+              [
+                "<strong>Educação Infantil e Anos Iniciais</strong> (até ~10 anos)",
+                "<strong>Uso demonstrativo:</strong> o professor opera a IA no projetor, a turma pergunta, analisa e critica. Os alunos <strong>não criam contas</strong>."
+              ],
+              [
+                "<strong>Anos Finais</strong> (11 a 14 anos)",
+                "Uso <strong>guiado e supervisionado</strong>, em sala ou no laboratório, só em ferramentas que aceitem a idade e com autorização dos responsáveis."
+              ],
+              [
+                "<strong>Ensino Médio e EJA</strong>",
+                "Uso mais autônomo com&nbsp;declaração de uso."
+              ]
+            ]
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "texto",
+          "html": "<p class=\"mini\"><strong>Termos de uso (meados de 2026):</strong> ChatGPT e Gemini exigem pelo menos 13 anos, com autorização dos responsáveis para menores de 18; Claude exige 18 anos; DeepSeek: confira os termos. Regras mudam: verifique antes de indicar (ECA Digital).</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Nível de uso da IA em atividades.",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "tabela",
+            "preencher": true,
+            "cabecalho": [
+              "Nível",
+              "O que significa",
+              "Exemplo na escola"
+            ],
+            "linhas": [
+              [
+                "<span class=\"nivel\">1</span><strong>Sem IA</strong>",
+                "Atividade feita só pelo estudante",
+                "Prova em sala, produção manuscrita, debate oral"
+              ],
+              [
+                "<span class=\"nivel\">2</span><strong>IA no planejamento</strong>",
+                "IA para ter ideias e organizar, a produção é do aluno",
+                "Pedir ideias de tema para a feira de ciências"
+              ],
+              [
+                "<span class=\"nivel\">3</span><strong>IA em colaboração</strong>",
+                "IA ajuda a revisar e melhorar, com registro do que mudou",
+                "Feedback sobre o rascunho da redação"
+              ],
+              [
+                "<span class=\"nivel\">4</span><strong>IA ampla</strong>",
+                "IA usada em várias etapas, com avaliação crítica do aluno",
+                "Projeto de pesquisa com IA + fontes verificadas"
+              ],
+              [
+                "<span class=\"nivel\">5</span><strong>Exploração da IA</strong>",
+                "A própria IA é objeto de estudo e crítica",
+                "“Caça ao erro”, detetive de vieses"
+              ]
+            ]
+          }
+        ]
+      ],
+      "rodape": []
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Cinco princípios para desenhar atividades com IA",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "lista",
+            "numerada": true,
+            "itens": [
+              "<strong>Avalie o processo, não só o produto:</strong> rascunhos, versões, perguntas feitas e justificativas.",
+              "<strong>Contextualize:</strong> tarefas ligadas à vida local, à turma e à experiência pessoal são difíceis de terceirizar.",
+              "<strong>Inclua momentos sem IA:</strong> explicação oral, produção em sala, resolução no quadro.",
+              "<strong>Peça que o aluno ensine:</strong> “explique para um colega como você chegou à resposta”.",
+              "<strong>Exija a declaração de uso:</strong> qual ferramenta, para quê e o que o aluno mudou."
+            ]
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "cd",
+          "html": "<p>Defina o <strong>nível de uso de IA</strong> no enunciado de cada atividade, assim como você define o prazo e o valor.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Seis modelos de atividades com IA pelos alunos",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "grade",
+            "proporcao": "1fr 1fr 1fr",
+            "colunas": [
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "🔎 Caça ao erro <span class=\"tag\">Nível 5</span>",
+                  "html": "<p>A turma recebe um texto gerado por IA com erros e, com o livro, <strong>encontra e corrige</strong>.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "🧭 IA tutora <span class=\"tag\">Nível 3</span>",
+                  "html": "<p>A IA faz perguntas <strong>em vez de dar respostas,</strong>&nbsp;o aluno registra o caminho.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "✍️ Primeiro eu, depois a IA <span class=\"tag\">Nível 3</span>",
+                  "html": "<p>O aluno escreve, recebe feedback e <strong>reescreve justificando</strong> o que aceitou ou não.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "⚖️ Debate com a IA <span class=\"tag\">Nível 4</span>",
+                  "html": "<p>A IA defende uma posição, o grupo prepara <strong>contra-argumentos com fontes</strong>.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "🕵️ Detetive de vieses <span class=\"tag\">Nível 5</span>",
+                  "html": "<p>Pedir “descreva um cientista” ou “uma família do sertão” e discutir <strong>estereótipos</strong>.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "📚 Verifique a fonte <span class=\"tag\">Nível 4</span>",
+                  "html": "<p>A IA dá 5 afirmações sobre o tema, a turma <strong>checa cada uma</strong> em fontes confiáveis.</p>"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Prompts para os estudantes (1/2): a IA como tutora",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"prompt\"><div class=\"pt\">Para o estudante · IA como tutora (não dá a resposta)</div><pre>Quero aprender <i>[conteúdo]</i>. Sou estudante do <i>[ano/série]</i>.\nAja como um tutor paciente: NÃO me dê a resposta pronta.\nFaça uma pergunta de cada vez, espere a minha resposta e me dê dicas se eu errar.\nQuando eu acertar, peça que eu explique com as minhas palavras.\nNo final, faça um resumo do que aprendi e diga o que ainda devo revisar.</pre></div>"
+          },
+          {
+            "tipo": "texto",
+            "html": "<p class=\"mini\"><strong>Dica:</strong> Uso em sala ou em casa, conforme a idade mínima da ferramenta e com orientação do professor.</p>"
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "ca",
+          "html": "<p>Ensine os alunos a <strong>pedir explicação, não resposta</strong>.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Prompts para os estudantes (2/2): feedback e verificação",
+      "proporcao": "1fr 1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"prompt\"><div class=\"pt\">Feedback sem reescrever o meu texto</div><pre>Sou estudante do <i>[ano/série]</i>. Abaixo está o meu texto sobre <i>[tema]</i>.\nNão reescreva o texto. Aponte no máximo 5 pontos para melhorar (ortografia, organização das ideias, argumentos), explique cada um e dê um exemplo de como eu mesmo posso corrigir.\nMeu texto: <i>[cole aqui]</i></pre></div>"
+          },
+          {
+            "tipo": "texto",
+            "html": "<p class=\"mini\"><strong>Dica:</strong> O estudante entrega o rascunho, o feedback recebido e a versão final: o processo fica visível.</p>"
+          }
+        ],
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"prompt\"><div class=\"pt\">Explicar e mostrar como verificar</div><pre>Explique <i>[tema]</i> em 5 afirmações numeradas.\nPara cada uma, diga como eu posso conferir se é verdade (em que tipo de fonte procurar).\nIndique se alguma afirmação é controversa ou incerta.</pre></div>"
+          },
+          {
+            "tipo": "texto",
+            "html": "<p class=\"mini\"><strong>Dica:</strong> Depois, a turma confere as afirmações no livro didático ou em fontes confiáveis.</p>"
+          }
+        ]
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Prompts para o professor: atividades em que o aluno usa IA",
+      "proporcao": "1fr 1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"prompt\"><div class=\"pt\">Planejar uma atividade com nível de uso de IA</div><pre>Planeje uma atividade sobre <i>[tema]</i> para <i>[ano/série]</i> em que os estudantes usem IA no nível <i>[2 – planejamento / 3 – colaboração / 5 – exploração crítica]</i> da escala de uso de IA.\nInclua: objetivo; o que os estudantes podem e não podem pedir à IA; etapas sem IA (presenciais ou manuscritas); como o estudante vai registrar e declarar o uso; e como vou avaliar o processo, e não só o produto.\nConsidere que <i>[nem todos têm celular ou internet / o uso será no laboratório / a IA será projetada pelo professor]</i>.</pre></div>"
+          }
+        ],
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"prompt\"><div class=\"pt\">Material para “Caça ao erro”</div><pre>Escreva um texto de <i>[150]</i> palavras sobre <i>[tema]</i> para <i>[ano/série]</i> contendo exatamente <i>[3]</i> erros de conteúdo plausíveis (não erros de português).\nDepois, em seção separada chamada PARA O PROFESSOR, liste os erros, a informação correta e onde os estudantes podem verificar.</pre></div>"
+          },
+          {
+            "tipo": "texto",
+            "html": "<p class=\"mini\"><strong>Dica:</strong> Os estudantes recebem só o texto e, em grupos, encontram e corrigem os erros com o livro didático.</p>"
+          }
+        ]
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Declaração de uso de IA (modelo para o estudante)",
+      "proporcao": "1fr 1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "titulo": "No final do trabalho, o aluno responde",
+            "html": "<ol class=\"passos\"><li>Usei IA? <strong>( ) Não ( ) Sim</strong> — qual ferramenta?</li><li><strong>Para quê</strong> usei? (ideias, explicação, revisão…)</li><li>Qual foi a <strong>principal pergunta</strong> que fiz?</li><li>O que eu <strong>mudei</strong> ou não aceitei da resposta?</li><li>Como <strong>conferi</strong> se as informações estavam certas?</li></ol>"
+          }
+        ],
+        [
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "titulo": "Por que funciona",
+            "html": "<ul><li>Torna o uso <strong>visível e honesto</strong>, sem a ideia de “caça às bruxas”.</li><li>Faz o aluno <strong>refletir</strong> sobre o próprio processo.</li><li>Dá ao professor <strong>evidências</strong> para avaliar.</li></ul>"
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "cd",
+          "html": "<p>Declarar o uso <strong>não é confessar culpa</strong>: dentro do nível acertado com o professor, usar IA é permitido.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Ética",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "grade",
+            "proporcao": "1fr 1fr",
+            "colunas": [
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "1. Transparência",
+                  "html": "<p>Usou IA? <strong>Declare</strong>, dentro do nível acertado.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "2. Autoria",
+                  "html": "<p>Entregar como seu o que a IA fez é <strong>plágio</strong>. O trabalho precisa ter a sua voz.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "3. Verificação",
+                  "html": "<p>A IA erra&nbsp;<strong>confira</strong> antes de acreditar e de compartilhar.</p>"
+                }
+              ],
+              [
+                {
+                  "tipo": "destaque",
+                  "estilo": "bege",
+                  "titulo": "4. Privacidade",
+                  "html": "<p>Não coloque na IA <strong>dados, fotos ou voz</strong> seus ou de colegas.</p>"
+                }
+              ]
+            ]
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "bege",
+          "titulo": "5. Respeito",
+          "html": "<p>Montagens e <strong>deepfakes</strong> de colegas ou professores são violência e podem configurar crime.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Para o professor",
+      "proporcao": "1fr 1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "titulo": "O que a IA não substitui",
+            "html": "<ul><li>O <strong>vínculo</strong> e o conhecimento da turma.</li><li>A <strong>avaliação</strong> e as decisões sobre os alunos.</li><li>A mediação do <strong>debate</strong> e da convivência.</li></ul>"
+          }
+        ],
+        [
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "titulo": "Referências para a escola",
+            "html": "<ul><li><strong>UNESCO (2024):</strong> abordagem centrada no ser humano. (https://www.unesco.org/en/digital-education/artificial-intelligence)</li><li><strong>MEC (2026):</strong> Referencial para uso responsável de IA na educação e documento orientador para a educação básica. (https://www.gov.br/mec/pt-br/escolas-conectadas/arquivos/ia-basica.pdf)</li><li><strong>LGPD e ECA Digital:</strong> proteção de dados e de crianças e adolescentes.</li></ul>"
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "cd",
+          "html": "<p>A IA pode <strong>sugerir mas</strong>&nbsp;quem <strong>decide, avalia e responde</strong> pela aprendizagem é o professor.</p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Produto final: sua sequência didática com IA",
+      "topo_proporcao": "1fr",
+      "topo": [
+        {
+          "tipo": "html",
+          "html": "<div class=\"ativ\"><div class=\"rot\">Encerramento do minicurso</div><h3>Reúna o que você produziu nos três encontros em uma sequência didática para aplicar com seus alunos.</h3></div>"
+        }
+      ],
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "lista",
+            "numerada": true,
+            "itens": [
+              "<strong>Identificação:</strong> componente, ano, habilidades da BNCC e número de aulas.",
+              "<strong>Aulas:</strong> o plano e os materiais da Atividade 2, revisados após a aplicação.",
+              "<strong>Uma atividade em que os alunos usam IA,</strong> com o nível de uso definido.",
+              "<strong>Cuidados éticos:</strong> semáforo de dados, idade mínima e declaração de uso.",
+              "<strong>Avaliação:</strong> rubrica e evidências do processo."
+            ]
+          }
+        ]
+      ],
+      "rodape": []
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Avalie o minicurso",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "texto",
+            "html": "<p>Sua opinião ajuda a melhorar as próximas edições e a levar o minicurso a outras redes.</p>"
+          },
+          {
+            "tipo": "lista",
+            "numerada": true,
+            "itens": [
+              "O que foi <strong>mais útil</strong> para a sua prática?",
+              "O que você <strong>já está usando</strong> com seus alunos?",
+              "O que poderia ser <strong>melhor</strong>?",
+              "Que <strong>temas</strong> você gostaria de aprofundar?"
+            ]
+          }
+        ]
+      ],
+      "rodape": [
+        {
+          "tipo": "destaque",
+          "estilo": "cd",
+          "titulo": "Formulário de avaliação",
+          "html": "<p><strong>[inserir link do formulário]</strong></p>"
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Para levar do minicurso",
+      "proporcao": "1fr",
+      "colunas": [
+        [
+          {
+            "tipo": "lista",
+            "numerada": true,
+            "itens": [
+              "<strong>A IA prevê palavras,</strong> não verifica a verdade: ensine os alunos a desconfiar e a conferir.",
+              "<strong>Defina o nível de uso de IA</strong> em cada atividade e avalie o processo.",
+              "<strong>Suporte, não muleta:</strong> a IA deve fazer o aluno pensar mais, e não menos.",
+              "<strong>Proteja dados e pessoas:</strong> semáforo, idade mínima, autorização e respeito.",
+              "<strong>Você é multiplicador:</strong> o que aprendeu aqui chega a centenas de estudantes."
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Letramento Digital em Ferramentas de IA para Professores",
+      "titulo": "Obrigado!",
+      "texto": "<p>Que a IA seja suporte para ensinar e aprender melhor.</p><p>Prof. Diego Cordeiro de Oliveira — <a href=\"mailto:diego.cordeiro@ifpi.edu.br\" style=\"color:#fff\">diego.cordeiro@ifpi.edu.br</a></p><p>IFPI Campus Barras · Equipe do projeto e Secretarias Municipais de Educação</p>"
+    }
+  ]
+}

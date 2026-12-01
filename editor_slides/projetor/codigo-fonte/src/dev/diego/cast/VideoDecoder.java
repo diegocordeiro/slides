@@ -17,6 +17,8 @@ final class VideoDecoder implements AnnexBParser.Listener {
         void onNeedKeyFrame();
         /** Esta TV não tem decodificador para o codec pedido (ex.: HEVC): o Mac deve voltar para H.264. */
         void onCodecUnsupported();
+        /** Tamanho real da imagem que chega (para manter a proporção na tela). */
+        void onVideoSize(int w, int h);
     }
 
     /** Horário de captura (µs, relógio do Mac) do próximo quadro; -1 = sem horário (Mac antigo). */
@@ -41,7 +43,14 @@ final class VideoDecoder implements AnnexBParser.Listener {
 
     String codecName() { return hevc ? "HEVC" : "H.264"; }
 
-    VideoDecoder(Surface s, Events e, boolean hevc) {
+    private final int maxW, maxH;
+
+    VideoDecoder(Surface s, Events e, boolean hevc) { this(s, e, hevc, 1920, 1088); }
+
+    /** maxW/maxH: maior imagem esperada (celular/tablet podem receber mais que 1080p). */
+    VideoDecoder(Surface s, Events e, boolean hevc, int maxW, int maxH) {
+        this.maxW = Math.max(1920, maxW);
+        this.maxH = Math.max(1088, maxH);
         surface = s;
         events = e;
         this.hevc = hevc;
@@ -117,8 +126,8 @@ final class VideoDecoder implements AnnexBParser.Listener {
         }
         byte[] sps = params[hevc ? 1 : 0];
         f.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 3 << 20);
-        f.setInteger("max-width", 1920);
-        f.setInteger("max-height", 1088);
+        f.setInteger("max-width", maxW);
+        f.setInteger("max-height", maxH);
         f.setInteger("priority", 0);           // tempo real
         f.setInteger("low-latency", 1);        // ignorado onde não existe
         final MediaCodec c = MediaCodec.createDecoderByType(mime);
@@ -134,7 +143,15 @@ final class VideoDecoder implements AnnexBParser.Listener {
                 while (alive && codec == c) {
                     try {
                         int o = c.dequeueOutputBuffer(info, 20000);
-                        if (o >= 0) {
+                        if (o == MediaCodec.INFO_OUTPUT_FORMAT_CHANGED) {
+                            MediaFormat of = c.getOutputFormat();
+                            int w = of.getInteger(MediaFormat.KEY_WIDTH), h = of.getInteger(MediaFormat.KEY_HEIGHT);
+                            if (of.containsKey("crop-right") && of.containsKey("crop-left"))
+                                w = of.getInteger("crop-right") - of.getInteger("crop-left") + 1;
+                            if (of.containsKey("crop-bottom") && of.containsKey("crop-top"))
+                                h = of.getInteger("crop-bottom") - of.getInteger("crop-top") + 1;
+                            if (w > 0 && h > 0) events.onVideoSize(w, h);
+                        } else if (o >= 0) {
                             if (nextPtsUs >= 0) c.releaseOutputBuffer(o, renderTime(info.presentationTimeUs));
                             else c.releaseOutputBuffer(o, true);
                             framesShown++;
