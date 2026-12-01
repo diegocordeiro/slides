@@ -794,7 +794,7 @@
     {
       "layout": "conteudo",
       "titulo": "Avalie o minicurso",
-      "proporcao": "1fr",
+      "proporcao": "1fr 1fr",
       "colunas": [
         [
           {
@@ -811,6 +811,12 @@
               "Que <strong>temas</strong> você gostaria de aprofundar?"
             ]
           }
+        ],
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"fig ed-sel\" data-b=\"slides/23/colunas/1/0\" style=\"width: 400px !important; height: 400px !important; max-width: 400px !important; max-height: 400px !important;\"><img src=\"img/forms.png\" alt=\"\" data-img=\"slides/23/colunas/1/0/src\" style=\"width: 400px !important; height: 400px !important; object-fit: contain !important;\"></div>"
+          }
         ]
       ],
       "rodape": [
@@ -818,7 +824,7 @@
           "tipo": "destaque",
           "estilo": "cd",
           "titulo": "Formulário de avaliação",
-          "html": "<p><strong>[inserir link do formulário]</strong></p>"
+          "html": "<p><b>https://forms.gle/QLuLYPQPj4AJBuri7</b></p>"
         }
       ]
     },
