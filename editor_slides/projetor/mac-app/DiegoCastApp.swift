@@ -50,6 +50,16 @@ func parseAulasIndex(_ html: String) -> [Aula] {
     return out
 }
 
+/// Consulta o Chaveiro (abre o programa "security"): só fora da linha principal.
+func checkPairedKeychain() -> Bool {
+    let p = Process()
+    p.executableURL = URL(fileURLWithPath: "/usr/bin/security")
+    p.arguments = ["find-generic-password", "-s", "DiegoCast"]
+    p.standardOutput = FileHandle.nullDevice
+    p.standardError = FileHandle.nullDevice
+    do { try p.run(); p.waitUntilExit(); return p.terminationStatus == 0 } catch { return false }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private var statusItem: NSStatusItem!
@@ -67,6 +77,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var aulasLoading = false
     private var aulasError: String?
     private var opener: Process?
+    private var pairedCache = false
+    private var statusLineItem: NSMenuItem?
+    private var detailLineItem: NSMenuItem?
+    private var shownSymbol = ""
+    private var shownTitle = "?"
+    private var logHandle: FileHandle?
+    private var lastStatsLog = Date.distantPast
+    /// Vigia: hora da última linha de estatística do projetor (nil = fora da fase de transmissão)
+    private var lastStatsAt: Date?
+    private var watchdogRestart = false
     private let defaults = UserDefaults.standard
     private let res = Bundle.main.resourcePath!
     private let logURL = FileManager.default.homeDirectoryForCurrentUser
@@ -114,7 +134,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.delegate = self
         statusItem.menu = menu
         updateIcon()
-        FileManager.default.createFile(atPath: logURL.path, contents: nil)
+        openLogFile(rotate: true)
+        refreshPaired()
+        Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in self?.watchdog() }
+    }
+
+    // MARK: estabilidade
+
+    private func refreshPaired() {
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            let ok = checkPairedKeychain()
+            DispatchQueue.main.async { self?.pairedCache = ok }
+        }
+    }
+
+    /// Projetor sem sinal de vida por 15 s durante a transmissão: encerra e recomeça sozinho.
+    private func watchdog() {
+        guard running, procKind == "projetar", let t = lastStatsAt, Date().timeIntervalSince(t) > 15 else { return }
+        log("VIGIA: o projetor ficou 15 s sem sinal de vida; reiniciando a projeção")
+        lastStatsAt = nil
+        watchdogRestart = true
+        status = "Reiniciando a projeção…"
+        refreshStatusLines()
+        stopProcess()
+    }
+
+    private func refreshStatusLines() {
+        statusLineItem?.title = status
+        detailLineItem?.title = detail
+        detailLineItem?.isHidden = detail.isEmpty
     }
 
     func applicationWillTerminate(_ n: Notification) {
@@ -128,11 +176,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if lastError != nil && !running { symbol = "exclamationmark.triangle" }
         else if running && procKind == "projetar" { symbol = "tv.fill" }
         else { symbol = "tv" }
-        let img = NSImage(systemSymbolName: symbol, accessibilityDescription: "Diego Cast")
-        img?.isTemplate = true
-        statusItem.button?.image = img
-        statusItem.button?.imagePosition = .imageLeft
-        statusItem.button?.title = (running && procKind == "projetar") ? " Ao vivo" : ""
+        let title = (running && procKind == "projetar") ? " Ao vivo" : ""
+        if symbol != shownSymbol {
+            let img = NSImage(systemSymbolName: symbol, accessibilityDescription: "Diego Cast")
+            img?.isTemplate = true
+            statusItem.button?.image = img
+            statusItem.button?.imagePosition = .imageLeft
+            shownSymbol = symbol
+        }
+        if title != shownTitle { statusItem.button?.title = title; shownTitle = title }
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) { loadLessons(force: false); loadDevices(force: false); rebuild(menu) }
@@ -290,11 +342,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let st = NSMenuItem(title: status, action: nil, keyEquivalent: "")
         st.isEnabled = false
         m.addItem(st)
-        if !detail.isEmpty {
-            let dt = NSMenuItem(title: detail, action: nil, keyEquivalent: "")
-            dt.isEnabled = false
-            m.addItem(dt)
-        }
+        statusLineItem = st
+        let dt = NSMenuItem(title: detail, action: nil, keyEquivalent: "")
+        dt.isEnabled = false
+        dt.isHidden = detail.isEmpty
+        m.addItem(dt)
+        detailLineItem = dt
         if let e = lastError, !running {
             let it = NSMenuItem(title: "⚠︎ " + e, action: nil, keyEquivalent: "")
             it.isEnabled = false
@@ -412,6 +465,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         _ = add(m, "Abrir ao iniciar o Mac", #selector(toggleLogin), on: loginEnabled())
         _ = add(m, "Ajuda", #selector(help))
         _ = add(m, "Ver registro", #selector(openLog))
+        _ = add(m, "Gerar relatório de problema", #selector(makeReport))
         m.addItem(.separator())
         _ = add(m, "Sair do Diego Cast", #selector(quit), key: "q")
     }
@@ -476,14 +530,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         launch(kind: "adb", args: args)
     }
 
-    private func isPaired() -> Bool {
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/security")
-        p.arguments = ["find-generic-password", "-s", "DiegoCast"]
-        p.standardOutput = FileHandle.nullDevice
-        p.standardError = FileHandle.nullDevice
-        do { try p.run(); p.waitUntilExit(); return p.terminationStatus == 0 } catch { return false }
-    }
+    private func isPaired() -> Bool { pairedCache }
 
     @objc private func stop() {
         userStopped = true
@@ -660,6 +707,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func finished(_ code: Int32, kind: String) {
         proc = nil
+        lastStatsAt = nil
+        if kind == "parear" || kind == "esquecer" { refreshPaired() }
+        if kind == "projetar" && watchdogRestart {
+            watchdogRestart = false
+            lastError = nil
+            let mode = lastMode, extra = lastExtra
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in self?.startProjection(mode: mode, extra: extra) }
+            return
+        }
         currentMode = 0
         if kind == "parear" || kind == "esquecer" || kind == "adb" {
             status = code == 0 ? "Pronto para projetar" : "Falha"
@@ -689,7 +745,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func consume(_ chunk: String) {
-        log(chunk)
         buffer += chunk
         let clean = buffer.replacingOccurrences(of: "\u{1B}\\[[0-9;]*m", with: "", options: .regularExpression)
         var parts = clean.components(separatedBy: CharacterSet(charactersIn: "\r\n"))
@@ -698,8 +753,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let line = raw.trimmingCharacters(in: .whitespaces)
             if line.isEmpty { continue }
             if line.contains(" fps ·") {
+                lastStatsAt = Date()
+                if Date().timeIntervalSince(lastStatsLog) >= 60 { log(line); lastStatsLog = Date() }
                 let bits = line.components(separatedBy: "·").map { $0.trimmingCharacters(in: .whitespaces) }
-                status = "Ao vivo · " + bits.prefix(2).joined(separator: " · ")
+                if !status.hasPrefix("TV fora do ar") { status = "Ao vivo · " + bits.prefix(2).joined(separator: " · ") }
+                continue
+            }
+            log(line)
+            if line.contains("RECONECTANDO") {
+                status = "TV fora do ar · tentando reconectar…"
+                if line.hasPrefix("!") { lastStatsAt = nil }      // o script espera entre tentativas: vigia em pausa
+            } else if line.hasPrefix("RECONECTADO") {
+                status = "Ao vivo · a TV voltou"
+            } else if line.hasPrefix("MOTIVO:") {
+                detail = "Queda: " + String(line.dropFirst(7)).trimmingCharacters(in: .whitespaces)
+            } else if line.hasPrefix("VIGIA") {
+                detail = line
             } else if line.hasPrefix("✘") {
                 lastError = String(line.dropFirst()).trimmingCharacters(in: .whitespaces)
                     .replacingOccurrences(of: "./projetar.sh --parear", with: "menu Segurança → Parear com a TV…")
@@ -721,7 +790,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 status = line
             }
         }
-        if let m = statusItem.menu, m.highlightedItem == nil { rebuild(m) }
+        refreshStatusLines()
         updateIcon()
     }
 
@@ -763,9 +832,72 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSApp.terminate(nil)
     }
 
+    private func openLogFile(rotate: Bool) {
+        let fm = FileManager.default
+        if rotate, let size = (try? fm.attributesOfItem(atPath: logURL.path))?[.size] as? Int, size > 2_000_000 {
+            let old = logURL.deletingLastPathComponent().appendingPathComponent("DiegoCast.1.log")
+            try? fm.removeItem(at: old)
+            try? fm.moveItem(at: logURL, to: old)
+        }
+        if !fm.fileExists(atPath: logURL.path) { fm.createFile(atPath: logURL.path, contents: nil) }
+        logHandle = try? FileHandle(forWritingTo: logURL)
+        logHandle?.seekToEndOfFile()
+    }
+
+    private static let logTime: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        return f
+    }()
+
+    /// Registro com hora em cada linha; não é apagado ao abrir o app (guarda até 2 MB + o anterior).
     private func log(_ s: String) {
-        guard let d = s.data(using: .utf8), let h = try? FileHandle(forWritingTo: logURL) else { return }
-        h.seekToEndOfFile(); h.write(d); try? h.close()
+        if logHandle == nil { openLogFile(rotate: false) }
+        let stamp = AppDelegate.logTime.string(from: Date())
+        let text = s.split(separator: "\n", omittingEmptySubsequences: true)
+            .map { "\(stamp)  \($0)" }.joined(separator: "\n") + "\n"
+        if let d = text.data(using: .utf8) { logHandle?.write(d) }
+    }
+
+    /// Junta numa pasta tudo que ajuda a entender um problema e mostra no Finder.
+    @objc private func makeReport() {
+        let script = """
+        D="$HOME/Library/Logs/DiegoCast-relatorios/$(date +%Y-%m-%d_%H%M%S)"; mkdir -p "$D"
+        cp "$HOME"/Library/Logs/DiegoCast*.log "$D"/ 2>/dev/null
+        { sw_vers; uname -m; echo; echo "App: $(defaults read "$1/Contents/Info" CFBundleShortVersionString 2>/dev/null)"; \
+          echo "Ajustes:"; defaults read dev.diego.cast.mac 2>/dev/null; } > "$D/sistema.txt"
+        system_profiler SPDisplaysDataType > "$D/telas.txt" 2>&1
+        bash "$1/Contents/Resources/projetar.sh" --listar > "$D/aparelhos.txt" 2>&1
+        ls -t "$HOME"/Library/Logs/DiagnosticReports 2>/dev/null | grep -iE 'diego|diegocap|WindowServer' | head -5 | \
+          while read f; do cp "$HOME/Library/Logs/DiagnosticReports/$f" "$D"/; done
+        pmset -g log 2>/dev/null | grep -E 'Sleep|Wake' | tail -40 > "$D/energia.txt"
+        IP=$(cat "$HOME/.diegocast" 2>/dev/null)
+        if [ -n "$IP" ] && command -v adb >/dev/null; then
+          perl -e 'alarm 6; exec @ARGV' adb connect "$IP:5555" </dev/null >/dev/null 2>&1
+          perl -e 'alarm 10; exec @ARGV' adb -s "$IP:5555" logcat -d -t 3000 </dev/null > "$D/tv-logcat.txt" 2>&1
+        fi
+        echo "$D"
+        """
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/bin/bash")
+        p.arguments = ["-c", script, Bundle.main.bundlePath]
+        var env = ProcessInfo.processInfo.environment
+        env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:" + (env["PATH"] ?? "")
+        p.environment = env
+        p.standardInput = FileHandle.nullDevice
+        let pipe = Pipe()
+        p.standardOutput = pipe
+        p.standardError = FileHandle.nullDevice
+        p.terminationHandler = { _ in
+            let out = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+            let path = out.trimmingCharacters(in: .whitespacesAndNewlines).components(separatedBy: "\n").last ?? ""
+            DispatchQueue.main.async {
+                if !path.isEmpty { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: path)]) }
+            }
+        }
+        status = "Gerando relatório…"
+        refreshStatusLines()
+        do { try p.run() } catch { alert("Diego Cast", "Não consegui gerar o relatório: \(error.localizedDescription)") }
     }
 
     private func alert(_ title: String, _ text: String) {
