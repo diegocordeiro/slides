@@ -435,14 +435,18 @@ echo
 ok "Projetando a tela $TELA em $IP  (qualidade: $QUAL · ${W}x${H} · até ${FPS} fps · $(echo $CODEC | tr a-z A-Z) · cifrado)"
 echo "   Ctrl+C para parar."
 echo
+FALHA_DESDE=0
 while [ "$PAROU" = "0" ]; do
+  INICIO=$(date +%s)
   capturar --host "$IP" --port "$VPORT" "${CTRL_ARGS[@]}" "${EXTRA_CAP[@]}"
   RC=$?
+  [ $(( $(date +%s) - INICIO )) -ge 30 ] && FALHA_DESDE=0     # a sessão chegou a funcionar: zera a contagem
   [ "$PAROU" = "1" ] && break
   case "$RC" in
     3) permissao; limpar; exit 1 ;;
     4) erro "Não foi possível usar a tela $TELA" ;;
     7) aviso "A TV não decodifica HEVC: passando para H.264"; CODEC=h264; continue ;;
+    10) erro "A TV não voltou em 2 minutos. Abra o Diego Cast na TV e projete de novo." ;;
     9)  # a tela do aparelho mudou (Fold aberto/fechado ou girou): refaz a tela virtual no novo tamanho
       sleep 1.2
       R=$(descobrir 2.5 | awk -F'|' -v ip="$IP" '$1 == ip {print; exit}')
@@ -455,7 +459,12 @@ while [ "$PAROU" = "0" ]; do
     6) erro "O app da TV está desatualizado para esta versão do Mac. Rode ./instalar-cast.sh" ;;
     5) erro "A TV não reconheceu este Mac (o código foi trocado na TV?). Pareie de novo: ./projetar.sh --parear" ;;
   esac
+  # Sem conexão com a TV: insiste por até 2 minutos no total, depois desiste com aviso
+  [ "$FALHA_DESDE" = "0" ] && FALHA_DESDE=$(date +%s)
+  if [ $(( $(date +%s) - FALHA_DESDE )) -ge 120 ]; then
+    erro "A TV não respondeu por 2 minutos. Abra o Diego Cast na TV e projete de novo."
+  fi
   echo
-  aviso "Conexão caiu (a TV saiu do app?). Tentando de novo em 2s..."
-  sleep 2
+  aviso "RECONECTANDO: sem resposta da TV ($IP). Tentando de novo em 5s..."
+  sleep 5
 done

@@ -25,3 +25,4 @@ _site/
 .env.*
 !.env.exemplo
 editor_slides/.cache/
+mestrado/projeto_piau/proposta/arquivos_workshop

@@ -168,6 +168,12 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
 
     @Override
     protected void onDestroy() {
+        // Avisa o Mac antes de fechar (espera no máximo 300 ms)
+        try {
+            sender.submit(new Runnable() { @Override public void run() {
+                for (Ctrl c : controls) { try { c.ch.writeRecord("BYE app".getBytes()); } catch (Exception ignored) { } }
+            } }).get(300, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (Exception ignored) { }
         running = false;
         stopServers();
         sender.shutdownNow();
@@ -286,6 +292,7 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
         surfaceView.setSecure(secureOn());          // a camada do vídeo também (precisa ser antes de anexar)
         surfaceView.getHolder().addCallback(this);
         surfaceView.setOnTouchListener(new TouchPointer());
+        surfaceView.setKeepScreenOn(true);                 // sem proteção de tela enquanto o app está aberto
         root.addView(surfaceView, new FrameLayout.LayoutParams(-1, -1));
         buildPanel();
         buildFoldOverlay();
@@ -355,6 +362,7 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
     /** Mostra o código só quando pedido (alunos na sala não devem vê-lo o tempo todo). */
     private void showPairCode(boolean regenerate) {
         if (regenerate) {
+            for (Ctrl c : controls) { final Ctrl cc = c; sendTo(cc, "BYE codigo"); }
             newPairCode();
             closeQuietly(videoClient);
             for (Ctrl c : controls) closeQuietly(c.sock);
@@ -438,6 +446,7 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
     @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int hh) { surface = h.getSurface(); }
     @Override public void surfaceDestroyed(SurfaceHolder h) {
         surface = null;
+        if (videoClient != null) sendControl("BYE tela");   // o Mac registra por que a imagem caiu
         closeQuietly(videoClient);
     }
 
@@ -582,7 +591,7 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
                             s.setSoTimeout(5000);
                             SecureChannel ch = SecureChannel.serverHandshake(s.getInputStream(), s.getOutputStream(),
                                     master, (byte) 'C', rnd);
-                            s.setSoTimeout(0);
+                            s.setSoTimeout(20000);
                             Ctrl me = new Ctrl(s, ch);
                             controls.add(me);
                             final String sz = screenSize;
@@ -746,6 +755,7 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
     /** Anuncia o receptor na rede para o Mac achar sozinho. */
     private void discoveryLoop() {
         DatagramSocket ds = null;
+        int beat = 0;
         try {
             ds = new DatagramSocket();
             ds.setBroadcast(true);
@@ -765,6 +775,7 @@ public class CastActivity extends Activity implements SurfaceHolder.Callback {
                     try { ds.send(new DatagramPacket(msg, msg.length, t, DISCOVERY_PORT)); } catch (Exception ignored) { }
                 }
                 Thread.sleep(1000);
+                if (++beat % 5 == 0 && !controls.isEmpty()) sendControl("PING");   // sinal de vida para o Mac
             }
         } catch (Exception ignored) {
         } finally {

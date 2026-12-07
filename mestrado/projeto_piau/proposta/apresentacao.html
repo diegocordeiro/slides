@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="generator" content="editor_slides">
+  <title>Oficinas de Exploração na Fábrica de IA — processo de criação e utilidade prática</title>
+  <link rel="stylesheet" href="apresentacao.css">
+  <script>try{var q=location.search;if(!/[?&](modo=apresentador|pdf=1)/.test(q)&&matchMedia('(max-width: 820px), (max-height: 500px) and (pointer: coarse)').matches)document.documentElement.classList.add(/[?&]web=1/.test(q)?'movel':'celular-pdf')}catch(e){}</script>
+</head>
+
+<body data-limite="12" data-pdf="apresentacao.pdf">
+  <header class="tb">
+    <div class="tb-left">
+      <img src="img/logo.png" class="tb-logo" alt="">
+      <h2>Oficinas de Exploração na Fábrica de IA</h2>
+    </div>
+    <div class="tb-right">
+      <div class="fz" aria-label="Tamanho do texto">
+        <button onclick="fz(-1)" title="Diminuir tamanho da fonte">A−</button>
+        <span id="fzpct">100%</span>
+        <button onclick="fz(1)" title="Aumentar tamanho da fonte">A+</button>
+      </div>
+      <button class="bpb" id="bnt" onclick="toggleNotas()" title="Mostrar/ocultar roteiro de fala (tecla N)">Roteiro</button>
+      <button class="tmr" id="tmr" onclick="if(event.shiftKey){tmrDefinirLimite()}else{toggleTimer()}" ondblclick="resetTimer()" title="Iniciar/pausar (T) · duplo clique zera · Shift+clique define o limite">00:00 / 12:00</button>
+      <button class="bpb" id="bp" onclick="openPresenter()">Modo apresentador</button>
+      <span class="ct" id="ctr">1 / 10</span>
+      <span class="modo-tag">APRESENTAÇÃO</span>
+    </div>
+  </header>
+  <div class="fita"></div>
+  <div class="sc">
+
+    <!-- SLIDE 1 — Oficinas de Exploração na Fábrica de IA -->
+    <div class="sl" id="s1">
+      <div class="capa">
+        <div class="esq">
+          <div class="rot">Fábrica de IA do Piauí</div>
+          <h1>Oficinas de Exploração na Fábrica de IA</h1>
+          <div class="faixa"></div>
+          <div class="sub">Apresentação:
+<ul>
+<li>Diego Cordeiro de Oliveira</li>
+</ul></div>
+          <div class="sub">Orientador:
+<ul>
+<li>Prof. Dr. Guilherme Amaral Avelino</li>
+</ul></div>
+        </div>
+        <div class="dir"><img src="img/logo_full.png" alt=""><img class="marca" src="img/marca.png" alt=""></div>
+      </div>
+      <div class="nt"><strong>~20 s.</strong> Objetivo: mostrar a André como uma oficina de exploração é criada, dos insumos da demanda aos materiais de registro, e que utilidade prática ela tem, a partir do que o projeto anterior mostrou. Roteiro: onde a oficina entra no fluxo, como é preparada, a agenda, os materiais, o caso aplicado, a utilidade prática e a ligação com a pesquisa.</div>
+    </div>
+
+    <!-- SLIDE 2 — Contexto: a Fábrica de IA -->
+    <div class="sl" id="s2">
+      <div class="slhd"><span class="num">2</span><h2>Contexto: a Fábrica de IA</h2></div>
+      <div class="slbd g" style="grid-template-rows:auto 1fr;">
+        <div class="pergunta"><small>Fábrica de IA</small><span>Estrutura que sistematiza o desenvolvimento de soluções de <b>IA preditiva</b> para órgãos da administração pública estadual, com processos, papéis e <b>artefatos padronizados</b>.</span></div>
+        <div class="grade" style="grid-template-columns:1fr">
+          <div class="col"><div style="display:contents"><div class="fluxo"><div class="et"><span class="num">I</span><div><b>Exploração</b></div><div class="et-sub">onde a oficina acontece</div></div><div class="st">→</div><div class="et"><span class="num">II</span><div><b>Viabilidade e Concepção</b></div><div class="et-sub"></div></div><div class="st">→</div><div class="et"><span class="num">III</span><div><b>Desenvolvimento do MVP</b></div><div class="et-sub"></div></div><div class="st">→</div><div class="et"><span class="num">IV</span><div><b>Piloto Controlado</b></div><div class="et-sub"></div></div><div class="st">→</div><div class="et"><span class="num">V</span><div><b>Entrega e Habilitação</b></div><div class="et-sub"></div></div></div></div><table class="tb2 fill"><tr><th>Artefatos da Exploração</th><th>Finalidade</th></tr><tr><td><strong>DO1</strong> Demanda do órgão</td><td>Formaliza a solicitação e o contexto institucional</td></tr><tr><td><strong>DO2</strong> Lista de stakeholders</td><td>Identifica gestores, especialistas e atores técnicos</td></tr><tr class="hl"><td><strong>DO3</strong> Registro da oficina</td><td>Dores, oportunidades, premissas, restrições e riscos</td></tr><tr><td><strong>DO4</strong> Portfólio de problemas</td><td>Consolida problemas, evidências e oportunidades de IA</td></tr><tr><td><strong>DO5</strong> Portfólio priorizado</td><td>Priorização validada, complexidade e impacto público</td></tr><tr><td><strong>DO6</strong> Problema prioritário</td><td>Escopo, dados, hipótese de valor — entrada da Fase II</td></tr></table></div></div>
+      </div>
+      <div class="nt"><strong>~1 min.</strong> A Fábrica organiza o desenvolvimento de soluções de IA preditiva em cinco fases. A oficina acontece na Exploração e produz o DO3, o registro da oficina. Como cada artefato consome os anteriores, a qualidade do DO3 condiciona o portfólio de problemas (DO4), a priorização (DO5) e o problema prioritário (DO6), que é a entrada da Fase II.</div>
+    </div>
+
+    <!-- SLIDE 3 — A oficina no fluxo da Exploração -->
+    <div class="sl" id="s3">
+      <div class="slhd"><span class="num">3</span><h2>A oficina no fluxo da Exploração</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr">
+          <div class="col"><div style="display:contents"><div class="fluxo"><div class="et"><span class="num">DO1·DO2</span><div><b>Demanda e stakeholders</b></div><div class="et-sub">insumos de entrada</div></div><div class="st">→</div><div class="et"><span class="num">F1.A2</span><div><b>Preparar a oficina</b></div><div class="et-sub">roteiro, agenda, participantes e materiais</div></div><div class="st">→</div><div class="et"><span class="num">F1.A3</span><div><b>Realizar a oficina</b></div><div class="et-sub">sessão única de 4 horas</div></div><div class="st">→</div><div class="et"><span class="num">DO3</span><div><b>Registro da oficina</b></div><div class="et-sub">achados validados e priorizados</div></div><div class="st">→</div><div class="et"><span class="num">DO4·DO5</span><div><b>Mapeamento sistemático</b></div><div class="et-sub">portfólio e priorização</div></div></div></div><div class="grade" style="grid-template-columns:1fr 1fr"><div class="col"><div class="card az grow"><h3>Objetivo da oficina</h3><div class="txt-bloco"><p style="margin:0;">Produzir, em sessão única, um <strong>diagnóstico&nbsp;</strong>sobre dores, gargalos, riscos e oportunidades de automação e de apoio à decisão orientado por dados.</p></div></div></div><div class="col"><div class="card vd grow"><h3>Resultado esperado</h3><div class="txt-bloco"><p style="margin:0;"><strong>Inventário priorizado de problemas por processo</strong>, com as fontes de dados, os sistemas envolvidos e as restrições técnicas conhecidas.</p></div></div></div></div></div></div>
+      </div>
+      <div class="nt"><strong>~1 min.</strong> A preparação (F1.A2) recebe a demanda e a lista de stakeholders. A realização (F1.A3) é uma sessão única de quatro horas. A saída é o registro da oficina, que alimenta o mapeamento sistemático. O ponto é que a oficina já nasce com objetivo e resultado esperado escritos: todos sabem o que precisa sair dela.</div>
+    </div>
+
+    <!-- SLIDE 4 — Como os agentes montam a oficina (F1.A2) -->
+    <div class="sl" id="s4">
+      <div class="slhd"><span class="num">4</span><h2>Como os agentes montam a oficina (F1.A2)</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr">
+          <div class="col"><table class="tb2 fill"><tr><th>Passo</th><th>O que se faz</th><th>Saída</th></tr><tr><td><strong>1</strong> Ler a demanda</td><td>Extrair da demanda os sistemas, as iniciativas e as dificuldades já relatadas</td><td>Insumos a validar na sessão</td></tr><tr><td><strong>2</strong> Definir participantes</td><td>Cobrir decisão, domínio, operação, dados e sistemas e condução</td><td>Papéis, atribuições e situação</td></tr><tr><td><strong>3</strong> Montar a agenda</td><td>Dividir a sessão em blocos temáticos, um por processo</td><td>Agenda com horário e responsável</td></tr><tr><td><strong>4</strong> Escrever o roteiro</td><td>Definir perguntas condutoras e a forma de registro de cada bloco</td><td>Roteiro detalhado por bloco</td></tr><tr><td><strong>5</strong> Preparar materiais</td><td>Formulário, matriz e quadro encadeados, com numeração comum</td><td>Materiais com responsável</td></tr><tr><td><strong>6</strong> Fixar o aceite</td><td>Critérios mínimos e encaminhamentos de encerramento</td><td>Critérios de aceite e ata</td></tr></table></div></div>
+      </div>
+      <div class="nt"><strong>~1 min 30 s — slide central.</strong> Seis passos. O primeiro é o que mais muda o resultado: tudo o que a demanda já diz vira insumo a validar, e a sessão começa confirmando em vez de perguntar do zero. Os participantes são escolhidos por papel, não por nome. A agenda segue os processos da operação. Cada bloco tem perguntas condutoras e uma forma de registro definida antes. A regra de governança é explícita: sem o especialista de domínio não há diagnóstico, então a oficina é reagendada.</div>
+    </div>
+
+    <!-- SLIDE 5 — Agenda gerada (4 horas) -->
+    <div class="sl" id="s5">
+      <div class="slhd"><span class="num">5</span><h2>Agenda gerada (4 horas)</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr">
+          <div class="col"><table class="tb2 fill"><tr><th>Horário</th><th>Bloco</th><th>Conteúdo</th><th>Responsável</th></tr><tr><td>0h00–0h15</td><td>Abertura</td><td>Escopo da Fase I e caráter experimental do ciclo</td><td>Piau</td></tr><tr><td>0h15–0h45</td><td>1 · Contexto e cadeia de valor</td><td>Processo ponta a ponta e sistemas de apoio</td><td>Ponto focal e gestor</td></tr><tr><td>0h45–1h30</td><td>2 · Comercial, preço e crédito</td><td>Cestas, elasticidade, oferta e crédito</td><td>Especialista comercial</td></tr><tr><td>1h45–2h30</td><td>3 · Armazenagem e entrega</td><td>WMS, roteirização, entregas e equipes em campo</td><td>Especialista de operação</td></tr><tr><td>2h30–3h15</td><td>4 · Dados e restrições</td><td>Fontes, bases, integrações e acesso</td><td>TIC e engenheiro de dados</td></tr><tr><td>3h15–3h45</td><td>5 · Priorização</td><td>Impacto, viabilidade, complexidade e status</td><td>Piau (facilitação)</td></tr><tr><td>3h45–4h00</td><td>Encerramento</td><td>Validação do registro e próximos passos</td><td>Piau</td></tr></table><div style="display:contents"><div class="cap">Intervalo de 15 minutos entre os Blocos 2 e 3. Cada bloco tem perguntas condutoras e forma de registro definidas no roteiro.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~1 min.</strong> A agenda vai do geral ao específico: contexto, depois os dois grandes processos do negócio, depois dados e restrições, e só então a priorização. A priorização fica no fim de propósito: ela depende da nota de viabilidade de dados levantada no Bloco 4. Cada bloco tem um responsável do lado da empresa, o que distribui a fala e evita que a sessão dependa de uma pessoa só.</div>
+    </div>
+
+    <!-- SLIDE 6 — Materiais de apoio -->
+    <div class="sl" id="s6">
+      <div class="slhd"><span class="num">6</span><h2>Materiais de apoio</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr">
+          <div class="col"><div style="display:contents"><div class="fluxo"><div class="et"><span class="num">M1</span><div><b>Formulário de dores e oportunidades</b></div><div class="et-sub">Blocos 1 a 4</div></div><div class="st">→</div><div class="et"><span class="num">M2</span><div><b>Matriz de sistemas e dados</b></div><div class="et-sub">Bloco 4</div></div><div class="st">→</div><div class="et"><span class="num">M3</span><div><b>Quadro de priorização</b></div><div class="et-sub">Bloco 5</div></div><div class="st">→</div><div class="et"><span class="num">DO3</span><div><b>Registro validado</b></div><div class="et-sub">segue para o mapeamento</div></div></div></div><div class="grade" style="grid-template-columns:1fr 1fr 1fr"><div class="col"><div class="card grow"><h3>M1 · Formulário</h3><ul><li>Um achado por linha, numerado (R01, R02…)</li><li>Processo e tipo: dor, gargalo, risco ou oportunidade</li><li>Dado necessário e restrição conhecida</li><li>Pré-registro: confirmado, ajustado ou descartado</li></ul></div></div><div class="col"><div class="card grow"><h3>M2 · Matriz</h3><ul><li>Dados, histórico e acesso de cada sistema</li><li>Acesso: disponível, parcial, bloqueado ou a verificar</li><li>Cruzamento oportunidade × sistema gera a nota V</li><li>Pendências com responsável e prazo</li></ul></div></div><div class="col"><div class="card grow"><h3>M3 · Quadro</h3><ul><li>Notas de 1 a 3; impacto e viabilidade com <strong>peso 2</strong></li><li>Escore 2I + 2V + C + S, de 6 a 18</li><li>Faixas: alta ≥ 15, média 11–14, baixa ≤ 10</li><li>Nota 1 em I ou V impede a faixa alta; I = 1 não segue</li></ul></div></div></div></div></div>
+      </div>
+      <div class="nt"><b>Como o escore é calculado:&nbsp;</b><br>Escore = 2I + 2V + C + S. Impacto e viabilidade de dados pesam o dobro de complexidade e status do modelo: sem valor para o negócio ou sem dados, a oportunidade não avança, por mais simples que seja.<div><br></div><div>O intervalo vai de 6 (todas as notas 1) a 18 (todas as notas 3). Impacto e viabilidade respondem por 12 dos 18 pontos.</div><div><br></div><div>Faixas</div><div><br></div><div>Alta (≥ 15): impacto e viabilidade altos, ou um alto e o outro médio com complexidade e status favoráveis. Ex.: 3, 3, 2, 1 = 15; 3, 2, 3, 2 = 15.</div><div>Média (11–14): ex.: todas as notas 2 = 12; 3, 3, 1, 1 = 14; 2, 2, 3, 3 = 14.</div><div>Baixa (≤ 10): ex.: 2, 2, 1, 1 = 10; 1, 2, 2, 2 = 10.</div><div><br></div><div>Por que não há bloqueio escondido: na soma, um ponto forte compensa um fraco. Mas, com o corte em 15, uma nota 1 em I ou em V limita o escore a no máximo 14 (por exemplo, 3, 1, 3, 3 = 14). Ou seja, oportunidade sem dados ou sem impacto nunca chega à faixa alta. Além disso, I = 1 não segue para o mapeamento, salvo decisão justificada.</div><div><br></div><div>Fragilidades:</div><div><br></div><div>Critério S: favorece o modelo que já está em teste (cestas). Para oportunidades que não são de ML, como o BPM, a nota é fixa em S = 2.</div><div>Cortes e pesos sem calibração: 15 e 11 são proposta inicial. O ideal é revisá-los depois da primeira oficina, comparando o escore com o que o grupo de fato priorizou.</div></div>
+    </div>
+
+    <!-- SLIDE 7 — Caso aplicado: Medeiros Distribuidora -->
+    <div class="sl" id="s7">
+      <div class="slhd"><span class="num">7</span><h2>Caso aplicado: Medeiros Distribuidora</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr 1.25fr">
+          <div class="col"><div style="display:contents"><h3 class="tit-bloco">O que a demanda informava</h3></div><div class="grade" style="grid-template-columns:1fr 1fr"><div class="col"><div class="kpi" style="grid-template-rows:repeat(2,1fr);"><div><b>176</b><span>municípios com entrega semanal no Piauí e no Maranhão</span></div><div><b>6</b><span>sistemas especializados, com integração limitada</span></div></div></div><div class="col"><div class="kpi" style="grid-template-rows:repeat(2,1fr);"><div><b>38–39 mil</b><span>notas faturadas por mês</span></div><div><b>5</b><span>modelos de ML desejados, um já em teste interno</span></div></div></div></div></div>
+          <div class="col"><div style="display:contents"><h3 class="tit-bloco">O que chega pronto à sessão</h3></div><table class="tb2 fill"><tr><th>Material</th><th>Conteúdo pré-preenchido</th></tr><tr><td>M1 · Formulário</td><td><strong>9 achados</strong> pré-registrados (P01–P09) para validar</td></tr><tr><td>M2 · Matriz</td><td><strong>6 sistemas</strong> com função e <strong>3 restrições</strong> técnicas já relatadas</td></tr><tr><td>M3 · Quadro</td><td><strong>6 oportunidades</strong> com o status do modelo indicado</td></tr><tr><td>Roteiro</td><td>Perguntas condutoras que citam os sistemas e as iniciativas pelo nome</td></tr></table><div style="display:contents"><div class="cap">A sessão começa validando o que já se sabe.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~1 min 15 s.</strong> Exemplo concreto. A descrição da Medeiros trazia volumes, sistemas, o problema do fluxo puxado e cinco modelos de ML desejados. Na preparação, isso virou nove achados pré-registrados, o inventário dos seis sistemas, três restrições técnicas e seis oportunidades no quadro. As perguntas do roteiro citam o WMS, o Fusion DMS, o maxPromotor e o modelo de cestas pelo nome. Os participantes ainda estão a confirmar: a oficina foi preparada, não realizada.</div>
+    </div>
+
+    <!-- SLIDE 8 — O que o projeto anterior mostrou -->
+    <div class="sl" id="s8">
+      <div class="slhd"><span class="num">8</span><h2>O que o projeto anterior mostrou</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr 1.15fr">
+          <div class="col"><div class="card er grow"><h3>Observado no projeto anterior (SIMO)</h3><ul><li>Na coleta, o projeto já estava na <strong>Fase II</strong></li><li>Os <strong>registros primários</strong> da Exploração não estavam acessíveis</li><li>A Exploração teve de ser <strong>reconstruída</strong> a partir dos documentos consolidados da Fase II</li></ul></div></div>
+          <div class="col"><div class="card vd grow"><h3>O que a oficina estruturada resolve</h3><ul><li><strong>Registro:</strong> os achados são escritos durante a sessão, em formato fixo</li><li><strong>Rastreabilidade:</strong> a numeração liga a fala ao item priorizado</li><li><strong>Pendências visíveis:</strong> acesso a dados sai com responsável e prazo</li><li><strong>Validação formal:</strong> critérios de aceite e assinatura do ponto focal</li><li><strong>Reúso:</strong> o mesmo roteiro serve à próxima demanda, trocando os insumos</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~1 min 30 s.</strong> Este é o ponto principal para o André. No projeto anterior, quando a pesquisa precisou dos registros da Exploração, eles já não estavam acessíveis, e foi preciso reconstruir a fase a partir dos documentos da Fase II. A oficina estruturada ataca exatamente isso: o registro nasce durante a sessão, com formato e numeração fixos, e sai validado e assinado. <em>[Acrescentar aqui exemplos concretos vividos no projeto anterior, se houver.]</em></div>
+    </div>
+
+    <!-- SLIDE 9 — Ganho -->
+    <div class="sl" id="s9">
+      <div class="slhd"><span class="num">9</span><h2>Ganho</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr">
+          <div class="col"><div style="display:contents"><div class="fluxo"><div class="et"><span class="num">1</span><div><b>Demanda em texto</b></div><div class="et-sub">descrição livre da empresa</div></div><div class="st">→</div><div class="et"><span class="num">2</span><div><b>Modelo de dados JSON</b></div><div class="et-sub">empresa, volumes, sistemas, desafios, modelos</div></div><div class="st">→</div><div class="et"><span class="num">3</span><div><b>Materiais em LaTeX</b></div><div class="et-sub">templates da Fábrica preenchidos</div></div><div class="st">→</div><div class="et"><span class="num">4</span><div><b>Registro estruturado</b></div><div class="et-sub">entrada direta para o MAS</div></div></div></div><div class="grade" style="grid-template-columns:1fr"><div class="col"><div class="card az grow"><h3>Para o Piau</h3><div class="txt-bloco"><p style="margin:0;">Oficinas preparadas com o <strong>mesmo padrão de artefato</strong> da Fase I, com menos tempo de preparação e registro comparável entre demandas.</p></div></div></div></div></div></div>
+        <div class="faixa-az"><span>A oficina <b>gera o registro,</b>&nbsp;o MAS <b>consolida,</b>&nbsp;a equipe <b>valida e decide</b>.</span></div>
+      </div>
+      <div class="nt"><strong>~1 min.</strong> Os materiais da Medeiros seguiram o mesmo caminho que o MAS da pesquisa: a descrição da empresa foi organizada num modelo JSON e, daí, nos templates LaTeX da Fábrica. Para a Fábrica, isso padroniza a preparação. Para a pesquisa, resolve o problema da reconstrução: com registros estruturados desde a oficina, o MAS parte de dados primários.</div>
+    </div>
+
+    <!-- SLIDE 10 — Próximos passos e pontos para decisão -->
+    <div class="sl" id="s10">
+      <div class="slhd"><span class="num">10</span><h2>Próximos passos e pontos para decisão</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="card grow"><h3>Próximos passos</h3><ul><li>Confirmar os participantes da oficina da Medeiros</li><li>Realizar a oficina e consolidar o registro (DO3)</li><li>Medir a utilidade: achados pré-registrados confirmados, novos achados, pendências resolvidas e tempo de preparação</li><li>Calibrar pesos e faixas do escore com a primeira aplicação</li></ul></div></div>
+          <div class="col"><div class="card er grow"><h3>Pontos para se decidir</h3><ul><li>Adotar roteiro gerado por MAS e materiais como padrão da atividade F1.A2?</li><li>Os pesos (impacto e viabilidade × 2) e as faixas do escore estão adequados?</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~1 min.</strong> O próximo passo é aplicar: confirmar os participantes, realizar a oficina e medir a utilidade com indicadores simples, comparando o que foi pré-registrado com o que foi confirmado na sessão. Fechar com as três decisões para o André e abrir para comentários.</div>
+    </div>
+
+  </div>
+  <footer class="ft">
+    <span class="txt"><strong>Oficinas de Exploração na Fábrica de IA</strong> · Apresentação para André Soares</span>
+  </footer>
+  <nav class="ctr" aria-label="Navegação da apresentação">
+    <button class="bz" id="bprev" onclick="pv()">Anterior</button>
+    <div class="dots" id="dots" role="group" aria-label="Ir para o slide"></div>
+    <button class="bv" id="bnext" onclick="nx()">Próximo</button>
+    <button class="bp" id="bexp" onclick="exportarPDF()" title="Exportar os slides em PDF — na janela de impressão escolha 'Salvar como PDF', margens 'Nenhuma' e mantenha 'Gráficos de fundo'">Exportar PDF</button>
+  </nav>
+  <script src="apresentacao.js"></script>
+</body>
+
+</html>

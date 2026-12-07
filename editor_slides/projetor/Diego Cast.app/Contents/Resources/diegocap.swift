@@ -297,6 +297,21 @@ final class SecureLink: @unchecked Sendable {
     }
 }
 
+/// Escrita no canal de controle a partir de duas linhas de execução (comandos e sinal de vida).
+final class ControlWriter: @unchecked Sendable {
+    private let fd: Int32
+    private let link: SecureLink
+    private let lock = NSLock()
+    private var alive = true
+    init(fd: Int32, link: SecureLink) { self.fd = fd; self.link = link }
+    func send(_ m: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        guard alive, let r = link.seal(Array(m.utf8)) else { return false }
+        return writeAll(fd, r)
+    }
+    func stop() { lock.lock(); alive = false; lock.unlock() }
+}
+
 // MARK: - Controle remoto da TV → teclas no Mac
 
 /** Recebe (cifrado) os botões do controle do Fire TV e aperta as teclas correspondentes no Mac. */
@@ -310,12 +325,31 @@ func startControl(host: String, port: UInt16, onKeyFrameRequest: @escaping @Send
         while true {
             if let fd = tcpConnect(host, port) {
                 if let link = try? SecureLink(fd: fd, purpose: UInt8(ascii: "C")) {
-                    var tv = timeval(tv_sec: 0, tv_usec: 0)   // sem tempo-limite depois de autenticado
+                    // A TV manda sinal de vida a cada 5 s; 15 s sem nada = TV parou de responder
+                    var tv = timeval(tv_sec: 15, tv_usec: 0)
                     setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &tv, socklen_t(MemoryLayout<timeval>.size))
                     step("controle autenticado")
-                    if !extAnnounce.isEmpty, let r = link.seal(Array("EXT \(extAnnounce)".utf8)) { _ = writeAll(fd, r) }
+                    let writer = ControlWriter(fd: fd, link: link)
+                    if !extAnnounce.isEmpty { _ = writer.send("EXT \(extAnnounce)") }
+                    let pinger = Thread {
+                        while true {
+                            Thread.sleep(forTimeInterval: 5)
+                            if !writer.send("PING") { return }
+                        }
+                    }
+                    pinger.start()
+                    var lastRx = Date()
                     while let rec = link.readRecord() {
+                        lastRx = Date()
                         guard let cmd = String(bytes: rec, encoding: .ascii) else { continue }
+                        if cmd == "PING" { continue }
+                        if cmd.hasPrefix("BYE ") {
+                            let why = String(cmd.dropFirst(4))
+                            say("MOTIVO: " + (why == "app" ? "o app Diego Cast foi fechado na TV"
+                                : why == "tela" ? "a imagem foi coberta na TV (proteção de tela, outro app ou TV desligada)"
+                                : why == "codigo" ? "o código de pareamento foi trocado na TV" : why))
+                            continue
+                        }
                         if cmd == "KEY" { onKeyFrameRequest(); continue }    // a TV precisa de um quadro-chave
                         if cmd.hasPrefix("SIZE ") { handleSize(cmd); continue }   // tamanho da tela do aparelho
                         if cmd.hasPrefix("P ") { if !ignoreSlideKeys { pointer(cmd) }; continue }   // toque → mouse
@@ -325,6 +359,8 @@ func startControl(host: String, port: UInt16, onKeyFrameRequest: @escaping @Send
                         CGEvent(keyboardEventSource: src, virtualKey: code, keyDown: true)?.post(tap: .cghidEventTap)
                         CGEvent(keyboardEventSource: src, virtualKey: code, keyDown: false)?.post(tap: .cghidEventTap)
                     }
+                    if Date().timeIntervalSince(lastRx) >= 14 { say("MOTIVO: a TV parou de responder (sem sinal de vida por 15 s)") }
+                    writer.stop()
                 }
                 close(fd)
             }
@@ -346,43 +382,98 @@ final class Sink: @unchecked Sendable {
     private var fd: Int32 = -1
     private let lock = NSLock()
     private var link: SecureLink?
+    private var connected = false
+    private var reconnecting = false
     var bytes = 0
+    /// Chamado ao reconectar: a TV precisa de um quadro-chave para voltar a mostrar a imagem
+    var onReconnected: (@Sendable () -> Void)?
 
     init() {
         if !outFile.isEmpty {
             fd = open(outFile, O_WRONLY | O_CREAT | O_TRUNC, 0o644)
             if fd < 0 { fail("Não consegui criar \(outFile)", 1) }
+            connected = true
             return
         }
         if pairingCode.isEmpty { fail("NAO_PAREADO: este Mac ainda não foi pareado com a TV", 5) }
-        guard let f = tcpConnect(host, port) else { fail("Não conectou em \(host):\(port) (o Diego Cast está aberto na TV?)", 2) }
-        fd = f
+        // Primeira conexão: a TV tem de responder ANTES de qualquer tela virtual ser criada
+        if !connectOnce(fatal: true) { fail("Não conectou em \(host):\(port) (o Diego Cast está aberto na TV?)", 2) }
+    }
+
+    /// Conecta e faz o aperto de mão. Falta de pareamento é sempre fatal; rede fora só é fatal na primeira vez.
+    private func connectOnce(fatal: Bool) -> Bool {
+        guard let f = tcpConnect(host, port) else { return false }
+        let l: SecureLink
         do {
-            link = try SecureLink(fd: fd, purpose: UInt8(ascii: useHEVC ? "h" : "v"))
+            l = try SecureLink(fd: f, purpose: UInt8(ascii: useHEVC ? "h" : "v"))
         } catch LinkError.notPaired {
+            close(f)
             fail("NAO_PAREADO: a TV em \(host) não reconheceu o código (pareie de novo, ou não é a sua TV)", 5)
         } catch {
-            fail("A TV não completou o aperto de mão seguro (app da TV desatualizado?)", 6)
+            close(f)
+            if fatal { fail("A TV não completou o aperto de mão seguro (app da TV desatualizado?)", 6) }
+            return false
         }
         var noTimeout = timeval(tv_sec: 0, tv_usec: 0)
-        setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, &noTimeout, socklen_t(MemoryLayout<timeval>.size))
+        setsockopt(f, SOL_SOCKET, SO_RCVTIMEO, &noTimeout, socklen_t(MemoryLayout<timeval>.size))
+        // Envio travado por mais de 4 s = TV fora do ar (desligada, sem Wi‑Fi): não deixa o codificador preso
+        var sendTimeout = timeval(tv_sec: 4, tv_usec: 0)
+        setsockopt(f, SOL_SOCKET, SO_SNDTIMEO, &sendTimeout, socklen_t(MemoryLayout<timeval>.size))
         var lowat: Int32 = 64 * 1024   // TCP_NOTSENT_LOWAT (0x201): limita o que fica na fila de envio
-        setsockopt(fd, Int32(IPPROTO_TCP), 0x201, &lowat, socklen_t(MemoryLayout<Int32>.size))
+        setsockopt(f, Int32(IPPROTO_TCP), 0x201, &lowat, socklen_t(MemoryLayout<Int32>.size))
         var sndbuf: Int32 = 512 * 1024
-        setsockopt(fd, SOL_SOCKET, SO_SNDBUF, &sndbuf, socklen_t(MemoryLayout<Int32>.size))
+        setsockopt(f, SOL_SOCKET, SO_SNDBUF, &sndbuf, socklen_t(MemoryLayout<Int32>.size))
+        lock.lock()
+        fd = f; link = l; connected = true
+        lock.unlock()
+        return true
     }
 
     func send(_ d: [UInt8], ptsUs: UInt64 = 0) {
-        lock.lock(); defer { lock.unlock() }
+        lock.lock()
+        guard connected else { lock.unlock(); return }          // reconectando: descarta o quadro
         var out = d
         if let l = link {                        // em rede: sempre cifrado, com o horário de captura na frente
             var ts = [UInt8](repeating: 0, count: 8)
             for k in 0..<8 { ts[7 - k] = UInt8((ptsUs >> (8 * UInt64(k))) & 0xff) }
-            guard let sealed = l.seal(ts + d) else { fail("Falha ao cifrar o vídeo", 1) }
+            guard let sealed = l.seal(ts + d) else { lock.unlock(); fail("Falha ao cifrar o vídeo", 1) }
             out = sealed
         }
-        if !writeAll(fd, out) { fail("Conexão encerrada pela TV", 2) }
+        if !writeAll(fd, out) {
+            if !outFile.isEmpty { lock.unlock(); fail("Falha ao gravar \(outFile)", 1) }
+            close(fd); fd = -1; link = nil; connected = false
+            let start = !reconnecting
+            reconnecting = true
+            lock.unlock()
+            if start { startReconnect() }
+            return
+        }
         bytes += d.count
+        lock.unlock()
+    }
+
+    /// A tela virtual e a captura continuam; só a conexão com a TV é refeita (as janelas não mudam de lugar).
+    private func startReconnect() {
+        say("RECONECTANDO: a TV parou de receber a imagem; tentando de novo por até 2 minutos")
+        let t = Thread { [self] in
+            let began = Date()
+            var waits: [Double] = [2, 5, 10]
+            var attempt = 0
+            while Date().timeIntervalSince(began) < 120 {
+                let w = waits.isEmpty ? 15 : waits.removeFirst()
+                Thread.sleep(forTimeInterval: w)
+                attempt += 1
+                if connectOnce(fatal: false) {
+                    lock.lock(); reconnecting = false; lock.unlock()
+                    say("RECONECTADO: a TV voltou (tentativa \(attempt))")
+                    onReconnected?()
+                    return
+                }
+                say("RECONECTANDO: tentativa \(attempt) sem resposta da TV")
+            }
+            fail("TV_FORA: a TV não voltou em 2 minutos; projeção encerrada", 10)
+        }
+        t.start()
     }
 }
 
@@ -652,6 +743,8 @@ struct DiegoCap {
             exit(0)
         }
         guard displayN >= 1 else { fail("Número de tela inválido", 4) }
+        step("conectando na TV antes de preparar a tela")
+        let sink = Sink()
         let display: SCDisplay
         var virtualDisplay: CGVirtualDisplay? = nil
         if displayN <= content.displays.count {
@@ -687,7 +780,12 @@ struct DiegoCap {
             } else {
                 settings.modes = [CGVirtualDisplayMode(width: UInt32(W), height: UInt32(H), refreshRate: 60)]
             }
-            if !vd.applySettings(settings) { fail("O macOS recusou criar a tela virtual", 4) }
+            var applied = vd.applySettings(settings)
+            for _ in 0..<5 where !applied {          // a tela anterior pode ainda estar saindo: espera e tenta de novo
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                applied = vd.applySettings(settings)
+            }
+            if !applied { fail("O macOS recusou criar a tela virtual", 4) }
             virtualDisplay = vd
             followDeviceSize = true
             if hiDPI { useRetinaMode(vd.displayID, pixelsWide: W, pixelsHigh: H) }
@@ -729,10 +827,9 @@ struct DiegoCap {
             cfg.scalesToFit = true
         }
 
-        step("abrindo saída")
-        let sink = Sink()
         step("criando codificador")
         let encoder = Encoder(sink: sink)
+        sink.onReconnected = { encoder.requestKeyFrame() }
         step("iniciando captura")
         let capture = Capture(encoder: encoder)
         let filter = SCContentFilter(display: display, excludingWindows: [])
