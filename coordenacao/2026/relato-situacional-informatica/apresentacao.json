@@ -75,7 +75,7 @@
         [
           {
             "tipo": "html",
-            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:repeat(4,1fr);flex:1\"><div class=\"rl-tile k-vd rt\"><span class=\"n\">01</span><div class=\"rl-hd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"></path><path d=\"M9 4v14M15 6v14\"></path></svg></span><h4>Contexto</h4></div><p>A oferta aprovada para 2027 e como a comissão se organiza.</p><span class=\"t\">~3 min</span></div><div class=\"rl-tile k-az rt\"><span class=\"n\">02</span><div class=\"rl-hd\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"m8 12 3 3 5-6\"></path></svg></span><h4>O que já foi feito</h4></div><p>Andamento do plano, linha do tempo, ofícios e processos.</p><span class=\"t\">~5 min</span></div><div class=\"rl-tile k-am rt\"><span class=\"n\">03</span><div class=\"rl-hd\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20z\"></path><path d=\"M12 10v4M12 17h.01\"></path></svg></span><h4>Desafios e horário</h4></div><p>Docentes, laboratórios, acervo e a <strong>previsão de horário</strong> de todas as turmas.</p><span class=\"t\">~6 min</span></div><div class=\"rl-tile k-ro rt\"><span class=\"n\">04</span><div class=\"rl-hd\"><span class=\"rl-badge k-ro\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 18h6M10 21h4\"></path><path d=\"M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z\"></path></svg></span><h4>Estratégias e recomendações</h4></div><p>Próximos passos até março e o que recomendamos à Direção.</p><span class=\"t\">~6 min</span></div></div></div>"
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:repeat(4,1fr);flex:1\"><div class=\"rl-tile k-vd rt\"><span class=\"n\">01</span><div class=\"rl-hd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"></path><path d=\"M9 4v14M15 6v14\"></path></svg></span><h4>Contexto</h4></div><p>A oferta aprovada para 2027 e como a comissão se organiza.</p><span class=\"t\">~3 min</span></div><div class=\"rl-tile k-az rt\"><span class=\"n\">02</span><div class=\"rl-hd\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"m8 12 3 3 5-6\"></path></svg></span><h4>O que já foi feito</h4></div><p>Andamento do plano, linha do tempo, ofícios e processos.</p><span class=\"t\">~5 min</span></div><div class=\"rl-tile k-am rt\"><span class=\"n\">03</span><div class=\"rl-hd\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20z\"></path><path d=\"M12 10v4M12 17h.01\"></path></svg></span><h4>Desafios e horário</h4></div><p>Docentes, laboratórios, acervo e a <strong>previsão de horário</strong> de todas as turmas.</p><span class=\"t\">~6 min</span></div><div class=\"rl-tile k-ro rt\"><span class=\"n\">04</span><div class=\"rl-hd\"><span class=\"rl-badge k-ro\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 18h6M10 21h4\"></path><path d=\"M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z\"></path></svg></span><h4>Estratégias e riscos</h4></div><p>Próximos passos até março e o que recomendamos à Direção.</p><span class=\"t\">~6 min</span></div></div></div>"
           }
         ]
       ],
@@ -437,13 +437,13 @@
     {
       "layout": "secao",
       "rotulo": "Parte 5",
-      "titulo": "Estratégias e recomendações",
+      "titulo": "Estratégias e Riscos",
       "texto": "O que fazer até março de 2027",
       "imagem": "img/secao_estrategias.svg"
     },
     {
       "layout": "conteudo",
-      "titulo": "Estratégias de superação",
+      "titulo": "Estratégias",
       "colunas": [
         [
           {
