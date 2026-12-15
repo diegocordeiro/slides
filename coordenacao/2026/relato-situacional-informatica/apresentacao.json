@@ -3,13 +3,13 @@
   "motor": "editor",
   "estado": "editor",
   "meta": {
-    "titulo": "Relato situacional · Coordenação do Curso Técnico em Informática · 15/12/2026",
-    "titulo_barra": "Relato situacional · Informática 2027",
+    "titulo": "Relato · Coordenação do Curso Técnico em Informática · 15/12/2026",
+    "titulo_barra": "Relato · Informática 2027",
     "arquivo": "relato.html",
     "cronometro_min": 20,
-    "rodape": "<strong>Relato situacional · Informática</strong> · Comissão de implantação do Curso Técnico em Informática · IFPI Campus Barras · 15/12/2026",
+    "rodape": "<strong>Relato · Informática</strong> · Comissão de implantação do Curso Técnico em Informática · IFPI Campus Barras · 15/12/2026",
     "numerar": true,
-    "mostrar_pdf": true,
+    "mostrar_pdf": false,
     "lang": "pt-BR"
   },
   "tema": {
