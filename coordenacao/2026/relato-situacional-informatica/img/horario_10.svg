@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="1200" height="430" fill="#fff"/>
+<rect x="72.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="183.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Segunda</text>
+<rect x="298.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="409.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Terça</text>
+<rect x="524.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="635.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Quarta</text>
+<rect x="750.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="861.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Quinta</text>
+<rect x="976.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="1087.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Sexta</text>
+<text x="60" y="93.0" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">18:00</text>
+<rect x="72.0" y="42.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="42.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="42.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="42.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="42.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="189.0" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">19:00</text>
+<rect x="72.0" y="138.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="138.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="138.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="138.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="138.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="285.0" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">20:00</text>
+<rect x="72.0" y="234.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="234.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="234.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="234.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="234.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="381.0" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">21:00</text>
+<rect x="72.0" y="330.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="330.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="330.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="330.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="330.0" width="222.0" height="92.0" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="42.0" width="222.0" height="188.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="310.0" y="135.5" fill="#085041" font-size="15" font-weight="700">Poluição Ambiental</text>
+<text x="310.0" y="153.5" fill="#0F6E56" font-size="11">Sala 05 · Prof. Geoprocessamento</text>
+<rect x="72.0" y="234.0" width="222.0" height="92.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="84.0" y="279.5" fill="#085041" font-size="15" font-weight="700">Poluição Ambiental</text>
+<text x="84.0" y="297.5" fill="#0F6E56" font-size="11">Sala 05 · Prof. Geoprocessamento</text>
+<rect x="72.0" y="42.0" width="222.0" height="188.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<rect x="72.0" y="42.0" width="6" height="188.0" rx="3" fill="#0F6E56"/>
+<text x="84.0" y="127.0" fill="#085041" font-size="15" font-weight="700">Geotecnologias</text>
+<text x="84.0" y="144.0" fill="#085041" font-size="15" font-weight="700">Aplicadas</text>
+<text x="84.0" y="162.0" fill="#0F6E56" font-size="11">Lab. Inf. 01 · Prof. Geoprocessame</text>
+<rect x="524.0" y="234.0" width="222.0" height="188.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<rect x="524.0" y="234.0" width="6" height="188.0" rx="3" fill="#0F6E56"/>
+<text x="536.0" y="319.0" fill="#085041" font-size="15" font-weight="700">Geotecnologias</text>
+<text x="536.0" y="336.0" fill="#085041" font-size="15" font-weight="700">Aplicadas</text>
+<text x="536.0" y="354.0" fill="#0F6E56" font-size="11">Lab. Inf. 01 · Prof. Geoprocessame</text>
+<rect x="750.0" y="234.0" width="222.0" height="188.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="762.0" y="327.5" fill="#085041" font-size="15" font-weight="700">Legislação Ambiental</text>
+<text x="762.0" y="345.5" fill="#0F6E56" font-size="11">Sala 05 · Prof. Geografia</text>
+<rect x="524.0" y="42.0" width="222.0" height="92.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="536.0" y="87.5" fill="#085041" font-size="15" font-weight="700">Legislação Ambiental</text>
+<text x="536.0" y="105.5" fill="#0F6E56" font-size="11">Sala 05 · Prof. Geografia</text>
+<rect x="976.0" y="42.0" width="222.0" height="188.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="988.0" y="127.0" fill="#085041" font-size="15" font-weight="700">Avaliação de Impacto</text>
+<text x="988.0" y="144.0" fill="#085041" font-size="15" font-weight="700">Ambiental</text>
+<text x="988.0" y="162.0" fill="#0F6E56" font-size="11">Sala 05 · Prof. Biologia 2</text>
+<rect x="750.0" y="42.0" width="222.0" height="188.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="762.0" y="127.0" fill="#085041" font-size="15" font-weight="700">Avaliação de Impacto</text>
+<text x="762.0" y="144.0" fill="#085041" font-size="15" font-weight="700">Ambiental</text>
+<text x="762.0" y="162.0" fill="#0F6E56" font-size="11">Sala 05 · Prof. Biologia 2</text>
+<rect x="298.0" y="234.0" width="222.0" height="188.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="310.0" y="319.0" fill="#085041" font-size="15" font-weight="700">Manejo Ecológico do</text>
+<text x="310.0" y="336.0" fill="#085041" font-size="15" font-weight="700">Solo</text>
+<text x="310.0" y="354.0" fill="#0F6E56" font-size="11">Sala 05 · Prof. Geoprocessamento</text>
+<rect x="72.0" y="330.0" width="222.0" height="92.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="84.0" y="367.0" fill="#085041" font-size="15" font-weight="700">Manejo Ecológico do</text>
+<text x="84.0" y="384.0" fill="#085041" font-size="15" font-weight="700">Solo</text>
+<text x="84.0" y="402.0" fill="#0F6E56" font-size="11">Sala 05 · Prof. Geoprocessamento</text>
+<rect x="976.0" y="234.0" width="222.0" height="188.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="988.0" y="327.5" fill="#085041" font-size="15" font-weight="700">Saneamento Ambiental I</text>
+<text x="988.0" y="345.5" fill="#0F6E56" font-size="11">Sala 05 · Prof. Biologia 2</text>
+<rect x="524.0" y="138.0" width="222.0" height="92.0" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="536.0" y="183.5" fill="#085041" font-size="15" font-weight="700">Saneamento Ambiental I</text>
+<text x="536.0" y="201.5" fill="#0F6E56" font-size="11">Sala 05 · Prof. Biologia 2</text>
+</svg>

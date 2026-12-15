@@ -1,0 +1,1547 @@
+{
+  "versao": 1,
+  "motor": "editor",
+  "estado": "editor",
+  "meta": {
+    "titulo": "Informática Aplicada · Aula 08 — Google Apresentações: slides na nuvem",
+    "titulo_barra": "Informática Aplicada · Aula 08",
+    "arquivo": "aula08.html",
+    "cronometro_min": 100,
+    "rodape": "<strong>Aula 08 · Google Apresentações</strong> · Informática Aplicada — Meio Ambiente · IFPI · Prof. Diego Cordeiro",
+    "numerar": true,
+    "mostrar_pdf": true,
+    "lang": "pt-BR"
+  },
+  "tema": {
+    "base": "neutro",
+    "vars": {
+      "--az": "#14342B",
+      "--aze": "#0B231C",
+      "--azc": "#E8F3EE",
+      "--azc-bd": "#C5E0D3",
+      "--ve": "#0E9F6E",
+      "--ves": "#E7F7F0",
+      "--mk": "#CDEFE0",
+      "--bg": "#F1F5F3",
+      "--p": "#0F1F1A",
+      "--c": "#41524C",
+      "--bem": "#0B7A55",
+      "--bem2": "#115E59",
+      "--capa-dir": "#1F4D3F",
+      "--fita2": "#34D399",
+      "--rot-claro": "#A7F3D0",
+      "--destaque": "#6EE7B7",
+      "--tela": "#F1F5F3",
+      "--card-bg": "#F8FAF9",
+      "--linha": "#E2E8E5",
+      "--nota-bg": "#ECFDF5",
+      "--nota-bd": "#A7F3D0",
+      "--ov1": "rgba(11, 35, 28, .55)",
+      "--ov2": "rgba(17, 94, 89, .35)",
+      "--vd-bg": "#ECFDF5",
+      "--vd-bd": "#A7F3D0",
+      "--vd-tx": "#047857",
+      "--aviso-bg": "#FFF7E6",
+      "--aviso-tx": "#7A4B00",
+      "--tx-apoio": "#41524C"
+    },
+    "logos": {
+      "barra": "img/logo_aula.svg",
+      "capa": null,
+      "rodape": "img/logo_aula.svg",
+      "marca": null
+    }
+  },
+  "css_extra": "/* ===== Aula 07 — componentes (base da Aula 06) ===== */\n.ic { width:22px; height:22px; flex-shrink:0 }\n.lead { font-size:18px; line-height:1.5; color:var(--c); margin:0 }\n.lead strong { color:var(--p) }\n.slbd.g > .grade:first-child:has(.lead) { align-self:start }\n.lead-card { justify-content:center; gap:14px; padding:20px 24px }\n.lead-card .lead + .lead { margin-top:12px }\n.slbd.g a { color:var(--bem); font-weight:600 }\n.mini { font-size:15px !important; color:var(--tx-apoio); line-height:1.4 }\n/* cartões com ícone e cor de acento */\n.card.cx { --k:var(--ve); border-top:4px solid var(--k); flex:1 1 0; gap:8px; justify-content:center; padding:16px 20px }\n.cx-bd p { font-size:17.5px !important; line-height:1.5 }\n.card.cx.k2 { --k:#0EA5E9 } .card.cx.k3 { --k:#F59E0B } .card.cx.k4 { --k:#8B5CF6 }\n.cx-hd { display:flex; align-items:center; gap:10px }\n.cx-hd h3 { margin:0 !important; color:var(--p) !important; font-size:18px }\n.cic { width:38px; height:38px; border-radius:10px; display:grid; place-items:center; color:var(--k);\n  background:color-mix(in srgb, var(--k) 13%, #fff); flex-shrink:0 }\n.cx-bd p { margin:0 } .cx-bd p + p { margin-top:8px }\n/* linha do tempo */\n.tl { list-style:none; margin:0; display:flex; flex-direction:column; justify-content:space-between; height:100%; position:relative; padding-left:6px }\n.tl::before { content:\"\"; position:absolute; left:15px; top:12px; bottom:12px; width:3px; background:linear-gradient(var(--ve),var(--fita2)) }\n.tl li { position:relative; padding:4px 0 4px 40px !important; margin:0 !important }\n.tl li::before { content:\"\" !important; position:absolute; left:2px !important; top:7px !important; width:20px !important; height:20px !important;\n  border-radius:50%; background:#fff !important; border:4px solid var(--ve); margin:0 !important }\n.tl li.hoje::before { background:var(--ve) !important }\n.tl b { display:block; color:var(--bem); font-size:17px }\n.tl span { display:block; font-size:16px; line-height:1.4; color:var(--c) }\n/* figuras sem moldura */\n.fig.fig-limpa { border:0; background:transparent; padding:0 }\n.fig svg.browser { width:100%; height:100%; max-height:100% }\n/* atividade */\n.ativ { justify-content:center; gap:10px; padding:22px 26px }\n.ativ-tit { font-size:24px !important; line-height:1.25; color:var(--p) !important; margin:0 !important }\n.ativ p { margin:0 }\n.ativ .dica { font-size:15px; color:var(--vd-tx); font-style:italic }\n.tag-tempo { align-self:flex-start; display:inline-flex; gap:6px; align-items:center; background:var(--ve); color:#fff; font-weight:700;\n  font-size:14px; padding:5px 12px; border-radius:20px }\n.tag-tempo .ic { width:18px; height:18px }\n/* níveis de ISP */\n.niveis { display:flex; flex-direction:column; gap:10px; justify-content:center; height:100% }\n.nv { border-radius:12px; padding:10px 14px; border-left:6px solid; background:var(--card-bg) }\n.nv b { display:block; font-size:17px } .nv span { font-size:15.5px; line-height:1.4; color:var(--c) }\n.nv.l { border-color:#A7F3D0 } .nv.m { border-color:#115E59 } .nv.a { border-color:#0B231C } .nv.p { border-color:#F59E0B; background:#FFF7E6 }\n/* links externos */\n.lk { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--p) !important; background:#fff; border:1px solid var(--linha);\n  border-radius:12px; padding:10px 14px; transition:border-color .15s, box-shadow .15s; flex:0 0 auto }\n.lk:hover { border-color:var(--ve); box-shadow:0 4px 14px rgba(14,159,110,.15) }\n.lk > .ic:first-child { width:30px; height:30px; color:var(--ve) }\n.lk span { display:flex; flex-direction:column; min-width:0; flex:1 }\n.lk b { font-size:16px } .lk small { font-size:14px; color:var(--c); font-weight:400; line-height:1.35 }\n.lk em { font-size:13px; color:var(--bem); font-style:normal; font-weight:600 }\n.lk .lk-ext { width:18px; height:18px; color:var(--c) }\n.lks2 { display:grid; grid-template-columns:1fr 1fr; gap:14px }\n.destaque-local { display:flex; gap:12px; align-items:flex-start; margin-top:14px; background:#FFF7E6; border:1px solid #FCD9A0; border-radius:12px; padding:12px 14px }\n.destaque-local .ic { color:#B45309; width:26px; height:26px; margin-top:2px }\n.destaque-local span { font-size:16.5px; line-height:1.45 }\n/* incorporados */\n.emb { position:relative; flex:1; min-height:0; border-radius:14px; overflow:hidden; border:1px solid var(--linha); background:#fff; display:flex }\n.emb iframe { position:relative; flex:1; width:100%; height:100%; border:0; background:transparent }\n.emb::before { content:\"Carregando conteúdo interativo… (requer internet)\"; position:absolute; inset:0; display:grid; place-items:center; color:var(--tx-apoio); font-size:16px }\n.video-emb::before { color:#94A3B8 }\n.passos { margin:auto 0 }\n.video-emb { background:#000 }\n.kpi-col { display:flex; flex-direction:column; gap:10px; flex:1 }\n.kpi-col > div { flex:1; padding:10px 16px }\n.kpi-col b { font-size:28px }\n/* URL */\n.url { display:flex; flex-wrap:wrap; justify-content:center; flex-wrap:nowrap; white-space:nowrap; font:700 31px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; margin:auto 0 8px; position:relative; padding-bottom:96px; padding-top:20px }\n.u { position:static; padding:8px 3px 10px; border-bottom:5px solid var(--uc); cursor:help; color:var(--uc); outline:none }\n.u i { display:none; position:absolute; left:0; right:0; bottom:0; font:500 16px/1.4 var(--fonte); color:var(--p);\n  background:color-mix(in srgb, var(--uc) 10%, #fff); border-left:5px solid var(--uc); border-radius:8px; padding:10px 14px; font-style:normal }\n.u:hover i, .u:focus i { display:block }\n.url:not(:hover):not(:focus-within) .u3 i { display:block }\n.u1 { --uc:#0E9F6E } .u2 { --uc:#0EA5E9 } .u3 { --uc:#8B5CF6 } .u4 { --uc:#F59E0B } .u5 { --uc:#DC2626 }\n.url-dica { font-size:14px !important; color:var(--tx-apoio); margin:0 0 auto; text-align:center }\n.u i { font-size:18px !important }\n.tb2.dom td { padding:7px 10px !important; text-align:left !important }\n.tb2.dom code { font-weight:700; color:var(--bem); font-size:16px }\n/* navegadores */\n.card.nav { align-items:center; text-align:center; justify-content:center; gap:8px; padding:18px 16px; height:100% }\n.nav-ic { width:66px; height:66px; border-radius:50%; display:grid; place-items:center; font-size:30px; font-weight:800; color:#fff;\n  background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); box-shadow:0 6px 16px color-mix(in srgb, var(--c) 35%, transparent) }\n.card.nav h3 { margin:4px 0 0 !important; color:var(--p) }\n.card.nav p { margin:0; font-size:17px !important; line-height:1.5 }\n.nav-ic { width:84px !important; height:84px !important; font-size:38px !important; margin-bottom:8px }\n/* elementos do navegador */\n.elem { list-style:none; margin:0; display:flex; flex-direction:column; gap:8px; counter-reset:el; height:100%; justify-content:center }\n.elem li { counter-increment:el; display:flex; gap:12px; align-items:flex-start; padding:0 !important; margin:0 !important }\n.elem li::before { content:counter(el) !important; position:static !important; flex-shrink:0; width:30px !important; height:30px !important; border-radius:50%;\n  background:#F59E0B !important; color:#fff; font-weight:800; display:grid; place-items:center; font-size:15px; margin:0 !important }\n.elem li > div > b { display:block; font-size:17px } .elem li > div > span { display:block; font-size:15.5px; line-height:1.4; color:var(--c) }\n/* operadores de busca */\n.ops { display:grid; grid-template-columns:1fr 1fr; gap:10px; height:100%; align-content:center }\n.op { display:grid; grid-template-columns:150px 1fr; grid-template-rows:auto auto; column-gap:12px; align-items:center; text-decoration:none;\n  background:var(--card-bg); border:1px solid var(--linha); border-radius:12px; padding:9px 14px; color:var(--p) !important; font-weight:400 !important }\n.op:hover { border-color:var(--ve); background:#fff }\n.op-n { grid-row:1 / 3; font-weight:800; color:var(--bem); font-size:16px }\n.op code { font-size:15.5px; font-weight:600; color:var(--p); background:#fff; border:1px solid var(--linha); border-radius:6px; padding:2px 8px; justify-self:start }\n.op small { font-size:14.5px; color:var(--c); margin-top:3px }\n.op:hover code::after { content:\" ↗\"; color:var(--ve) }\n/* aviso */\n.aviso { display:flex; gap:12px; align-items:center; background:var(--aviso-bg); border:1px solid #FCD9A0; border-radius:12px; padding:10px 16px; color:var(--aviso-tx) }\n.aviso .ic { width:26px; height:26px; color:#D97706 }\n.aviso span { font-size:15.5px; line-height:1.45 }\n/* download / upload */\n.dupla { display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center }\n.dupla > div { display:grid; grid-template-columns:40px 1fr; column-gap:10px; background:var(--card-bg); border:1px solid var(--linha); border-radius:12px; padding:10px 14px }\n.dupla .ic { grid-row:1 / 3; width:32px; height:32px; color:var(--ve); align-self:center }\n.dupla b { font-size:17px } .dupla span { font-size:15.5px; line-height:1.4; color:var(--c) }\nul.chk li { margin:6px 0 }\n/* e-mail */\n.mail { display:flex; font:700 30px/1 ui-monospace, Menlo, Consolas, monospace; margin:10px 0 14px; flex-wrap:wrap }\n.mail span { padding:6px 2px 8px; border-bottom:5px solid }\n.mail .m1 { color:#0E9F6E } .mail .m2 { color:#64748B } .mail .m3 { color:#8B5CF6 } .mail .m4 { color:#F59E0B }\n.rev { text-align:left; margin:6px 0; display:block }\n.rev > span { font-size:18px }\n.rev:not(.rv) > span::after { content:\"  · clique\"; font-weight:400; color:var(--tx-apoio); font-size:14px }\n/* passos do Gmail */\n.passo { flex:1; display:grid; grid-template-columns:auto auto 1fr; gap:14px; align-items:center; background:var(--card-bg); border:1px solid var(--linha); border-radius:14px; padding:12px 18px }\n.passo .pn { font-size:26px; font-weight:800; color:var(--destaque); -webkit-text-stroke:1px var(--bem) }\n.passo > .ic { width:32px; height:32px; color:var(--ve) }\n.passo div > b { display:block; font-size:18px } .passo div > span { display:block; font-size:16px; line-height:1.45; color:var(--c) }\n/* softwares ambientais */\n.soft { flex:1 1 0; display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--p) !important; font-weight:400 !important;\n  background:var(--card-bg); border:1px solid var(--linha); border-top:4px solid var(--ve); border-radius:14px; padding:12px 16px; transition:box-shadow .15s }\n.soft:hover { box-shadow:0 6px 18px rgba(14,159,110,.18) }\n.soft-hd { display:flex; align-items:center; gap:8px; flex-wrap:wrap }\n.soft-hd .ic { width:26px; height:26px; color:var(--ve) }\n.soft-hd b { font-size:17.5px }\n.soft .tag { margin-left:auto; font-size:12px; font-weight:700; background:var(--azc); color:var(--bem2); border-radius:20px; padding:2px 9px }\n.soft p { margin:0; font-size:15px !important; line-height:1.4 }\n.soft em { margin-top:auto; font-size:13px; color:var(--bem); font-style:normal; font-weight:600 }\n.col > .soft { flex:1 1 0 }\n/* capa */\n.capa .esq .lk { margin-top:18px; background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.25); color:#fff !important; max-width:520px }\n.capa .esq .lk b { color:#fff } .capa .esq .lk small { color:#D1FAE5 } .capa .esq .lk em { color:var(--destaque) }\n.capa .esq .lk > .ic:first-child { color:var(--destaque) } .capa .esq .lk .lk-ext { color:#fff }\n.capa .esq .sub.aula { font-size:22px; font-weight:800; color:var(--destaque); opacity:1 }\n.capa .dir img.ilu { max-width:82%; max-height:80% }\n.capa.fim .esq .sub { font-size:19px; max-width:620px }\n/* divisórias com fundo gerado */\n.divisor .in h1 { font-size:46px }\n.divisor .in p { font-size:20px; opacity:.9 }\n.divisor .in .rot { font-size:14px }\n/* prática de e-mail */\n.bp-mail { gap:6px; justify-content:space-evenly }\n.bp-mail li > div > span { font-size:15px }\n.mailbox { flex:1 1 auto; display:flex; flex-direction:column; background:#fff; border:1px solid var(--linha); border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.06) }\n.mb-hd { display:flex; align-items:center; gap:8px; background:var(--az); color:#fff; padding:9px 16px; font-size:15px }\n.mb-hd .ic { color:var(--destaque) }\n.mb-l { display:flex; gap:12px; align-items:baseline; padding:7px 16px; border-bottom:1px solid var(--linha); font-size:15.5px }\n.mb-l > span { width:62px; flex-shrink:0; color:var(--tx-apoio); font-size:14px }\n.mb-l code { font-size:15px; font-weight:700; color:var(--bem) }\n.mb-l em { color:var(--tx-apoio) }\n.mb-bd { padding:10px 16px; flex:1 }\n.mb-bd p { margin:0 0 8px; font-size:15.5px !important; line-height:1.45 }\n.mb-ft { display:flex; gap:8px; align-items:center; padding:7px 16px; background:var(--card-bg); border-top:1px solid var(--linha); font-size:14px; color:var(--c) }\n.mb-ft .ic { width:18px; height:18px; color:var(--ve) }\n@media print { .emb iframe { display:none } .emb::before { content:\"Conteúdo interativo: abra a versão web da apresentação\" } }\n/* ===== Aula 07 ===== */\n.slbd.g .card ol.passos { margin:0 }\n.slbd.g .card ol.passos li { font-size:16.5px; line-height:1.42; margin:5px 0 }\n.slbd.g .card ul li { font-size:16.5px; line-height:1.42 }\n.slbd.g .card .cd, .slbd.g .card .bege { margin-top:10px }\n.slbd.g .cd .txt-bloco, .slbd.g .bege .txt-bloco { font-size:15px; line-height:1.42 }\n.slbd.g .fig { flex:1 1 auto; min-height:0 }\n.slbd.g .fig img { object-fit:contain }\n/* prática de digitação: texto grande para a TV, formatação do original */\n.pratica { flex:1; background:#fff; border:1px solid var(--linha); border-radius:14px; padding:22px 34px; color:#111; font-family:Arial, Helvetica, sans-serif; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.05) }\n.pratica h3 { font-size:30px !important; line-height:1.25; margin:0 0 14px !important; color:#111 !important; font-weight:700 }\n.pratica h4 { font-size:27px; line-height:1.25; margin:2px 0 12px; color:#111; font-weight:700 }\n.pratica p { font-size:24px !important; line-height:1.55 !important; margin:0 0 14px !important; color:#111 !important; text-align:left }\n.pratica ul { margin:0; padding-left:30px }\n.pratica li { font-size:24px !important; line-height:1.55 !important; margin:0 0 12px !important; color:#111; list-style:disc; padding:0 !important }\n.pratica li::before { content:none !important }\n.pratica strong { color:#000; font-weight:700 }\n.mail-prof { font:700 22px/1.2 ui-monospace, Menlo, Consolas, monospace; color:var(--bem); background:#fff; border:1px solid var(--vd-bd); border-radius:10px; padding:10px 14px; align-self:flex-start; margin:0 !important }\n.slbd.g .col > .fig + .fig { margin-top:0 }\n.slbd.g > .card, .slbd.g > .grade > .card { padding:12px 18px }\n.slbd.g > .card ol.passos, .slbd.g > .grade > .card ol.passos, .slbd.g > .card ul, .slbd.g > .grade > .card ul { display:grid; grid-template-columns:1fr 1fr; column-gap:30px; align-items:start }\n.slbd.g > .card li, .slbd.g > .grade > .card li { break-inside:avoid; font-size:15.5px !important; margin:2px 0 6px !important }\n.slbd.g > .card h3, .slbd.g > .grade > .card h3 { margin-bottom:4px !important }\n.slbd.g .tb2 td:last-child { text-align:left }\n.slbd.g .tb2 th:last-child { text-align:left }\n.slbd.g .tb2 td, .slbd.g .tb2 th { padding:7px 12px }\n",
+  "slides": [
+    {
+      "layout": "capa",
+      "rotulo": "Informática Aplicada · Aula 08",
+      "titulo": "Google Apresentações<br>",
+      "subtitulos": [
+        "Professor Diego Cordeiro de Oliveira"
+      ],
+      "etiquetas": [],
+      "imagem": "img/capa.svg",
+      "notas": "<strong>~2 min.</strong> Apresentar o roteiro: criar uma apresentação, formatar textos, inserir imagens, tabelas, diagramas e gráficos, animar, apresentar e compartilhar. Cada aluno monta a apresentação “Zoologia dos Invertebrados” na própria conta, continuando o tema dos artrópodes da aula 07."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "O que vamos aprender?",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Criar e organizar",
+            "html": "<p>Abrir o <strong>Google Apresentações</strong>, escolher um <strong>tema</strong>, nomear, salvar no <strong>Drive</strong> e baixar em outros formatos.</p>"
+          },
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Formatar slides",
+            "variante": "vd",
+            "html": "<p>Novos slides, <strong>slide mestre</strong>, caixas de texto, cores, espaçamento, listas, bordas e preenchimento.</p>"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Imagens, tabelas e gráficos",
+            "html": "<p>Inserir e posicionar imagens, usar <strong>guias</strong>, montar tabelas, <strong>diagramas</strong> e gráficos ligados ao Planilhas.</p>"
+          },
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Apresentar e compartilhar",
+            "variante": "vd",
+            "html": "<p><strong>Transições</strong>, <strong>animações</strong>, anotações do apresentador, plano de fundo e trabalho em equipe.</p>"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Objetivos da aula. Ao final, cada aluno terá uma apresentação de 5 slides compartilhada com o professor."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Revisão: o que vimos na aula 07",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Google Documentos",
+            "itens": [
+              "Conta do Google e acesso pelo <strong>Google Apps</strong>.",
+              "Documento salvo automaticamente no <strong>Google Drive</strong>.",
+              "Formatação ABNT: página, fonte, espaçamento e recuo.",
+              "Imagens, corretor, histórico de versões e digitação por voz.",
+              "Compartilhar, comentar e sugerir."
+            ]
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "O que muda hoje",
+            "variante": "vd",
+            "itens": [
+              "O <strong>caminho</strong> é o mesmo: Google Apps, Drive e Compartilhar.",
+              "Em vez de páginas, trabalhamos com <strong>slides</strong>.",
+              "O foco é <strong>mostrar</strong> ideias: pouco texto, imagens, tabelas e gráficos."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Os menus <strong>Arquivo</strong>, <strong>Inserir</strong> e <strong>Formatar</strong> funcionam do mesmo jeito nos dois apps.",
+            "titulo": "Dica"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~5 min.</strong> Perguntar quem terminou o trabalho dos artrópodes. Reaproveitar o texto daquele documento nos slides de hoje."
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 1",
+      "titulo": "Primeiros passos",
+      "texto": "Abrir, escolher o tema, nomear e salvar",
+      "imagem": "img/secao_inicio.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "O que é o Google Apresentações?",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "html": "<p class=\"lead\">O <strong>Google Apresentações</strong> (Google Slides) é o editor de apresentações on-line do Google. Funciona no <strong>navegador</strong> e em <strong>apps para Android e iOS</strong>, sem instalar nada no computador.</p><p class=\"lead\">A barra de ferramentas lembra a do <strong>PowerPoint</strong>, e o arquivo pode ser baixado como <strong>.pptx</strong> ou <strong>PDF</strong>.</p>"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Vantagens",
+            "variante": "vd",
+            "itens": [
+              "<strong>Gratuito</strong> com uma Conta do Google.",
+              "Salva <strong>sozinho</strong> no Google Drive.",
+              "Várias pessoas editam <strong>ao mesmo tempo</strong>.",
+              "Recursos de IA do <strong>Gemini</strong> para criar slides e imagens."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "1.3fr 1fr",
+      "notas": "<strong>~3 min.</strong> Comparar com o PowerPoint: o que eles já conhecem vale aqui. Destacar que não existe botão Salvar."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Abrindo o Google Apresentações",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/google-apps.jpg",
+            "alt": "Tela inicial com o menu Google Apps aberto e o ícone Apresentações destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "No computador",
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Entre na sua conta em <strong>google.com</strong> (de preferência no Chrome).",
+                  "Clique no <strong>Google Apps</strong> (9 pontinhos, no canto superior direito).",
+                  "Role a lista e clique em <strong>Apresentações</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "<strong>Atalhos:</strong> <code>docs.google.com/presentation</code> abre a tela inicial e <code>slides.new</code> cria uma apresentação em branco na hora."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Mostrar os dois caminhos: menu de apps e o atalho slides.new."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Nova apresentação: em branco ou modelo",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/inicio-apresentacoes.jpg",
+            "alt": "Tela inicial do Apresentações com Apresentação em branco e Galeria de modelos destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Clique em <strong>Apresentação em branco</strong> para começar do zero.",
+              "Ou abra a <strong>Galeria de modelos</strong>: álbum de fotos, portfólio, proposta, entre outros.",
+              "Abaixo aparecem as <strong>Apresentações recentes</strong>."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "Hoje vamos criar a apresentação <strong>“Zoologia dos Invertebrados”</strong>, usando o texto dos artrópodes da aula 07."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Todos clicam em Apresentação em branco ao mesmo tempo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Começar com ajuda do Gemini",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/comecar-gemini.jpg",
+            "alt": "Janela de boas-vindas com as opções Slides, Imagens, Infográficos, Importar e Slide em branco"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Ao criar uma apresentação, pode surgir esta janela.",
+              "<strong>Slides</strong>, <strong>Imagens</strong> e <strong>Infográficos</strong> usam IA a partir de um pedido em texto.",
+              "<strong>Importar</strong> reaproveita slides de outro arquivo.",
+              "Para seguir a aula, clique em <strong>Slide em branco</strong>."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Conteúdo gerado por IA pode ter erros: <strong>revise</strong> sempre o que for criado.",
+            "titulo": "Atenção"
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Recurso novo; pode não aparecer para todos. Quem não vir a janela já cai direto no slide em branco."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Conhecendo a interface",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/interface.jpg",
+            "alt": "Editor do Apresentações com barra de menus, barra de ferramentas, painel de slides e anotações destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "<strong>Barra de menus</strong>: Arquivo, Editar, Ver, Inserir, Formatar, Slide…",
+              "<strong>Barra de ferramentas</strong>: muda conforme o que está selecionado.",
+              "<strong>Painel de slides</strong>, à esquerda: miniaturas na ordem da apresentação.",
+              "<strong>Anotações do apresentador</strong>, embaixo.",
+              "À direita: atalhos para <strong>Imagem</strong>, <strong>Mídia</strong>, <strong>Uploads</strong> e <strong>Gravar</strong>."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Passear pelas áreas da tela. Comparar com a interface do PowerPoint."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Escolher um tema",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/temas.jpg",
+            "alt": "Painel Temas aberto com o tema Foco aplicado e o botão Importar tema destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Clique em <strong>Tema</strong> na barra de ferramentas (ou <strong>Slide &gt; Alterar tema</strong>).",
+                  "Escolha um tema no painel da direita: ele vale para <strong>todos os slides</strong>.",
+                  "<strong>Importar tema</strong> traz o visual de outra apresentação."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "No exemplo usamos o tema <strong>Foco</strong>."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Deixar cada aluno escolher o tema. Explicar que trocar o tema depois não apaga o conteúdo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Título, legenda e nome do arquivo",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/nomear-arquivo.jpg",
+            "alt": "Slide de título com Zoologia dos Invertebrados e o nome do arquivo sugerido pelo Google destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Clique em <strong>Clique para adicionar um título</strong> e digite o título.",
+              "Na <strong>legenda</strong>, coloque seu nome, a turma ou o e-mail.",
+              "Clique em <strong>Apresentação sem título</strong>: o Google <strong>sugere</strong> o título do slide como nome.",
+              "Tudo é salvo automaticamente no <strong>Meu Drive</strong>."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Mostrar o aviso “Alterações salvas no Drive” ao lado do nome."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Baixar em outros formatos",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/baixar.jpg",
+            "alt": "Menu Arquivo > Baixar com PowerPoint e PDF destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Arquivo &gt; Baixar",
+            "itens": [
+              "<strong>PowerPoint (.pptx)</strong> e <strong>ODP</strong> para abrir em outros programas.",
+              "<strong>PDF</strong> para enviar ou imprimir.",
+              "<strong>Texto (.txt)</strong> só com os textos.",
+              "<strong>JPG</strong>, <strong>PNG</strong> ou <strong>SVG</strong> do slide atual."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> O PDF é o formato pedido no SUAP. Comentar o item novo Transformar em vídeo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Apresentações recentes e o Google Drive",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/apresentacoes-recentes.jpg",
+            "alt": "Tela inicial com o arquivo Zoologia dos Invertebrados em Apresentações recentes"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/menu-drive.jpg",
+            "alt": "Menu principal do Apresentações com a opção Drive destacada"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Mostrar que o arquivo também está no Meu Drive.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "O arquivo aparece em <strong>Apresentações recentes</strong> ao voltar para a tela inicial.",
+            "O menu <strong>☰</strong> (três traços) leva ao <strong>Drive</strong> e aos outros apps: Documentos, Planilhas e Formulários."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 2",
+      "titulo": "Slides e texto",
+      "texto": "Novos slides, tema, caixas de texto e formatação",
+      "imagem": "img/secao_texto.svg",
+      "notas": "Transição: agora a apresentação ganha slides de conteúdo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Criar um novo slide",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/novo-slide.jpg",
+            "alt": "Botão direito na miniatura do slide com a opção Novo slide destacada"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/menu-slide.jpg",
+            "alt": "Menu Slide aberto com Novo slide e Editar tema destacados"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Mostrar também Duplicar slide e Pular slide.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Botão direito na miniatura &gt; <strong>Novo slide</strong>, ou menu <strong>Slide &gt; Novo slide</strong>.",
+            "Atalho: <strong>Ctrl + M</strong>.",
+            "No mesmo menu: <strong>Duplicar</strong>, <strong>Excluir</strong>, <strong>Pular</strong> e <strong>Mover</strong> slide."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Editar tema (slide mestre)",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/editor-tema.jpg",
+            "alt": "Editor de tema com o slide mestre TEMA, a lista de layouts e o botão Cores destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "<strong>Slide &gt; Editar tema</strong> abre o slide mestre.",
+              "O que mudar no <strong>TEMA</strong> vale para todos os slides: fonte, cores, logotipo, rodapé.",
+              "Os <strong>LAYOUTS</strong> são modelos de slide: título, título e corpo, duas colunas…",
+              "Feche no <strong>X</strong> para voltar à edição."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Ótimo para colocar o <strong>logotipo do IFPI</strong> em todos os slides de uma vez.",
+            "titulo": "Dica"
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Só demonstrar; alterar o mestre sem querer muda tudo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Cor do texto",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/formatar-cor.jpg",
+            "alt": "Menu Formatar > Texto > Cor com a paleta de cores do tema"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Formatar &gt; Texto &gt; Cor",
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Selecione o texto (no exemplo, o título).",
+                  "Abra <strong>Formatar &gt; Texto</strong>.",
+                  "Em <strong>Cor</strong>, escolha uma cor do tema ou da paleta."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "No mesmo menu: <strong>negrito</strong>, <strong>itálico</strong>, tamanho e cor de destaque."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> O título “Filo Arthropoda” ficou verde. Também há o botão de cor na barra de ferramentas."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Inserir uma caixa de texto",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/menu-inserir.jpg",
+            "alt": "Menu Inserir com Caixa de texto destacada"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/caixa-texto.jpg",
+            "alt": "Caixa de texto desenhada no slide com a lista das classes de artrópodes"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Digitar a lista das quatro classes.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Inserir &gt; Caixa de texto</strong> ou o ícone <strong>Tт</strong> da barra.",
+            "<strong>Clique e arraste</strong> no slide para desenhar a caixa e comece a digitar."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Espaçamento entre linhas e parágrafos",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/espacamento-menu.jpg",
+            "alt": "Menu Formatar > Espaçamento entre linhas e parágrafos com 1,5 e Espaçamento personalizado destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/espacamento-personalizado.jpg",
+            "alt": "Janela Espaçamento personalizado com 1,15 entre linhas e 6 pontos depois do parágrafo"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Em slides, 1,15 com um pouco de espaço depois do parágrafo deixa a leitura confortável.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": false,
+          "titulo": "Formatar &gt; Espaçamento entre linhas e parágrafos",
+          "blocos": [
+            {
+              "tipo": "lista",
+              "numerada": true,
+              "itens": [
+                "Escolha <strong>Simples</strong>, <strong>1,15</strong>, <strong>1,5</strong> ou <strong>Duplo</strong>.",
+                "Em <strong>Espaçamento personalizado</strong>, ajuste também <strong>Antes</strong> e <strong>Depois</strong> do parágrafo.",
+                "Clique em <strong>Aplicar</strong>."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Listas numeradas e com marcadores",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/lista-numerada.jpg",
+            "alt": "Menu Marcadores e numeração com os estilos de lista numerada"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/lista-marcadores.jpg",
+            "alt": "Estilos de lista com marcadores"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Aplicar marcadores nas quatro classes.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Selecione as linhas e abra <strong>Formatar &gt; Marcadores e numeração</strong>.",
+            "<strong>Lista numerada</strong> para passos em ordem; <strong>com marcadores</strong> para itens sem ordem."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Tamanho da caixa e mais opções",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/redimensionar.jpg",
+            "alt": "Caixa de texto selecionada com as alças nas bordas e no canto destacadas"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/mais-opcoes.jpg",
+            "alt": "Botão de três pontos aberto mostrando Opções de formatação e os ícones de lista"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Em janelas estreitas, vários botões ficam escondidos no ⋮.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Arraste as <strong>alças</strong> (quadradinhos) para aumentar ou diminuir a caixa.",
+            "Se a janela for estreita, parte dos botões fica no <strong>⋮</strong> (três pontos) da barra."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Opções de formatação",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/opcoes-formatacao.jpg",
+            "alt": "Painel Opções de formatação com Tamanho e rotação, Posição, Ajuste do texto, Sombra e Reflexo"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Abra pelo <strong>⋮</strong>, pelo botão direito ou em <strong>Formatar &gt; Opções de formatação</strong>.",
+              "<strong>Tamanho e rotação</strong> e <strong>Posição</strong> com medidas exatas.",
+              "<strong>Ajuste do texto</strong>, <strong>Sombra projetada</strong> e <strong>Reflexo</strong>."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> O painel vale para caixas, formas e imagens."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Borda da caixa de texto",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/borda-cor.jpg",
+            "alt": "Botão Cor da borda aberto com a cor verde do tema destacada"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/borda-traco.jpg",
+            "alt": "Botões de espessura e tipo de traço da borda com a lista de traços aberta"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> No exemplo: borda verde, 3 px, linha contínua.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Com a caixa selecionada, use os três botões da borda: <strong>cor</strong> (lápis), <strong>espessura</strong> e <strong>tipo de traço</strong>.",
+            "<strong>Transparente</strong> remove a borda."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Cor de preenchimento",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/preenchimento.jpg",
+            "alt": "Botão Cor de preenchimento aberto com as abas Sólida e Gradiente e um verde claro destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Selecione a caixa de texto.",
+                  "Clique no <strong>balde de tinta</strong> (Cor de preenchimento).",
+                  "Escolha uma cor <strong>Sólida</strong> ou um <strong>Gradiente</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Prefira cores <strong>claras</strong> no fundo e texto <strong>escuro</strong>: o contraste ajuda quem está longe da tela.",
+            "titulo": "Dica"
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Falar de contraste e acessibilidade."
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 3",
+      "titulo": "Imagens e organização",
+      "texto": "Inserir, posicionar e alinhar com guias",
+      "imagem": "img/secao_imagens.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Inserir imagem do banco de mídias",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/inserir-imagem.jpg",
+            "alt": "Menu Inserir > Imagem com Banco de mídias e Web destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/banco-midias.jpg",
+            "alt": "Painel Banco de mídias e Web com a pesquisa borboleta e fotos de banco de imagens"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Discutir direitos de uso das imagens e o recurso Gerar uma imagem.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Inserir &gt; Imagem &gt; Banco de mídias e Web</strong> abre o painel à direita.",
+            "Pesquise (ex.: <em>borboleta</em>) e clique na foto para inseri-la.",
+            "Também dá para enviar do computador, do Drive, por URL ou <strong>gerar com IA</strong>."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Tamanho e posição da imagem",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/imagem-inserida.jpg",
+            "alt": "Imagem da borboleta inserida em tamanho grande cobrindo o slide"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/imagem-posicao.jpg",
+            "alt": "Painel Opções de formatação com Posição X e Y preenchidas e a imagem ao lado da caixa de texto"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Mostrar o arraste pelos cantos e as medidas exatas no painel.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "A imagem entra <strong>grande</strong>: arraste um <strong>canto</strong> para diminuir sem distorcer.",
+            "Arraste o centro para mover, ou use <strong>Opções de formatação &gt; Posição</strong> para valores exatos."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Guias de alinhamento",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/guias-menu.jpg",
+            "alt": "Botão direito no slide com Guias > Mostrar guias destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/guias-slide.jpg",
+            "alt": "Slide com as guias vertical e horizontal visíveis"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> As guias não aparecem na apresentação, só na edição.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Botão direito no fundo do slide &gt; <strong>Guias &gt; Mostrar guias</strong>.",
+            "Use as linhas para <strong>alinhar</strong> título, caixa e imagem; adicione guias verticais e horizontais quando precisar."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 4",
+      "titulo": "Tabelas, diagramas e gráficos",
+      "texto": "Organizar dados e relações",
+      "imagem": "img/secao_dados.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Inserir uma tabela",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/inserir-tabela.jpg",
+            "alt": "Menu Inserir > Tabela com a grade de tamanho mostrando 3 x 5"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Crie um slide novo e abra <strong>Inserir &gt; Tabela</strong>.",
+                  "Passe o mouse na grade até o tamanho desejado (<strong>colunas × linhas</strong>).",
+                  "Clique para inserir e use <strong>Tab</strong> para ir de uma célula para a próxima."
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> No exemplo: 3 colunas e 6 linhas (uma linha de título)."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Mesclar células e colorir",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/mesclar-celulas.jpg",
+            "alt": "Primeira linha da tabela selecionada e a opção Mesclar células destacada"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/tabela-preenchimento.jpg",
+            "alt": "Linha mesclada da tabela com a paleta de preenchimento aberta"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Mesclar a linha de título e pintar com verde claro.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Selecione as células, clique com o <strong>botão direito</strong> &gt; <strong>Mesclar células</strong>.",
+            "Com as células selecionadas, o <strong>balde de tinta</strong> muda a cor de fundo. <strong>Ctrl + B</strong> deixa em negrito."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Tabela pronta",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/tabela-pronta.jpg",
+            "alt": "Tabela com os quatro grupos de artrópodes, exemplos e número de patas"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "variante": "vd",
+            "itens": [
+              "Linha de título <strong>mesclada</strong> e colorida.",
+              "Cabeçalho em <strong>negrito</strong>.",
+              "Botão direito na tabela: inserir ou excluir linhas e colunas, <strong>Distribuir linhas</strong> e <strong>colunas</strong>."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Tabelas funcionam bem com <strong>poucas linhas</strong>. Muitos dados? Use um gráfico.",
+            "titulo": "Dica"
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Conferir se todos chegaram até aqui."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Inserir um diagrama",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/inserir-diagrama.jpg",
+            "alt": "Menu Inserir > Diagrama com a opção Relação destacada"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/diagrama-relacao.jpg",
+            "alt": "Painel Relacionamento com Áreas, Cor e o modelo de dois círculos destacados"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Exemplo: mutualismo entre abelha e flor.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Inserir &gt; Diagrama</strong>: Grade, Hierarquia, Cronograma, Processo, <strong>Relação</strong> e Ciclo.",
+            "No painel, escolha o número de <strong>Áreas</strong>, a <strong>Cor</strong> e o modelo. Depois clique no texto para editar."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Inserir um gráfico",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/inserir-grafico.jpg",
+            "alt": "Menu Inserir > Gráfico com a opção Colunas destacada"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/grafico-inserido.jpg",
+            "alt": "Gráfico de colunas inserido com o aviso Gráfico inserido e o botão Editar nas Planilhas"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> O gráfico vem com dados de exemplo (Equipe 1, Equipe 2…).",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Inserir &gt; Gráfico</strong>: Barras, <strong>Colunas</strong>, Linhas, Pizza ou um gráfico já feito no Planilhas.",
+            "O gráfico é <strong>vinculado</strong> a uma planilha criada no seu Drive. Clique em <strong>Editar nas Planilhas</strong> para trocar os dados."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Editar os dados no Planilhas",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/grafico-abrir-original.jpg",
+            "alt": "Menu do Gráfico vinculado com Abrir documento original destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/planilha-excluir-coluna.jpg",
+            "alt": "Planilha do gráfico com a coluna C selecionada e Excluir coluna destacado"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> Excluir a coluna “2º período” para ficar só uma série.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Selecione o gráfico &gt; <strong>⋮</strong> &gt; <strong>Abrir documento original</strong>.",
+            "Na planilha, botão direito no cabeçalho da coluna &gt; <strong>Excluir coluna</strong> para tirar dados que não servem."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Dados e título do gráfico",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/planilha-dados.jpg",
+            "alt": "Planilha com os grupos de artrópodes e o número de espécies em milhares"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/planilha-titulo.jpg",
+            "alt": "Editor de gráficos na aba Personalizar com o título Espécies conhecidas (em milhares)"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> Valores aproximados de espécies descritas, em milhares.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Digite os novos dados: o gráfico da planilha <strong>muda na hora</strong>.",
+            "Dê dois cliques no gráfico &gt; <strong>Personalizar &gt; Títulos do gráfico e dos eixos</strong> para trocar o título."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Atualizar e centralizar o gráfico",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/grafico-atualizar.jpg",
+            "alt": "Gráfico vinculado na apresentação com o botão Atualizar destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/centro-pagina.jpg",
+            "alt": "Botão direito no gráfico com Centro da página > Horizontalmente destacado"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Sem Atualizar, o slide continua com os dados antigos.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Volte à apresentação, selecione o gráfico e clique em <strong>Atualizar</strong>.",
+            "Botão direito &gt; <strong>Centro da página &gt; Horizontalmente</strong> para centralizar."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 5",
+      "titulo": "Animar e apresentar",
+      "texto": "Transições, animações, anotações e plano de fundo",
+      "imagem": "img/secao_animacao.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Transição entre slides",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/transicao.jpg",
+            "alt": "Painel Movimento com a lista de transições aberta e Dissolver destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Clique em <strong>Transição</strong> na barra (ou <strong>Slide &gt; Transição</strong>).",
+                  "Em <strong>Transição de slides</strong>, escolha o efeito: Dissolver, Esmaecer, Deslizar, Virar, Cubo, Galeria.",
+                  "<strong>Aplicar a todos os slides</strong> deixa a apresentação uniforme."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Use <strong>uma</strong> transição discreta para a apresentação toda.",
+            "titulo": "Dica"
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Transição acontece na troca de slide; animação, nos objetos."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Animar texto e imagem",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/animacao-efeitos.jpg",
+            "alt": "Lista de efeitos de animação com Surgimento destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/animacao-inicio.jpg",
+            "alt": "Opções de início da animação com Depois da anterior e o botão Reproduzir destacados"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> Animar o parágrafo e depois a imagem da borboleta.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": false,
+          "titulo": "Selecione o objeto &gt; Inserir &gt; Animação",
+          "blocos": [
+            {
+              "tipo": "lista",
+              "numerada": true,
+              "itens": [
+                "Escolha o efeito: no exemplo, <strong>Surgimento</strong>.",
+                "Defina quando começa: <strong>Mediante clique</strong>, <strong>Depois da anterior</strong> ou <strong>Com anterior</strong>.",
+                "Clique em <strong>Reproduzir</strong> para testar e em <strong>Parar</strong> para encerrar."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Ordem das animações",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/animacao-lista.jpg",
+            "alt": "Painel Movimento com duas animações de Surgimento: o texto e a imagem da borboleta"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Cada objeto animado vira um item na lista de <strong>Animações de objetos</strong>.",
+              "Arraste pelos <strong>pontinhos</strong> à direita para mudar a ordem.",
+              "A <strong>lixeira</strong> remove a animação.",
+              "Um ícone de movimento aparece ao lado da miniatura do slide animado."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Menos é mais: poucas animações, sempre com propósito."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Anotações do apresentador",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/diagrama-anotacoes.jpg",
+            "alt": "Slide Relações ecológicas com diagrama de abelha e flor e o texto nas anotações do apresentador"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Digite no campo <strong>Clique para adicionar as anotações do apresentador</strong>, abaixo do slide.",
+              "Escreva lembretes, perguntas e dados que <strong>não precisam</strong> aparecer no slide.",
+              "O público <strong>não vê</strong> as anotações."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Mostrar que este próprio material tem anotações para o professor."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Visualização do apresentador",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/visualizacao-apresentador.jpg",
+            "alt": "Seta do botão Apresentação de slides aberta com Visualização de apresentador destacada"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Clique na <strong>seta</strong> ao lado de <strong>Apresentação de slides</strong>.",
+                  "Escolha <strong>Visualização de apresentador</strong>.",
+                  "Abre uma janela só para você, com as <strong>anotações</strong>, o <strong>tempo decorrido</strong> e o próximo slide.",
+                  "Feche a janela no <strong>X</strong> e saia da apresentação com <strong>Esc</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Se a janela não abrir, permita <strong>pop-ups</strong> para docs.google.com no navegador.",
+            "titulo": "Atenção"
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Demonstrar no projetor com dois monitores, se possível."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Plano de fundo do slide",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/plano-fundo.jpg",
+            "alt": "Janela Plano de fundo com Cor, Escolher imagem e Concluir destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/plano-fundo-upload.jpg",
+            "alt": "Janela Inserir imagem de plano de fundo na aba Fazer upload com o botão Procurar"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Cuidado: imagem de fundo forte atrapalha a leitura.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Clique em <strong>Plano de fundo</strong> na barra: troque a <strong>cor</strong> ou clique em <strong>Escolher imagem</strong>.",
+            "<strong>Fazer upload</strong> envia uma foto do computador. <strong>Concluir</strong> aplica; <strong>Adicionar ao tema</strong> aplica em todos."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 6",
+      "titulo": "Colaboração",
+      "texto": "Compartilhar e trabalhar em equipe",
+      "imagem": "img/secao_colaboracao.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Compartilhar a apresentação",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/compartilhar.jpg",
+            "alt": "Janela Compartilhar com o campo de participantes, a engrenagem e Copiar link destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Clique no botão <strong>Compartilhar</strong> (ícone de pessoa com +), no canto superior direito.",
+              "Digite o <strong>e-mail</strong> em <strong>Adicionar participantes</strong>.",
+              "Ou use <strong>Copiar link</strong> para enviar por e-mail, WhatsApp ou SUAP.",
+              "A <strong>engrenagem</strong> abre as configurações."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Mesma janela do Documentos."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Papel e mensagem",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/compartilhar-papeis.jpg",
+            "alt": "E-mail adicionado e lista de papéis aberta com Leitor, Comentador e Editor"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/compartilhar-mensagem.jpg",
+            "alt": "Papel Comentador escolhido, Notificar pessoas marcado, mensagem escrita e botão Enviar"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Para a atividade, compartilhar com o professor como Comentador.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Leitor</strong>: só vê. <strong>Comentador</strong>: vê e comenta. <strong>Editor</strong>: altera tudo e compartilha.",
+            "Com <strong>Notificar pessoas</strong> marcado, a pessoa recebe um e-mail com a mensagem. Clique em <strong>Enviar</strong>."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Acesso pelo link e configurações",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/acesso-geral.jpg",
+            "alt": "Menu Acesso geral aberto com Restrito e Qualquer pessoa com o link"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/compartilhar-config.jpg",
+            "alt": "Configurações do compartilhamento: permissões dos editores e quem pode baixar, copiar e imprimir"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Para apresentar em aula, “Qualquer pessoa com o link” como Leitor é suficiente.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Restrito</strong>: só quem foi adicionado abre. <strong>Qualquer pessoa com o link</strong>: quem tiver o link abre.",
+            "Na <strong>engrenagem</strong>: impedir editores de compartilhar e controlar quem pode baixar, copiar e imprimir."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Dicas para uma boa apresentação",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Conteúdo",
+            "itens": [
+              "Uma <strong>ideia</strong> por slide.",
+              "Frases curtas, em tópicos: o slide <strong>apoia</strong> a fala, não substitui.",
+              "Prefira <strong>imagens</strong>, tabelas e gráficos a parágrafos longos.",
+              "Termine com <strong>referências</strong> e um slide de dúvidas."
+            ]
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Visual",
+            "variante": "vd",
+            "itens": [
+              "Fonte grande: no mínimo <strong>18 pt</strong> no corpo.",
+              "Bom <strong>contraste</strong> entre texto e fundo.",
+              "Poucas cores e <strong>um</strong> tema para tudo.",
+              "Use só imagens que você tem <strong>direito</strong> de usar e cite a fonte."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Mostrar um slide ruim e um bom, se houver tempo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Atividade prática",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"card vd grow ativ\"><div class=\"tag-tempo\">Atividade avaliativa</div><h3 class=\"ativ-tit\">Monte a apresentação “Zoologia dos Invertebrados” e compartilhe.</h3><p>Use a <strong>sua</strong> Conta do Google e siga a lista ao lado. No final, compartilhe com o professor:</p><p class=\"mail-prof\">diego.cordeiro@ifpi.edu.br</p><p class=\"dica\">Dica: aproveite o texto do documento “Artrópodes” da aula 07.</p><p class=\"dica\"><b><span class=\"mk\">Encaminhe a versão em PDF no SUAP na atividade disponibilizada pelo professor.</span></b></p></div>"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Lista de verificação",
+            "itens": [
+              "Slide 1: <strong>título</strong>, seu nome e um <strong>tema</strong>.",
+              "Slide 2: texto, <strong>lista com marcadores</strong> em caixa com borda e preenchimento, e uma <strong>imagem</strong>.",
+              "Slide 3: <strong>tabela</strong> com linha de título mesclada.",
+              "Slide 4: <strong>diagrama</strong> e <strong>anotações do apresentador</strong>.",
+              "Slide 5: <strong>gráfico</strong> com dados editados no Planilhas.",
+              "Uma <strong>transição</strong> e pelo menos uma <strong>animação</strong>.",
+              "Compartilhada com <strong>diego.cordeiro@ifpi.edu.br</strong> como <strong>Comentador</strong>."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "1fr 1.15fr",
+      "notas": "<strong>~30 min.</strong> Circular pela sala. Na próxima aula, o professor devolve comentários na própria apresentação."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Referências",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "html": "<p style=\"font-size:15.5px;line-height:1.45;margin:0 0 10px\">GOOGLE. <strong>Central de Ajuda do Editores de Documentos Google</strong>: Apresentações Google. Disponível em: https://support.google.com/docs. Acesso em: 14 dez. 2026.</p><p style=\"font-size:15.5px;line-height:1.45;margin:0 0 10px\">GOOGLE. <strong>Central de Ajuda do Google Drive</strong>. Disponível em: https://support.google.com/drive. Acesso em: 14 dez. 2026.</p><p style=\"font-size:15.5px;line-height:1.45;margin:0\">UNIVERSIDADE DE TAUBATÉ. <strong>Tutoriais UNITAU</strong>: Google Docs Apresentações. Disponível em: https://ead.unitau.br/pluginfile.php/85247/mod_page/content/25/Google%20Docs%20Apresenta%C3%A7%C3%B5es.pdf. Acesso em: 24 jun. 2025.</p>"
+          }
+        ]
+      ],
+      "notas": "Capturas de tela feitas em dez/2026 com uma conta de demonstração. Número de espécies do gráfico: valores aproximados, apenas para exercício."
+    },
+    {
+      "layout": "capa",
+      "rotulo": "Encerramento",
+      "titulo": "Alguma dúvida?",
+      "subtitulos": [
+        "Este é o momento para esclarecer qualquer questão sobre o conteúdo que vimos.",
+        "Não tenha receio de perguntar: as dúvidas de hoje são o conhecimento de amanhã!"
+      ],
+      "imagem": "img/duvidas.svg",
+      "notas": "<strong>~2 min.</strong> Recapitular: tema, texto, imagens, tabela, diagrama, gráfico, animação e compartilhamento. Lembrar do prazo de entrega no SUAP."
+    }
+  ]
+}

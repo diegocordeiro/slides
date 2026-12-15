@@ -2,6 +2,16 @@
   "versao_formato": 1,
   "aulas": [
     {
+      "secao": "Coordenacao · 2026",
+      "area": "Coordenacao",
+      "disciplina": "2026",
+      "titulo": "Relato situacional · Coordenação do Curso Técnico em Informática · 15/12/2026",
+      "curso": "Relato situacional · Coordenação do Curso Técnico em Informática",
+      "slides": 33,
+      "url": "coordenacao/2026/relato-situacional-informatica/relato.html",
+      "versao": "d096aef6101a"
+    },
+    {
       "secao": "Meio Ambiente · Informática Aplicada",
       "area": "Meio Ambiente",
       "disciplina": "Informática Aplicada",
@@ -70,6 +80,26 @@
       "slides": 55,
       "url": "meio_ambiente/informatica_aplicada/aula-07/aula07.html",
       "versao": "acd3d699a024"
+    },
+    {
+      "secao": "Meio Ambiente · Informática Aplicada",
+      "area": "Meio Ambiente",
+      "disciplina": "Informática Aplicada",
+      "titulo": "Google Apresentações: slides na nuvem",
+      "curso": "Informática Aplicada · Aula 08",
+      "slides": 52,
+      "url": "meio_ambiente/informatica_aplicada/aula-08/aula08.html",
+      "versao": "7e0945c35d38"
+    },
+    {
+      "secao": "Meio Ambiente · Informática Aplicada",
+      "area": "Meio Ambiente",
+      "disciplina": "Informática Aplicada",
+      "titulo": "Google Planilhas: cálculos na nuvem",
+      "curso": "Informática Aplicada · Aula 09",
+      "slides": 47,
+      "url": "meio_ambiente/informatica_aplicada/aula-09/aula09.html",
+      "versao": "1113618d01ed"
     },
     {
       "secao": "Mestrado · Disciplinas",

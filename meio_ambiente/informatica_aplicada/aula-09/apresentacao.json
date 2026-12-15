@@ -1,0 +1,1449 @@
+{
+  "versao": 1,
+  "motor": "editor",
+  "estado": "editor",
+  "meta": {
+    "titulo": "Informática Aplicada · Aula 09 — Google Planilhas: cálculos na nuvem",
+    "titulo_barra": "Informática Aplicada · Aula 09",
+    "arquivo": "aula09.html",
+    "cronometro_min": 100,
+    "rodape": "<strong>Aula 09 · Google Planilhas</strong> · Informática Aplicada — Meio Ambiente · IFPI · Prof. Diego Cordeiro",
+    "numerar": true,
+    "mostrar_pdf": true,
+    "lang": "pt-BR"
+  },
+  "tema": {
+    "base": "neutro",
+    "vars": {
+      "--az": "#14342B",
+      "--aze": "#0B231C",
+      "--azc": "#E8F3EE",
+      "--azc-bd": "#C5E0D3",
+      "--ve": "#0E9F6E",
+      "--ves": "#E7F7F0",
+      "--mk": "#CDEFE0",
+      "--bg": "#F1F5F3",
+      "--p": "#0F1F1A",
+      "--c": "#41524C",
+      "--bem": "#0B7A55",
+      "--bem2": "#115E59",
+      "--capa-dir": "#1F4D3F",
+      "--fita2": "#34D399",
+      "--rot-claro": "#A7F3D0",
+      "--destaque": "#6EE7B7",
+      "--tela": "#F1F5F3",
+      "--card-bg": "#F8FAF9",
+      "--linha": "#E2E8E5",
+      "--nota-bg": "#ECFDF5",
+      "--nota-bd": "#A7F3D0",
+      "--ov1": "rgba(11, 35, 28, .55)",
+      "--ov2": "rgba(17, 94, 89, .35)",
+      "--vd-bg": "#ECFDF5",
+      "--vd-bd": "#A7F3D0",
+      "--vd-tx": "#047857",
+      "--aviso-bg": "#FFF7E6",
+      "--aviso-tx": "#7A4B00",
+      "--tx-apoio": "#41524C"
+    },
+    "logos": {
+      "barra": "img/logo_aula.svg",
+      "capa": null,
+      "rodape": "img/logo_aula.svg",
+      "marca": null
+    }
+  },
+  "css_extra": "/* ===== Aula 07 — componentes (base da Aula 06) ===== */\n.ic { width:22px; height:22px; flex-shrink:0 }\n.lead { font-size:18px; line-height:1.5; color:var(--c); margin:0 }\n.lead strong { color:var(--p) }\n.slbd.g > .grade:first-child:has(.lead) { align-self:start }\n.lead-card { justify-content:center; gap:14px; padding:20px 24px }\n.lead-card .lead + .lead { margin-top:12px }\n.slbd.g a { color:var(--bem); font-weight:600 }\n.mini { font-size:15px !important; color:var(--tx-apoio); line-height:1.4 }\n/* cartões com ícone e cor de acento */\n.card.cx { --k:var(--ve); border-top:4px solid var(--k); flex:1 1 0; gap:8px; justify-content:center; padding:16px 20px }\n.cx-bd p { font-size:17.5px !important; line-height:1.5 }\n.card.cx.k2 { --k:#0EA5E9 } .card.cx.k3 { --k:#F59E0B } .card.cx.k4 { --k:#8B5CF6 }\n.cx-hd { display:flex; align-items:center; gap:10px }\n.cx-hd h3 { margin:0 !important; color:var(--p) !important; font-size:18px }\n.cic { width:38px; height:38px; border-radius:10px; display:grid; place-items:center; color:var(--k);\n  background:color-mix(in srgb, var(--k) 13%, #fff); flex-shrink:0 }\n.cx-bd p { margin:0 } .cx-bd p + p { margin-top:8px }\n/* linha do tempo */\n.tl { list-style:none; margin:0; display:flex; flex-direction:column; justify-content:space-between; height:100%; position:relative; padding-left:6px }\n.tl::before { content:\"\"; position:absolute; left:15px; top:12px; bottom:12px; width:3px; background:linear-gradient(var(--ve),var(--fita2)) }\n.tl li { position:relative; padding:4px 0 4px 40px !important; margin:0 !important }\n.tl li::before { content:\"\" !important; position:absolute; left:2px !important; top:7px !important; width:20px !important; height:20px !important;\n  border-radius:50%; background:#fff !important; border:4px solid var(--ve); margin:0 !important }\n.tl li.hoje::before { background:var(--ve) !important }\n.tl b { display:block; color:var(--bem); font-size:17px }\n.tl span { display:block; font-size:16px; line-height:1.4; color:var(--c) }\n/* figuras sem moldura */\n.fig.fig-limpa { border:0; background:transparent; padding:0 }\n.fig svg.browser { width:100%; height:100%; max-height:100% }\n/* atividade */\n.ativ { justify-content:center; gap:10px; padding:22px 26px }\n.ativ-tit { font-size:24px !important; line-height:1.25; color:var(--p) !important; margin:0 !important }\n.ativ p { margin:0 }\n.ativ .dica { font-size:15px; color:var(--vd-tx); font-style:italic }\n.tag-tempo { align-self:flex-start; display:inline-flex; gap:6px; align-items:center; background:var(--ve); color:#fff; font-weight:700;\n  font-size:14px; padding:5px 12px; border-radius:20px }\n.tag-tempo .ic { width:18px; height:18px }\n/* níveis de ISP */\n.niveis { display:flex; flex-direction:column; gap:10px; justify-content:center; height:100% }\n.nv { border-radius:12px; padding:10px 14px; border-left:6px solid; background:var(--card-bg) }\n.nv b { display:block; font-size:17px } .nv span { font-size:15.5px; line-height:1.4; color:var(--c) }\n.nv.l { border-color:#A7F3D0 } .nv.m { border-color:#115E59 } .nv.a { border-color:#0B231C } .nv.p { border-color:#F59E0B; background:#FFF7E6 }\n/* links externos */\n.lk { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--p) !important; background:#fff; border:1px solid var(--linha);\n  border-radius:12px; padding:10px 14px; transition:border-color .15s, box-shadow .15s; flex:0 0 auto }\n.lk:hover { border-color:var(--ve); box-shadow:0 4px 14px rgba(14,159,110,.15) }\n.lk > .ic:first-child { width:30px; height:30px; color:var(--ve) }\n.lk span { display:flex; flex-direction:column; min-width:0; flex:1 }\n.lk b { font-size:16px } .lk small { font-size:14px; color:var(--c); font-weight:400; line-height:1.35 }\n.lk em { font-size:13px; color:var(--bem); font-style:normal; font-weight:600 }\n.lk .lk-ext { width:18px; height:18px; color:var(--c) }\n.lks2 { display:grid; grid-template-columns:1fr 1fr; gap:14px }\n.destaque-local { display:flex; gap:12px; align-items:flex-start; margin-top:14px; background:#FFF7E6; border:1px solid #FCD9A0; border-radius:12px; padding:12px 14px }\n.destaque-local .ic { color:#B45309; width:26px; height:26px; margin-top:2px }\n.destaque-local span { font-size:16.5px; line-height:1.45 }\n/* incorporados */\n.emb { position:relative; flex:1; min-height:0; border-radius:14px; overflow:hidden; border:1px solid var(--linha); background:#fff; display:flex }\n.emb iframe { position:relative; flex:1; width:100%; height:100%; border:0; background:transparent }\n.emb::before { content:\"Carregando conteúdo interativo… (requer internet)\"; position:absolute; inset:0; display:grid; place-items:center; color:var(--tx-apoio); font-size:16px }\n.video-emb::before { color:#94A3B8 }\n.passos { margin:auto 0 }\n.video-emb { background:#000 }\n.kpi-col { display:flex; flex-direction:column; gap:10px; flex:1 }\n.kpi-col > div { flex:1; padding:10px 16px }\n.kpi-col b { font-size:28px }\n/* URL */\n.url { display:flex; flex-wrap:wrap; justify-content:center; flex-wrap:nowrap; white-space:nowrap; font:700 31px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; margin:auto 0 8px; position:relative; padding-bottom:96px; padding-top:20px }\n.u { position:static; padding:8px 3px 10px; border-bottom:5px solid var(--uc); cursor:help; color:var(--uc); outline:none }\n.u i { display:none; position:absolute; left:0; right:0; bottom:0; font:500 16px/1.4 var(--fonte); color:var(--p);\n  background:color-mix(in srgb, var(--uc) 10%, #fff); border-left:5px solid var(--uc); border-radius:8px; padding:10px 14px; font-style:normal }\n.u:hover i, .u:focus i { display:block }\n.url:not(:hover):not(:focus-within) .u3 i { display:block }\n.u1 { --uc:#0E9F6E } .u2 { --uc:#0EA5E9 } .u3 { --uc:#8B5CF6 } .u4 { --uc:#F59E0B } .u5 { --uc:#DC2626 }\n.url-dica { font-size:14px !important; color:var(--tx-apoio); margin:0 0 auto; text-align:center }\n.u i { font-size:18px !important }\n.tb2.dom td { padding:7px 10px !important; text-align:left !important }\n.tb2.dom code { font-weight:700; color:var(--bem); font-size:16px }\n/* navegadores */\n.card.nav { align-items:center; text-align:center; justify-content:center; gap:8px; padding:18px 16px; height:100% }\n.nav-ic { width:66px; height:66px; border-radius:50%; display:grid; place-items:center; font-size:30px; font-weight:800; color:#fff;\n  background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); box-shadow:0 6px 16px color-mix(in srgb, var(--c) 35%, transparent) }\n.card.nav h3 { margin:4px 0 0 !important; color:var(--p) }\n.card.nav p { margin:0; font-size:17px !important; line-height:1.5 }\n.nav-ic { width:84px !important; height:84px !important; font-size:38px !important; margin-bottom:8px }\n/* elementos do navegador */\n.elem { list-style:none; margin:0; display:flex; flex-direction:column; gap:8px; counter-reset:el; height:100%; justify-content:center }\n.elem li { counter-increment:el; display:flex; gap:12px; align-items:flex-start; padding:0 !important; margin:0 !important }\n.elem li::before { content:counter(el) !important; position:static !important; flex-shrink:0; width:30px !important; height:30px !important; border-radius:50%;\n  background:#F59E0B !important; color:#fff; font-weight:800; display:grid; place-items:center; font-size:15px; margin:0 !important }\n.elem li > div > b { display:block; font-size:17px } .elem li > div > span { display:block; font-size:15.5px; line-height:1.4; color:var(--c) }\n/* operadores de busca */\n.ops { display:grid; grid-template-columns:1fr 1fr; gap:10px; height:100%; align-content:center }\n.op { display:grid; grid-template-columns:150px 1fr; grid-template-rows:auto auto; column-gap:12px; align-items:center; text-decoration:none;\n  background:var(--card-bg); border:1px solid var(--linha); border-radius:12px; padding:9px 14px; color:var(--p) !important; font-weight:400 !important }\n.op:hover { border-color:var(--ve); background:#fff }\n.op-n { grid-row:1 / 3; font-weight:800; color:var(--bem); font-size:16px }\n.op code { font-size:15.5px; font-weight:600; color:var(--p); background:#fff; border:1px solid var(--linha); border-radius:6px; padding:2px 8px; justify-self:start }\n.op small { font-size:14.5px; color:var(--c); margin-top:3px }\n.op:hover code::after { content:\" ↗\"; color:var(--ve) }\n/* aviso */\n.aviso { display:flex; gap:12px; align-items:center; background:var(--aviso-bg); border:1px solid #FCD9A0; border-radius:12px; padding:10px 16px; color:var(--aviso-tx) }\n.aviso .ic { width:26px; height:26px; color:#D97706 }\n.aviso span { font-size:15.5px; line-height:1.45 }\n/* download / upload */\n.dupla { display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center }\n.dupla > div { display:grid; grid-template-columns:40px 1fr; column-gap:10px; background:var(--card-bg); border:1px solid var(--linha); border-radius:12px; padding:10px 14px }\n.dupla .ic { grid-row:1 / 3; width:32px; height:32px; color:var(--ve); align-self:center }\n.dupla b { font-size:17px } .dupla span { font-size:15.5px; line-height:1.4; color:var(--c) }\nul.chk li { margin:6px 0 }\n/* e-mail */\n.mail { display:flex; font:700 30px/1 ui-monospace, Menlo, Consolas, monospace; margin:10px 0 14px; flex-wrap:wrap }\n.mail span { padding:6px 2px 8px; border-bottom:5px solid }\n.mail .m1 { color:#0E9F6E } .mail .m2 { color:#64748B } .mail .m3 { color:#8B5CF6 } .mail .m4 { color:#F59E0B }\n.rev { text-align:left; margin:6px 0; display:block }\n.rev > span { font-size:18px }\n.rev:not(.rv) > span::after { content:\"  · clique\"; font-weight:400; color:var(--tx-apoio); font-size:14px }\n/* passos do Gmail */\n.passo { flex:1; display:grid; grid-template-columns:auto auto 1fr; gap:14px; align-items:center; background:var(--card-bg); border:1px solid var(--linha); border-radius:14px; padding:12px 18px }\n.passo .pn { font-size:26px; font-weight:800; color:var(--destaque); -webkit-text-stroke:1px var(--bem) }\n.passo > .ic { width:32px; height:32px; color:var(--ve) }\n.passo div > b { display:block; font-size:18px } .passo div > span { display:block; font-size:16px; line-height:1.45; color:var(--c) }\n/* softwares ambientais */\n.soft { flex:1 1 0; display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--p) !important; font-weight:400 !important;\n  background:var(--card-bg); border:1px solid var(--linha); border-top:4px solid var(--ve); border-radius:14px; padding:12px 16px; transition:box-shadow .15s }\n.soft:hover { box-shadow:0 6px 18px rgba(14,159,110,.18) }\n.soft-hd { display:flex; align-items:center; gap:8px; flex-wrap:wrap }\n.soft-hd .ic { width:26px; height:26px; color:var(--ve) }\n.soft-hd b { font-size:17.5px }\n.soft .tag { margin-left:auto; font-size:12px; font-weight:700; background:var(--azc); color:var(--bem2); border-radius:20px; padding:2px 9px }\n.soft p { margin:0; font-size:15px !important; line-height:1.4 }\n.soft em { margin-top:auto; font-size:13px; color:var(--bem); font-style:normal; font-weight:600 }\n.col > .soft { flex:1 1 0 }\n/* capa */\n.capa .esq .lk { margin-top:18px; background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.25); color:#fff !important; max-width:520px }\n.capa .esq .lk b { color:#fff } .capa .esq .lk small { color:#D1FAE5 } .capa .esq .lk em { color:var(--destaque) }\n.capa .esq .lk > .ic:first-child { color:var(--destaque) } .capa .esq .lk .lk-ext { color:#fff }\n.capa .esq .sub.aula { font-size:22px; font-weight:800; color:var(--destaque); opacity:1 }\n.capa .dir img.ilu { max-width:82%; max-height:80% }\n.capa.fim .esq .sub { font-size:19px; max-width:620px }\n/* divisórias com fundo gerado */\n.divisor .in h1 { font-size:46px }\n.divisor .in p { font-size:20px; opacity:.9 }\n.divisor .in .rot { font-size:14px }\n/* prática de e-mail */\n.bp-mail { gap:6px; justify-content:space-evenly }\n.bp-mail li > div > span { font-size:15px }\n.mailbox { flex:1 1 auto; display:flex; flex-direction:column; background:#fff; border:1px solid var(--linha); border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.06) }\n.mb-hd { display:flex; align-items:center; gap:8px; background:var(--az); color:#fff; padding:9px 16px; font-size:15px }\n.mb-hd .ic { color:var(--destaque) }\n.mb-l { display:flex; gap:12px; align-items:baseline; padding:7px 16px; border-bottom:1px solid var(--linha); font-size:15.5px }\n.mb-l > span { width:62px; flex-shrink:0; color:var(--tx-apoio); font-size:14px }\n.mb-l code { font-size:15px; font-weight:700; color:var(--bem) }\n.mb-l em { color:var(--tx-apoio) }\n.mb-bd { padding:10px 16px; flex:1 }\n.mb-bd p { margin:0 0 8px; font-size:15.5px !important; line-height:1.45 }\n.mb-ft { display:flex; gap:8px; align-items:center; padding:7px 16px; background:var(--card-bg); border-top:1px solid var(--linha); font-size:14px; color:var(--c) }\n.mb-ft .ic { width:18px; height:18px; color:var(--ve) }\n@media print { .emb iframe { display:none } .emb::before { content:\"Conteúdo interativo: abra a versão web da apresentação\" } }\n/* ===== Aula 07 ===== */\n.slbd.g .card ol.passos { margin:0 }\n.slbd.g .card ol.passos li { font-size:16.5px; line-height:1.42; margin:5px 0 }\n.slbd.g .card ul li { font-size:16.5px; line-height:1.42 }\n.slbd.g .card .cd, .slbd.g .card .bege { margin-top:10px }\n.slbd.g .cd .txt-bloco, .slbd.g .bege .txt-bloco { font-size:15px; line-height:1.42 }\n.slbd.g .fig { flex:1 1 auto; min-height:0 }\n.slbd.g .fig img { object-fit:contain }\n/* prática de digitação: texto grande para a TV, formatação do original */\n.pratica { flex:1; background:#fff; border:1px solid var(--linha); border-radius:14px; padding:22px 34px; color:#111; font-family:Arial, Helvetica, sans-serif; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.05) }\n.pratica h3 { font-size:30px !important; line-height:1.25; margin:0 0 14px !important; color:#111 !important; font-weight:700 }\n.pratica h4 { font-size:27px; line-height:1.25; margin:2px 0 12px; color:#111; font-weight:700 }\n.pratica p { font-size:24px !important; line-height:1.55 !important; margin:0 0 14px !important; color:#111 !important; text-align:left }\n.pratica ul { margin:0; padding-left:30px }\n.pratica li { font-size:24px !important; line-height:1.55 !important; margin:0 0 12px !important; color:#111; list-style:disc; padding:0 !important }\n.pratica li::before { content:none !important }\n.pratica strong { color:#000; font-weight:700 }\n.mail-prof { font:700 22px/1.2 ui-monospace, Menlo, Consolas, monospace; color:var(--bem); background:#fff; border:1px solid var(--vd-bd); border-radius:10px; padding:10px 14px; align-self:flex-start; margin:0 !important }\n.slbd.g .col > .fig + .fig { margin-top:0 }\n.slbd.g > .card, .slbd.g > .grade > .card { padding:12px 18px }\n.slbd.g > .card ol.passos, .slbd.g > .grade > .card ol.passos, .slbd.g > .card ul, .slbd.g > .grade > .card ul { display:grid; grid-template-columns:1fr 1fr; column-gap:30px; align-items:start }\n.slbd.g > .card li, .slbd.g > .grade > .card li { break-inside:avoid; font-size:15.5px !important; margin:2px 0 6px !important }\n.slbd.g > .card h3, .slbd.g > .grade > .card h3 { margin-bottom:4px !important }\n.slbd.g .tb2 td:last-child { text-align:left }\n.slbd.g .tb2 th:last-child { text-align:left }\n.slbd.g .tb2 td, .slbd.g .tb2 th { padding:7px 12px }\n",
+  "slides": [
+    {
+      "layout": "capa",
+      "rotulo": "Informática Aplicada · Aula 09",
+      "titulo": "Google Planilhas<br>",
+      "subtitulos": [
+        "Professor Diego Cordeiro de Oliveira"
+      ],
+      "etiquetas": [],
+      "imagem": "img/capa.svg",
+      "notas": "<strong>~2 min.</strong> Apresentar o roteiro: criar a planilha, organizar páginas, usar fórmulas e funções, formatar, criar gráfico e compartilhar. Cada aluno monta a planilha “Despesas do semestre” na própria conta."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "O que vamos aprender?",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Criar e organizar",
+            "html": "<p>Criar a planilha, nomear, salvar no <strong>Drive</strong> e organizar os dados em <strong>páginas</strong> (abas) com nomes e cores.</p>"
+          },
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Fórmulas e funções",
+            "variante": "vd",
+            "html": "<p><strong>SOMA</strong>, <strong>MÉDIA</strong>, <strong>MAIOR</strong>, <strong>MENOR</strong>, <strong>CONT.SE</strong>, <strong>SOMASE</strong>, datas e <strong>referência fixa</strong> com <code>$</code>.</p>"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Formatar",
+            "html": "<p>Moeda, mesclar células, cores, bordas, <strong>cores alternadas</strong> e <strong>formatação condicional</strong>.</p>"
+          },
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Gráficos e colaboração",
+            "variante": "vd",
+            "html": "<p>Inserir um <strong>gráfico</strong>, comentar células, <strong>congelar</strong> linhas e compartilhar a planilha.</p>"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Ao final, cada aluno terá uma planilha de despesas completa e compartilhada com o professor."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Revisão: o que vimos na aula 08",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Google Apresentações",
+            "itens": [
+              "Temas, slide mestre e novos slides.",
+              "Caixas de texto, listas, bordas e preenchimento.",
+              "Imagens, guias, tabelas e diagramas.",
+              "Gráfico ligado ao <strong>Planilhas</strong>.",
+              "Transições, animações e compartilhamento."
+            ]
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "O que muda hoje",
+            "variante": "vd",
+            "itens": [
+              "Lá editamos os dados de um gráfico no Planilhas: hoje o Planilhas é o <strong>foco</strong>.",
+              "Em vez de slides, trabalhamos com <strong>células</strong>, linhas e colunas.",
+              "A planilha <strong>calcula</strong> sozinha com fórmulas."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Os menus <strong>Arquivo</strong>, <strong>Inserir</strong> e <strong>Formatar</strong> e o botão <strong>Compartilhar</strong> funcionam como nos outros apps.",
+            "titulo": "Dica"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> Lembrar do gráfico da aula 08: os dados ficavam numa planilha vinculada."
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 1",
+      "titulo": "Primeiros passos",
+      "texto": "Criar, nomear e organizar a planilha",
+      "imagem": "img/secao_inicio.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "O que é o Google Planilhas?",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "html": "<p class=\"lead\">O <strong>Google Planilhas</strong> (Google Sheets) é o editor de planilhas on-line do Google. Funciona no <strong>navegador</strong> e em <strong>apps para Android e iOS</strong>.</p><p class=\"lead\">É muito parecido com o <strong>Excel</strong>: os dados ficam em <strong>células</strong>, formadas pelo cruzamento de <strong>colunas</strong> (letras) e <strong>linhas</strong> (números). Ex.: a célula <strong>B5</strong>.</p>"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Para que serve",
+            "variante": "vd",
+            "itens": [
+              "Organizar listas e tabelas.",
+              "Fazer <strong>cálculos automáticos</strong> com fórmulas.",
+              "Criar <strong>gráficos</strong> a partir dos dados.",
+              "Trabalhar <strong>em equipe</strong>, ao mesmo tempo.",
+              "Salvo sozinho no <strong>Google Drive</strong>."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "1.3fr 1fr",
+      "notas": "<strong>~3 min.</strong> Exemplos do curso: controle de coleta seletiva, consumo de água e energia, dados de campo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Abrindo o Google Planilhas",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/google-apps.jpg",
+            "alt": "Tela inicial com o menu Google Apps aberto e o ícone Planilhas destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "No computador",
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Entre na sua conta em <strong>google.com</strong> (de preferência no Chrome).",
+                  "Clique no <strong>Google Apps</strong> (9 pontinhos, no canto superior direito).",
+                  "Role a lista e clique em <strong>Planilhas</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "<strong>Atalhos:</strong> <code>docs.google.com/spreadsheets</code> abre a tela inicial e <code>sheets.new</code> cria uma planilha em branco na hora."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Mostrar os dois caminhos: menu de apps e o atalho sheets.new."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Nova planilha: em branco ou modelo",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/inicio-planilhas.jpg",
+            "alt": "Tela inicial do Planilhas com Planilha em branco e Galeria de modelos destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Clique em <strong>Planilha em branco</strong> para começar do zero.",
+              "Ou abra a <strong>Galeria de modelos</strong>: lista de tarefas, orçamento anual, orçamento mensal e outros.",
+              "Abaixo aparecem as planilhas abertas recentemente."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "Hoje vamos montar a planilha <strong>“Despesas do semestre”</strong>, com as contas de uma casa de janeiro a junho."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Todos clicam em Planilha em branco."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "O painel do Gemini",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/gemini-painel.jpg",
+            "alt": "Planilha nova com o painel lateral do Gemini aberto"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Uma planilha nova pode abrir com o painel do <strong>Gemini</strong> à direita.",
+              "Ele cria planilhas, resume e analisa dados a partir de um pedido em texto.",
+              "Para seguir a aula, feche o painel no <strong>X</strong>. O botão ✦ no alto reabre."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Primeiro aprendemos a fazer <strong>à mão</strong>: assim você consegue conferir o que a IA fizer.",
+            "titulo": "Atenção"
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Recurso novo; pode não aparecer para todos."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Conhecendo a interface",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/interface.jpg",
+            "alt": "Planilha em branco com barra de menus, barra de ferramentas, caixa de nome e abas destacadas"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "<strong>Barra de menus</strong>: Arquivo, Editar, Ver, Inserir, Formatar, Dados…",
+              "<strong>Barra de ferramentas</strong>: moeda, %, casas decimais, fonte, negrito, cores, bordas…",
+              "<strong>Caixa de nome</strong> (ex.: A1) e <strong>barra de fórmulas</strong> (<em>fx</em>).",
+              "<strong>Abas</strong> das páginas, embaixo, com o botão <strong>+</strong>."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Comparar com o Excel. Mostrar que digitar um endereço na caixa de nome leva até a célula."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Dar nome à planilha",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/renomear.jpg",
+            "alt": "Campo do nome do arquivo com Despesas do semestre digitado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Clique em <strong>Planilha sem título</strong>, no canto superior esquerdo.",
+                  "Digite o nome: <strong>Despesas do semestre</strong>.",
+                  "Pressione <strong>Enter</strong>: o arquivo é salvo automaticamente no <strong>Meu Drive</strong>."
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~1 min.</strong> Mostrar o aviso “Alterações salvas no Drive”."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Digitando os dados",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/dados-digitados.jpg",
+            "alt": "Planilha com as despesas de janeiro a junho digitadas"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Clique na célula e digite. <strong>Tab</strong> vai para a direita; <strong>Enter</strong>, para baixo.",
+              "Coluna A: as <strong>despesas</strong>. Linha 3: os <strong>meses</strong>.",
+              "Digite os valores <strong>sem</strong> R$: a formatação vem depois."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "Arraste a divisão entre os cabeçalhos das colunas para <strong>alargar</strong> uma coluna."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~10 min (prática).</strong> Projetar a tabela e deixar os alunos digitarem os 9 itens."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Páginas (abas) da planilha",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/nova-pagina.jpg",
+            "alt": "Botão + embaixo e a nova aba Página2 criada"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/aba-menu.jpg",
+            "alt": "Menu da aba com Renomear, Alterar cor e Mover para a esquerda destacados"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Uma página por semestre, por ano ou por assunto.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "O <strong>+</strong>, no canto inferior esquerdo, cria uma nova página.",
+            "A <strong>seta</strong> ao lado do nome abre: Excluir, Duplicar, <strong>Renomear</strong>, <strong>Alterar cor</strong>, Proteger, Ocultar e Mover."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Cor e ordem das abas",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/aba-cor.jpg",
+            "alt": "Submenu Alterar cor da aba com a paleta de cores"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/abas-reordenadas.jpg",
+            "alt": "Abas 2º semestre e 1º semestre coloridas e com a ordem trocada"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Depois, devolver a ordem: 1º semestre primeiro.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Alterar cor</strong> pinta a aba e ajuda a achar as páginas importantes.",
+            "Para <strong>reordenar</strong>, clique, segure e arraste a aba para o lado."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Planilhas recentes e o Google Drive",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/planilhas-recentes.jpg",
+            "alt": "Tela inicial com Despesas do semestre na lista de arquivos recentes"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/menu-drive.jpg",
+            "alt": "Menu principal do Planilhas com a opção Drive destacada"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~1 min.</strong> O arquivo fica no Drive e pode ser aberto no celular.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "O arquivo aparece na tela inicial do Planilhas e também no <strong>Meu Drive</strong>.",
+            "O menu <strong>☰</strong> leva ao Drive e aos outros apps: Documentos, Slides e Formulários."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 2",
+      "titulo": "Fórmulas e funções",
+      "texto": "A planilha faz as contas por você",
+      "imagem": "img/secao_formulas.svg",
+      "notas": "Transição: com os dados digitados, a planilha começa a calcular."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Formato de moeda (R$)",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/formato-moeda.jpg",
+            "alt": "Valores selecionados com o formato de moeda aplicado e a soma no canto inferior direito"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Selecione os valores (no exemplo, <strong>B4:G13</strong>).",
+                  "Clique no botão <strong>R$</strong> da barra de ferramentas.",
+                  "Os números passam a aparecer como <strong>R$ 900,00</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "Com células selecionadas, a <strong>soma</strong> aparece no canto inferior direito, sem precisar de fórmula."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Mostrar também os botões %, ,0 e ,00 (casas decimais)."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Função SOMA",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/funcoes-soma.jpg",
+            "alt": "Valores de janeiro selecionados e o menu Funções (Σ) com SOMA destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/soma-formula.jpg",
+            "alt": "Célula B13 com a fórmula =SOMA(B4:B12) e o resultado R$ 2.865,00 em prévia"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> Em janelas estreitas, o botão Σ fica escondido no ⋮ da barra.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Selecione os valores de janeiro e clique em <strong>Σ</strong> (Funções) &gt; <strong>SOMA</strong>.",
+            "A fórmula <code>=SOMA(B4:B12)</code> é criada na célula de baixo. Confira e pressione <strong>Enter</strong>."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Copiar a fórmula arrastando",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/arrastar-formula.jpg",
+            "alt": "Linha Total do mês preenchida de janeiro a junho após arrastar a alça da célula B13"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Clique na célula com a fórmula (B13).",
+                  "Aponte para o <strong>quadradinho azul</strong> no canto inferior direito: o cursor vira uma cruz.",
+                  "Clique, segure e arraste até <strong>junho</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "A fórmula se <strong>ajusta</strong> sozinha: em C13 vira <code>=SOMA(C4:C12)</code>, e assim por diante."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Fazer o mesmo com a coluna Total (H): =SOMA(B4:G4) arrastada para baixo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Multiplicação: função MULT",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/mult-sugestao.jpg",
+            "alt": "Célula com =MULT digitado e a lista de sugestões de funções"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/mult-formula.jpg",
+            "alt": "Célula B18 com a fórmula =MULT(B5;6)"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Exemplo: quanto custaria a energia em 6 meses se ficasse igual a janeiro.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Digite <code>=MULT</code>: a lista de <strong>sugestões</strong> aparece. <strong>Tab</strong> aceita a função.",
+            "Complete com a célula, <code>;</code> e o fator: <code>=MULT(B5;6)</code> e pressione <strong>Enter</strong>."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Divisão e operadores",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/divide-formula.jpg",
+            "alt": "Célula B19 com a fórmula =DIVIDE(H13;9) e a célula do total geral destacada"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Na divisão, use <code>=DIVIDE(H13;9)</code>: total do semestre ÷ 9 contas.",
+              "O fator pode ser <strong>outra célula</strong>, em vez de um número."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "<strong>Operadores:</strong> <code>+</code> soma, <code>-</code> subtração, <code>*</code> multiplicação e <code>/</code> divisão. Ex.: <code>=H13/9</code> dá o mesmo resultado."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Toda fórmula começa com =. Em português, os argumentos são separados por ponto e vírgula."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Função MÉDIA",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/media-formula.jpg",
+            "alt": "Célula B15 com =MÉDIA(B13:G13) e o intervalo dos totais destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Digite <code>=MÉDIA(</code> na célula.",
+                  "Selecione os <strong>totais dos meses</strong> (B13:G13).",
+                  "Feche o parêntese e pressione <strong>Enter</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "Resultado: gasto médio de <strong>R$ 2.893,17</strong> por mês."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> O intervalo selecionado fica marcado com borda tracejada."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Funções MAIOR e MENOR",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/maior-menor.jpg",
+            "alt": "Células com a maior e a menor despesa de janeiro e a fórmula =MAIOR(B4:B12;1)"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "<code>=MAIOR(B4:B12;1)</code> → o <strong>1º maior</strong> valor: R$ 900,00 (aluguel).",
+              "<code>=MENOR(B4:B12;1)</code> → o <strong>1º menor</strong> valor: R$ 50,00 (telefone).",
+              "Troque o <strong>1</strong> por 2 ou 3 para o 2º ou o 3º maior."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "Também existem <code>MÁXIMO</code> e <code>MÍNIMO</code>, no menu Σ."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Perguntar qual a 2ª maior despesa de janeiro."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Contar valores: CONT.NÚM e CONT.SE",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/cont-num.jpg",
+            "alt": "Fórmula =CONT.NÚM(B4:B12) com os valores de janeiro destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/cont-se.jpg",
+            "alt": "Fórmula =CONT.SE(B4:G12;\">220\") com os valores do semestre destacados"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> Atenção ao acento: CONT.NÚM. Sem ele aparece o erro #NAME?.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<code>=CONT.NÚM(B4:B12)</code> conta quantas células têm <strong>números</strong>: 9 contas em janeiro.",
+            "<code>=CONT.SE(B4:G12;\">220\")</code> conta só os valores que cumprem o <strong>critério</strong>: 21 valores acima de R$ 220."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Somar com condição: SOMASE",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/somase.jpg",
+            "alt": "Fórmula =SOMASE(B4:G12;\">550\") com os valores do semestre destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Digite <code>=SOMASE(</code> e selecione os valores do semestre (B4:G12).",
+                  "Digite <code>;</code> e o critério entre aspas: <code>\">550\"</code>.",
+                  "Feche o parêntese e pressione <strong>Enter</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "Resultado: <strong>R$ 12.710,00</strong> gastos só com contas acima de R$ 550."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~3 min.</strong> Comparar com o total geral: as contas grandes pesam muito."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Datas: HOJE e DATADIF",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/hoje.jpg",
+            "alt": "Célula B24 com =HOJE() mostrando a data atual"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/datadif.jpg",
+            "alt": "Fórmula =DATADIF(B24;B25;\"d\") com as duas datas destacadas e o resultado 37"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> O resultado muda conforme o dia em que a planilha é aberta.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<code>=HOJE()</code> mostra a data atual e se atualiza sozinha a cada dia.",
+            "<code>=DATADIF(B24;B25;\"d\")</code> conta os dias entre hoje e o vencimento. Troque <code>\"d\"</code> por <code>\"m\"</code> (meses) ou <code>\"y\"</code> (anos)."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Referência fixa com $",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/indice-formula.jpg",
+            "alt": "Fórmula =H4-H4*$J$3 digitada em I4, com o índice de 10% em J3"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/indice-copiado.jpg",
+            "alt": "Coluna Proposta preenchida e a fórmula da linha 8 ainda usando $J$3"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~5 min.</strong> Mostrar o erro: sem $, ao arrastar, a referência vira J4, J5… (células vazias).",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Proposta de redução de <strong>10%</strong> (em J3): <code>=H4-H4*$J$3</code>.",
+            "O <strong>$</strong> antes da letra e do número <strong>trava</strong> a célula: ao arrastar, H4 muda para H5, H6…, mas <code>$J$3</code> continua igual."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 3",
+      "titulo": "Formatação",
+      "texto": "Cores, bordas e destaques automáticos",
+      "imagem": "img/secao_formatacao.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Mesclar células e colorir",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/mesclar.jpg",
+            "alt": "Título selecionado de A1 a H1 e o botão Mesclar células destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/preenchimento.jpg",
+            "alt": "Título mesclado com a paleta de cor de preenchimento aberta"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Também colorir o cabeçalho (linha 3) e pôr negrito com Ctrl + B.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Selecione A1:H1 e clique em <strong>Mesclar células</strong>: o título ocupa a largura da tabela.",
+            "O <strong>balde de tinta</strong> muda a cor de fundo. Prefira cores <strong>claras</strong>."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Alinhamento",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/alinhamento-vertical.jpg",
+            "alt": "Botão de alinhamento vertical aberto com as opções superior, centro e inferior"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "<strong>Alinhamento horizontal</strong>: esquerda, centro ou direita.",
+              "<strong>Alinhamento vertical</strong>: superior, <strong>centro</strong> ou inferior, útil em linhas mais altas.",
+              "Atalho para centralizar: <strong>Ctrl + Shift + E</strong>."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Aumentar a altura da linha 1 para ver o efeito do alinhamento vertical."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Bordas",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/bordas.jpg",
+            "alt": "Tabela selecionada e o menu Bordas aberto com Todas as bordas, cor e estilo destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Selecione a tabela (A3:H13).",
+                  "Clique no botão <strong>Bordas</strong>.",
+                  "Escolha <strong>todas as bordas</strong>, contorno, internas…",
+                  "À direita, defina a <strong>cor</strong> e o <strong>estilo</strong> da linha."
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Sem bordas, a tabela não aparece com linhas na impressão."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Formatos de número",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/menu-formatar.jpg",
+            "alt": "Menu Formatar com Número, Formatação condicional e Cores alternadas destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/formato-numero.jpg",
+            "alt": "Submenu Formatar > Número com Porcentagem e Moeda destacados"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> O índice 10% em J3 usa o formato Porcentagem.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Formatar &gt; Número</strong>: número, <strong>porcentagem</strong>, moeda, data, hora e formatos personalizados.",
+            "No mesmo menu: <strong>Formatação condicional</strong> e <strong>Cores alternadas</strong>."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Cores alternadas",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/cores-alternadas.jpg",
+            "alt": "Painel Cores alternadas com o intervalo A4:H12 e um estilo verde selecionado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Selecione as linhas de dados (A4:H12).",
+                  "Abra <strong>Formatar &gt; Cores alternadas</strong>.",
+                  "Escolha um <strong>estilo</strong> (ou crie um personalizado) e clique em <strong>Concluído</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "Linhas “zebradas” facilitam a leitura de tabelas longas."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Desmarcar Título quando o cabeçalho não estiver no intervalo."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Formatação condicional",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/condicional-regras.jpg",
+            "alt": "Painel de regras com a lista de condições aberta e Menor ou igual a destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/condicional-valor.jpg",
+            "alt": "Regra Menor ou igual a 550 com o estilo de formatação e o botão Concluído"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> Testar mudando um valor: a cor muda na hora.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": false,
+          "titulo": "Formatar &gt; Formatação condicional",
+          "blocos": [
+            {
+              "tipo": "lista",
+              "numerada": true,
+              "itens": [
+                "Selecione os valores (B4:G12).",
+                "Em <strong>Formatar células se…</strong>, escolha <strong>Menor ou igual a</strong> e digite <strong>550</strong>.",
+                "Escolha a cor em <strong>Estilo de formatação</strong> e clique em <strong>Concluído</strong>."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Resultado da formatação condicional",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/condicional-resultado.jpg",
+            "alt": "Tabela com os valores até R$ 550 destacados em verde"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "variante": "vd",
+            "itens": [
+              "Os valores até <strong>R$ 550</strong> ficam verdes; aluguel, alimentação e escola ficam sem destaque.",
+              "A regra é <strong>automática</strong>: vale também para valores digitados depois.",
+              "Use <strong>Escala de cores</strong> para um degradê do menor ao maior."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Discutir quais despesas dá para reduzir."
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 4",
+      "titulo": "Gráficos e organização",
+      "texto": "Gráfico, comentários e linhas congeladas",
+      "imagem": "img/secao_dados.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Inserir um gráfico",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/menu-inserir.jpg",
+            "alt": "Menu Inserir com Gráfico e Comentário destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/editor-graficos.jpg",
+            "alt": "Editor de gráficos com Gráfico de colunas e o intervalo D15:E21"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~4 min.</strong> Montamos um resumo Mês/Total (D15:E21) para o gráfico ficar simples.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Selecione os dados (no exemplo, o resumo <strong>Mês/Total</strong>) e abra <strong>Inserir &gt; Gráfico</strong>.",
+            "No <strong>Editor de gráficos</strong>, escolha o tipo: colunas, barras, linhas, pizza…"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Título, tamanho e posição do gráfico",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/grafico-titulo.jpg",
+            "alt": "Aba Personalizar com o título Gastos por mês – 1º semestre"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/grafico-mover.jpg",
+            "alt": "Gráfico selecionado e posicionado abaixo do resumo"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Clicar fora do gráfico ou no X fecha o editor.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Em <strong>Personalizar &gt; Títulos do gráfico e dos eixos</strong>, digite o título.",
+            "Arraste um <strong>canto</strong> para redimensionar e o <strong>centro</strong> para mover o gráfico. Feche o editor no <strong>X</strong>."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Comentários",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/comentario.jpg",
+            "alt": "Comentário sendo escrito na célula B5 com o botão Comentário destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Selecione a célula (B5, energia de janeiro).",
+                  "Abra <strong>Inserir &gt; Comentário</strong>.",
+                  "Escreva e clique em <strong>Comentário</strong>."
+                ]
+              }
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "cd",
+            "html": "A célula ganha um <strong>triângulo</strong> no canto. Quem tem acesso pode responder ao comentário."
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Atalho: Ctrl + Alt + M."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Congelar linhas",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/congelar-menu.jpg",
+            "alt": "Menu Ver > Congelar com Até a linha 3 destacado"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/congelado.jpg",
+            "alt": "Planilha rolada para baixo com as linhas 1 a 3 sempre visíveis"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Essencial em planilhas grandes, como listas de chamada ou de coleta.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "Clique numa célula da linha do cabeçalho (A3) e abra <strong>Ver &gt; Congelar &gt; Até a linha 3</strong>.",
+            "Ao rolar, título e meses <strong>continuam visíveis</strong>. <strong>Nenhuma linha</strong> desfaz."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Bloco 5",
+      "titulo": "Colaboração",
+      "texto": "Compartilhar e usar no celular",
+      "imagem": "img/secao_colaboracao.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Compartilhar a planilha",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/compartilhar.jpg",
+            "alt": "Botão Compartilhar e a janela com o campo de participantes e Copiar link destacados"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "itens": [
+              "Clique em <strong>Compartilhar</strong>, no canto superior direito.",
+              "Digite o <strong>e-mail</strong> em Adicionar participantes.",
+              "Ou use <strong>Copiar link</strong> para enviar por e-mail, WhatsApp ou SUAP."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "2fr 1fr",
+      "notas": "<strong>~2 min.</strong> Mesma janela do Documentos e do Apresentações."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Papel e mensagem",
+      "colunas": [
+        [
+          {
+            "tipo": "figura",
+            "src": "img/compartilhar-papeis.jpg",
+            "alt": "E-mail adicionado e lista de papéis aberta com Leitor, Comentador e Editor"
+          }
+        ],
+        [
+          {
+            "tipo": "figura",
+            "src": "img/compartilhar-mensagem.jpg",
+            "alt": "Notificar pessoas marcado, mensagem escrita e botão Enviar"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~2 min.</strong> Para a atividade, Comentador.",
+      "rodape": [
+        {
+          "tipo": "card",
+          "crescer": true,
+          "itens": [
+            "<strong>Leitor</strong>: só vê. <strong>Comentador</strong>: vê e comenta. <strong>Editor</strong>: altera tudo e compartilha.",
+            "Com <strong>Notificar pessoas</strong> marcado, a pessoa recebe um e-mail. Clique em <strong>Enviar</strong>."
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Google Planilhas no celular",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "No app",
+            "blocos": [
+              {
+                "tipo": "lista",
+                "numerada": true,
+                "itens": [
+                  "Instale o app <strong>Planilhas Google</strong> (Android ou iOS).",
+                  "Entre com a mesma Conta do Google: as planilhas do Drive aparecem na lista.",
+                  "Toque numa célula para digitar; a barra de fórmulas fica embaixo."
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "O que dá para fazer",
+            "variante": "vd",
+            "itens": [
+              "Editar valores e fórmulas.",
+              "Formatar células e criar gráficos.",
+              "Comentar e <strong>compartilhar</strong>.",
+              "Abrir as mesmas planilhas do computador, sempre atualizadas."
+            ]
+          },
+          {
+            "tipo": "destaque",
+            "estilo": "bege",
+            "html": "Para planilhas grandes, o <strong>computador</strong> ainda é mais confortável.",
+            "titulo": "Dica"
+          }
+        ]
+      ],
+      "proporcao": "1fr 1fr",
+      "notas": "<strong>~3 min.</strong> Se possível, abrir a planilha no celular e mostrar a mudança aparecendo no projetor."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Resumo das funções",
+      "colunas": [
+        [
+          {
+            "tipo": "tabela",
+            "cabecalho": [
+              "Função",
+              "O que faz",
+              "Exemplo"
+            ],
+            "linhas": [
+              [
+                "SOMA",
+                "soma um intervalo",
+                "=SOMA(B4:B12)"
+              ],
+              [
+                "MÉDIA",
+                "média dos valores",
+                "=MÉDIA(B13:G13)"
+              ],
+              [
+                "MAIOR / MENOR",
+                "1º, 2º… maior ou menor",
+                "=MAIOR(B4:B12;1)"
+              ],
+              [
+                "MULT / DIVIDE",
+                "multiplica / divide",
+                "=MULT(B5;6)"
+              ],
+              [
+                "CONT.NÚM",
+                "conta células com número",
+                "=CONT.NÚM(B4:B12)"
+              ],
+              [
+                "CONT.SE",
+                "conta com critério",
+                "=CONT.SE(B4:G12;\">220\")"
+              ],
+              [
+                "SOMASE",
+                "soma com critério",
+                "=SOMASE(B4:G12;\">550\")"
+              ],
+              [
+                "HOJE / DATADIF",
+                "data de hoje / diferença",
+                "=DATADIF(B24;B25;\"d\")"
+              ]
+            ],
+            "preencher": true
+          }
+        ]
+      ],
+      "notas": "<strong>~2 min.</strong> Deixar este slide projetado durante a atividade."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Atividade prática",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"card vd grow ativ\"><div class=\"tag-tempo\">Atividade avaliativa</div><h3 class=\"ativ-tit\">Monte a planilha “Despesas do semestre” e compartilhe.</h3><p>Use a <strong>sua</strong> Conta do Google e siga a lista ao lado. No final, compartilhe com o professor:</p><p class=\"mail-prof\">diego.cordeiro@ifpi.edu.br</p><p class=\"dica\">Dica: use as despesas da sua casa ou os valores do exemplo.</p><p class=\"dica\"><b><span class=\"mk\">Encaminhe a versão em PDF no SUAP na atividade disponibilizada pelo professor.</span></b></p></div>"
+          }
+        ],
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "titulo": "Lista de verificação",
+            "itens": [
+              "9 despesas de <strong>janeiro a junho</strong>, em formato <strong>R$</strong>.",
+              "<strong>Total do mês</strong> com SOMA arrastada e coluna <strong>Total</strong>.",
+              "MÉDIA, MAIOR, MENOR, CONT.SE e SOMASE.",
+              "HOJE e DATADIF para um vencimento.",
+              "Coluna <strong>Proposta</strong> com redução de 10% usando <strong>$</strong>.",
+              "Título mesclado, bordas, cores alternadas e <strong>formatação condicional</strong>.",
+              "Um <strong>gráfico</strong>, duas abas renomeadas e compartilhada como <strong>Comentador</strong>."
+            ]
+          }
+        ]
+      ],
+      "proporcao": "1fr 1.15fr",
+      "notas": "<strong>~30 min.</strong> Circular pela sala. Para o PDF: Arquivo > Baixar > PDF."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Referências",
+      "colunas": [
+        [
+          {
+            "tipo": "card",
+            "crescer": true,
+            "html": "<p style=\"font-size:15.5px;line-height:1.45;margin:0 0 10px\">GOOGLE. <strong>Central de Ajuda do Editores de Documentos Google</strong>: Planilhas Google. Disponível em: https://support.google.com/docs. Acesso em: 14 dez. 2026.</p><p style=\"font-size:15.5px;line-height:1.45;margin:0 0 10px\">GOOGLE. <strong>Lista de funções do Planilhas Google</strong>. Disponível em: https://support.google.com/docs/table/25273. Acesso em: 14 dez. 2026.</p><p style=\"font-size:15.5px;line-height:1.45;margin:0\">CORDEIRO, Diego. <strong>Aula 11::12 – Google Planilhas</strong>. Material de aula. Disponível em: https://gamma.app/docs/Aula-1112-Google-Planilhas-hc0ub4x824j1rjp. Acesso em: 14 dez. 2026.</p>"
+          }
+        ]
+      ],
+      "notas": "Capturas de tela feitas em dez/2026 com uma conta de demonstração. Os valores das despesas são fictícios."
+    },
+    {
+      "layout": "capa",
+      "rotulo": "Encerramento",
+      "titulo": "Alguma dúvida?",
+      "subtitulos": [
+        "Este é o momento para esclarecer qualquer questão sobre o conteúdo que vimos.",
+        "Não tenha receio de perguntar: as dúvidas de hoje são o conhecimento de amanhã!"
+      ],
+      "imagem": "img/duvidas.svg",
+      "notas": "<strong>~2 min.</strong> Recapitular: fórmulas, referência fixa, formatação condicional, gráfico e compartilhamento. Lembrar do prazo no SUAP."
+    }
+  ]
+}

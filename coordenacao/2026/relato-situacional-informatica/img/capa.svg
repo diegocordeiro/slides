@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" font-family="Inter, Segoe UI, Arial, sans-serif">
+<circle cx="280" cy="250" r="215" fill="#fff" opacity=".05"/><circle cx="280" cy="250" r="165" fill="#fff" opacity=".05"/>
+<g transform="translate(110,70)">
+<rect x="8" y="12" width="300" height="330" rx="16" fill="#000" opacity=".18"/>
+<rect width="300" height="330" rx="16" fill="#fff"/>
+<rect width="300" height="54" rx="16" fill="#CDEFE0"/><rect y="38" width="300" height="16" fill="#CDEFE0"/>
+<text x="24" y="35" font-size="17" font-weight="800" fill="#0B231C">Plano de trabalho 2027.1</text>
+<g transform="translate(24,78)"><rect width="22" height="22" rx="6" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="2"/><path d="M5 11l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="6" width="200" height="10" rx="5" fill="#C5E0D3"/></g><g transform="translate(24,118)"><rect width="22" height="22" rx="6" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="2"/><path d="M5 11l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="6" width="170" height="10" rx="5" fill="#C5E0D3"/></g><g transform="translate(24,158)"><rect width="22" height="22" rx="6" fill="#0E9F6E" stroke="#0E9F6E" stroke-width="2"/><path d="M5 11l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="36" y="6" width="190" height="10" rx="5" fill="#C5E0D3"/></g><g transform="translate(24,198)"><rect width="22" height="22" rx="6" fill="#F59E0B" stroke="#F59E0B" stroke-width="2"/><rect x="36" y="6" width="150" height="10" rx="5" fill="#E2E8E5"/></g><g transform="translate(24,238)"><rect width="22" height="22" rx="6" fill="#fff" stroke="#C5E0D3" stroke-width="2"/><rect x="36" y="6" width="180" height="10" rx="5" fill="#E2E8E5"/></g><g transform="translate(24,278)"><rect width="22" height="22" rx="6" fill="#fff" stroke="#C5E0D3" stroke-width="2"/><rect x="36" y="6" width="130" height="10" rx="5" fill="#E2E8E5"/></g>
+</g>
+<g transform="translate(360,250)"><rect width="150" height="150" rx="18" fill="#fff"/>
+<circle cx="75" cy="72" r="46" fill="none" stroke="#E2E8E5" stroke-width="16"/>
+<circle cx="75" cy="72" r="46" fill="none" stroke="#0E9F6E" stroke-width="16" stroke-dasharray="127 289" transform="rotate(-90 75 72)" stroke-linecap="round"/>
+<text x="75" y="80" font-size="24" font-weight="800" fill="#0B231C" text-anchor="middle">44%</text>
+<text x="75" y="136" font-size="13" font-weight="600" fill="#41524C" text-anchor="middle">das ações</text></g>
+<g transform="translate(40,330)"><rect width="150" height="44" rx="22" fill="#0E9F6E"/><text x="75" y="28" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">120 vagas · 2027</text></g>
+</svg>
