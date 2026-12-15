@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="generator" content="editor_slides">
+  <title>Informática Aplicada · Aula 08 — Google Apresentações: slides na nuvem</title>
+  <link rel="stylesheet" href="aula08.css">
+  <script>try{var q=location.search;if(!/[?&](modo=apresentador|pdf=1)/.test(q)&&matchMedia('(max-width: 820px), (max-height: 500px) and (pointer: coarse)').matches)document.documentElement.classList.add(/[?&]web=1/.test(q)?'movel':'celular-pdf')}catch(e){}</script>
+</head>
+
+<body data-limite="100" data-pdf="aula08.pdf">
+  <header class="tb">
+    <div class="tb-left">
+      <img src="img/logo_aula.svg" class="tb-logo" alt="">
+      <h2>Informática Aplicada · Aula 08</h2>
+    </div>
+    <div class="tb-right">
+      <div class="fz" aria-label="Tamanho do texto">
+        <button onclick="fz(-1)" title="Diminuir tamanho da fonte">A−</button>
+        <span id="fzpct">100%</span>
+        <button onclick="fz(1)" title="Aumentar tamanho da fonte">A+</button>
+      </div>
+      <button class="bpb" id="bnt" onclick="toggleNotas()" title="Mostrar/ocultar roteiro de fala (tecla N)">Roteiro</button>
+      <button class="tmr" id="tmr" onclick="if(event.shiftKey){tmrDefinirLimite()}else{toggleTimer()}" ondblclick="resetTimer()" title="Iniciar/pausar (T) · duplo clique zera · Shift+clique define o limite">00:00 / 100:00</button>
+      <button class="bpb" id="bp" onclick="openPresenter()">Modo apresentador</button>
+      <span class="ct" id="ctr">1 / 52</span>
+      <span class="modo-tag">APRESENTAÇÃO</span>
+    </div>
+  </header>
+  <div class="fita"></div>
+  <div class="sc">
+
+    <!-- SLIDE 1 — Google Apresentações -->
+    <div class="sl" id="s1">
+      <div class="capa">
+        <div class="esq">
+          <div class="rot">Informática Aplicada · Aula 08</div>
+          <h1>Google Apresentações<br></h1>
+          <div class="faixa"></div>
+          <div class="sub">Professor Diego Cordeiro de Oliveira</div>
+        </div>
+        <div class="dir"><img src="img/capa.svg" alt=""></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Apresentar o roteiro: criar uma apresentação, formatar textos, inserir imagens, tabelas, diagramas e gráficos, animar, apresentar e compartilhar. Cada aluno monta a apresentação “Zoologia dos Invertebrados” na própria conta, continuando o tema dos artrópodes da aula 07.</div>
+    </div>
+
+    <!-- SLIDE 2 — O que vamos aprender? -->
+    <div class="sl" id="s2">
+      <div class="slhd"><span class="num">2</span><h2>O que vamos aprender?</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="card grow"><h3>Criar e organizar</h3><div class="txt-bloco"><p>Abrir o <strong>Google Apresentações</strong>, escolher um <strong>tema</strong>, nomear, salvar no <strong>Drive</strong> e baixar em outros formatos.</p></div></div><div class="card vd grow"><h3>Formatar slides</h3><div class="txt-bloco"><p>Novos slides, <strong>slide mestre</strong>, caixas de texto, cores, espaçamento, listas, bordas e preenchimento.</p></div></div></div>
+          <div class="col"><div class="card grow"><h3>Imagens, tabelas e gráficos</h3><div class="txt-bloco"><p>Inserir e posicionar imagens, usar <strong>guias</strong>, montar tabelas, <strong>diagramas</strong> e gráficos ligados ao Planilhas.</p></div></div><div class="card vd grow"><h3>Apresentar e compartilhar</h3><div class="txt-bloco"><p><strong>Transições</strong>, <strong>animações</strong>, anotações do apresentador, plano de fundo e trabalho em equipe.</p></div></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Objetivos da aula. Ao final, cada aluno terá uma apresentação de 5 slides compartilhada com o professor.</div>
+    </div>
+
+    <!-- SLIDE 3 — Revisão: o que vimos na aula 07 -->
+    <div class="sl" id="s3">
+      <div class="slhd"><span class="num">3</span><h2>Revisão: o que vimos na aula 07</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="card grow"><h3>Google Documentos</h3><ul><li>Conta do Google e acesso pelo <strong>Google Apps</strong>.</li><li>Documento salvo automaticamente no <strong>Google Drive</strong>.</li><li>Formatação ABNT: página, fonte, espaçamento e recuo.</li><li>Imagens, corretor, histórico de versões e digitação por voz.</li><li>Compartilhar, comentar e sugerir.</li></ul></div></div>
+          <div class="col"><div class="card vd grow"><h3>O que muda hoje</h3><ul><li>O <strong>caminho</strong> é o mesmo: Google Apps, Drive e Compartilhar.</li><li>Em vez de páginas, trabalhamos com <strong>slides</strong>.</li><li>O foco é <strong>mostrar</strong> ideias: pouco texto, imagens, tabelas e gráficos.</li></ul></div><div class="bege"><h3>Dica</h3><div class="txt-bloco">Os menus <strong>Arquivo</strong>, <strong>Inserir</strong> e <strong>Formatar</strong> funcionam do mesmo jeito nos dois apps.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~5 min.</strong> Perguntar quem terminou o trabalho dos artrópodes. Reaproveitar o texto daquele documento nos slides de hoje.</div>
+    </div>
+
+    <!-- SLIDE 4 — Primeiros passos -->
+    <div class="sl" id="s4">
+      <div class="secao-slide"><div class="divisor"><img class="bg" src="img/secao_inicio.svg" alt=""><div class="ov"></div><div class="in"><div class="rot">Bloco 1</div><h1>Primeiros passos</h1><div class="txt-bloco">Abrir, escolher o tema, nomear e salvar</div></div></div></div>
+    </div>
+
+    <!-- SLIDE 5 — O que é o Google Apresentações? -->
+    <div class="sl" id="s5">
+      <div class="slhd"><span class="num">5</span><h2>O que é o Google Apresentações?</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1.3fr 1fr">
+          <div class="col"><div class="card grow"><div class="txt-bloco"><p class="lead">O <strong>Google Apresentações</strong> (Google Slides) é o editor de apresentações on-line do Google. Funciona no <strong>navegador</strong> e em <strong>apps para Android e iOS</strong>, sem instalar nada no computador.</p><p class="lead">A barra de ferramentas lembra a do <strong>PowerPoint</strong>, e o arquivo pode ser baixado como <strong>.pptx</strong> ou <strong>PDF</strong>.</p></div></div></div>
+          <div class="col"><div class="card vd grow"><h3>Vantagens</h3><ul><li><strong>Gratuito</strong> com uma Conta do Google.</li><li>Salva <strong>sozinho</strong> no Google Drive.</li><li>Várias pessoas editam <strong>ao mesmo tempo</strong>.</li><li>Recursos de IA do <strong>Gemini</strong> para criar slides e imagens.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Comparar com o PowerPoint: o que eles já conhecem vale aqui. Destacar que não existe botão Salvar.</div>
+    </div>
+
+    <!-- SLIDE 6 — Abrindo o Google Apresentações -->
+    <div class="sl" id="s6">
+      <div class="slhd"><span class="num">6</span><h2>Abrindo o Google Apresentações</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/google-apps.jpg" alt="Tela inicial com o menu Google Apps aberto e o ícone Apresentações destacado"></div></div>
+          <div class="col"><div class="card grow"><h3>No computador</h3><ol class="passos"><li>Entre na sua conta em <strong>google.com</strong> (de preferência no Chrome).</li><li>Clique no <strong>Google Apps</strong> (9 pontinhos, no canto superior direito).</li><li>Role a lista e clique em <strong>Apresentações</strong>.</li></ol></div><div class="cd"><div class="txt-bloco"><strong>Atalhos:</strong> <code>docs.google.com/presentation</code> abre a tela inicial e <code>slides.new</code> cria uma apresentação em branco na hora.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Mostrar os dois caminhos: menu de apps e o atalho slides.new.</div>
+    </div>
+
+    <!-- SLIDE 7 — Nova apresentação: em branco ou modelo -->
+    <div class="sl" id="s7">
+      <div class="slhd"><span class="num">7</span><h2>Nova apresentação: em branco ou modelo</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/inicio-apresentacoes.jpg" alt="Tela inicial do Apresentações com Apresentação em branco e Galeria de modelos destacados"></div></div>
+          <div class="col"><div class="card grow"><ul><li>Clique em <strong>Apresentação em branco</strong> para começar do zero.</li><li>Ou abra a <strong>Galeria de modelos</strong>: álbum de fotos, portfólio, proposta, entre outros.</li><li>Abaixo aparecem as <strong>Apresentações recentes</strong>.</li></ul></div><div class="cd"><div class="txt-bloco">Hoje vamos criar a apresentação <strong>“Zoologia dos Invertebrados”</strong>, usando o texto dos artrópodes da aula 07.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Todos clicam em Apresentação em branco ao mesmo tempo.</div>
+    </div>
+
+    <!-- SLIDE 8 — Começar com ajuda do Gemini -->
+    <div class="sl" id="s8">
+      <div class="slhd"><span class="num">8</span><h2>Começar com ajuda do Gemini</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/comecar-gemini.jpg" alt="Janela de boas-vindas com as opções Slides, Imagens, Infográficos, Importar e Slide em branco"></div></div>
+          <div class="col"><div class="card grow"><ul><li>Ao criar uma apresentação, pode surgir esta janela.</li><li><strong>Slides</strong>, <strong>Imagens</strong> e <strong>Infográficos</strong> usam IA a partir de um pedido em texto.</li><li><strong>Importar</strong> reaproveita slides de outro arquivo.</li><li>Para seguir a aula, clique em <strong>Slide em branco</strong>.</li></ul></div><div class="bege"><h3>Atenção</h3><div class="txt-bloco">Conteúdo gerado por IA pode ter erros: <strong>revise</strong> sempre o que for criado.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Recurso novo; pode não aparecer para todos. Quem não vir a janela já cai direto no slide em branco.</div>
+    </div>
+
+    <!-- SLIDE 9 — Conhecendo a interface -->
+    <div class="sl" id="s9">
+      <div class="slhd"><span class="num">9</span><h2>Conhecendo a interface</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/interface.jpg" alt="Editor do Apresentações com barra de menus, barra de ferramentas, painel de slides e anotações destacados"></div></div>
+          <div class="col"><div class="card grow"><ul><li><strong>Barra de menus</strong>: Arquivo, Editar, Ver, Inserir, Formatar, Slide…</li><li><strong>Barra de ferramentas</strong>: muda conforme o que está selecionado.</li><li><strong>Painel de slides</strong>, à esquerda: miniaturas na ordem da apresentação.</li><li><strong>Anotações do apresentador</strong>, embaixo.</li><li>À direita: atalhos para <strong>Imagem</strong>, <strong>Mídia</strong>, <strong>Uploads</strong> e <strong>Gravar</strong>.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Passear pelas áreas da tela. Comparar com a interface do PowerPoint.</div>
+    </div>
+
+    <!-- SLIDE 10 — Escolher um tema -->
+    <div class="sl" id="s10">
+      <div class="slhd"><span class="num">10</span><h2>Escolher um tema</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/temas.jpg" alt="Painel Temas aberto com o tema Foco aplicado e o botão Importar tema destacados"></div></div>
+          <div class="col"><div class="card grow"><ol class="passos"><li>Clique em <strong>Tema</strong> na barra de ferramentas (ou <strong>Slide &gt; Alterar tema</strong>).</li><li>Escolha um tema no painel da direita: ele vale para <strong>todos os slides</strong>.</li><li><strong>Importar tema</strong> traz o visual de outra apresentação.</li></ol></div><div class="cd"><div class="txt-bloco">No exemplo usamos o tema <strong>Foco</strong>.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Deixar cada aluno escolher o tema. Explicar que trocar o tema depois não apaga o conteúdo.</div>
+    </div>
+
+    <!-- SLIDE 11 — Título, legenda e nome do arquivo -->
+    <div class="sl" id="s11">
+      <div class="slhd"><span class="num">11</span><h2>Título, legenda e nome do arquivo</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/nomear-arquivo.jpg" alt="Slide de título com Zoologia dos Invertebrados e o nome do arquivo sugerido pelo Google destacado"></div></div>
+          <div class="col"><div class="card grow"><ul><li>Clique em <strong>Clique para adicionar um título</strong> e digite o título.</li><li>Na <strong>legenda</strong>, coloque seu nome, a turma ou o e-mail.</li><li>Clique em <strong>Apresentação sem título</strong>: o Google <strong>sugere</strong> o título do slide como nome.</li><li>Tudo é salvo automaticamente no <strong>Meu Drive</strong>.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Mostrar o aviso “Alterações salvas no Drive” ao lado do nome.</div>
+    </div>
+
+    <!-- SLIDE 12 — Baixar em outros formatos -->
+    <div class="sl" id="s12">
+      <div class="slhd"><span class="num">12</span><h2>Baixar em outros formatos</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/baixar.jpg" alt="Menu Arquivo &gt; Baixar com PowerPoint e PDF destacados"></div></div>
+          <div class="col"><div class="card grow"><h3>Arquivo &gt; Baixar</h3><ul><li><strong>PowerPoint (.pptx)</strong> e <strong>ODP</strong> para abrir em outros programas.</li><li><strong>PDF</strong> para enviar ou imprimir.</li><li><strong>Texto (.txt)</strong> só com os textos.</li><li><strong>JPG</strong>, <strong>PNG</strong> ou <strong>SVG</strong> do slide atual.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> O PDF é o formato pedido no SUAP. Comentar o item novo Transformar em vídeo.</div>
+    </div>
+
+    <!-- SLIDE 13 — Apresentações recentes e o Google Drive -->
+    <div class="sl" id="s13">
+      <div class="slhd"><span class="num">13</span><h2>Apresentações recentes e o Google Drive</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/apresentacoes-recentes.jpg" alt="Tela inicial com o arquivo Zoologia dos Invertebrados em Apresentações recentes"></div></div>
+          <div class="col"><div class="fig"><img src="img/menu-drive.jpg" alt="Menu principal do Apresentações com a opção Drive destacada"></div></div></div>
+        <div class="card grow"><ul><li>O arquivo aparece em <strong>Apresentações recentes</strong> ao voltar para a tela inicial.</li><li>O menu <strong>☰</strong> (três traços) leva ao <strong>Drive</strong> e aos outros apps: Documentos, Planilhas e Formulários.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Mostrar que o arquivo também está no Meu Drive.</div>
+    </div>
+
+    <!-- SLIDE 14 — Slides e texto -->
+    <div class="sl" id="s14">
+      <div class="secao-slide"><div class="divisor"><img class="bg" src="img/secao_texto.svg" alt=""><div class="ov"></div><div class="in"><div class="rot">Bloco 2</div><h1>Slides e texto</h1><div class="txt-bloco">Novos slides, tema, caixas de texto e formatação</div></div></div></div>
+      <div class="nt">Transição: agora a apresentação ganha slides de conteúdo.</div>
+    </div>
+
+    <!-- SLIDE 15 — Criar um novo slide -->
+    <div class="sl" id="s15">
+      <div class="slhd"><span class="num">15</span><h2>Criar um novo slide</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/novo-slide.jpg" alt="Botão direito na miniatura do slide com a opção Novo slide destacada"></div></div>
+          <div class="col"><div class="fig"><img src="img/menu-slide.jpg" alt="Menu Slide aberto com Novo slide e Editar tema destacados"></div></div></div>
+        <div class="card grow"><ul><li>Botão direito na miniatura &gt; <strong>Novo slide</strong>, ou menu <strong>Slide &gt; Novo slide</strong>.</li><li>Atalho: <strong>Ctrl + M</strong>.</li><li>No mesmo menu: <strong>Duplicar</strong>, <strong>Excluir</strong>, <strong>Pular</strong> e <strong>Mover</strong> slide.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Mostrar também Duplicar slide e Pular slide.</div>
+    </div>
+
+    <!-- SLIDE 16 — Editar tema (slide mestre) -->
+    <div class="sl" id="s16">
+      <div class="slhd"><span class="num">16</span><h2>Editar tema (slide mestre)</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/editor-tema.jpg" alt="Editor de tema com o slide mestre TEMA, a lista de layouts e o botão Cores destacados"></div></div>
+          <div class="col"><div class="card grow"><ul><li><strong>Slide &gt; Editar tema</strong> abre o slide mestre.</li><li>O que mudar no <strong>TEMA</strong> vale para todos os slides: fonte, cores, logotipo, rodapé.</li><li>Os <strong>LAYOUTS</strong> são modelos de slide: título, título e corpo, duas colunas…</li><li>Feche no <strong>X</strong> para voltar à edição.</li></ul></div><div class="bege"><h3>Dica</h3><div class="txt-bloco">Ótimo para colocar o <strong>logotipo do IFPI</strong> em todos os slides de uma vez.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Só demonstrar; alterar o mestre sem querer muda tudo.</div>
+    </div>
+
+    <!-- SLIDE 17 — Cor do texto -->
+    <div class="sl" id="s17">
+      <div class="slhd"><span class="num">17</span><h2>Cor do texto</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/formatar-cor.jpg" alt="Menu Formatar &gt; Texto &gt; Cor com a paleta de cores do tema"></div></div>
+          <div class="col"><div class="card grow"><h3>Formatar &gt; Texto &gt; Cor</h3><ol class="passos"><li>Selecione o texto (no exemplo, o título).</li><li>Abra <strong>Formatar &gt; Texto</strong>.</li><li>Em <strong>Cor</strong>, escolha uma cor do tema ou da paleta.</li></ol></div><div class="cd"><div class="txt-bloco">No mesmo menu: <strong>negrito</strong>, <strong>itálico</strong>, tamanho e cor de destaque.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> O título “Filo Arthropoda” ficou verde. Também há o botão de cor na barra de ferramentas.</div>
+    </div>
+
+    <!-- SLIDE 18 — Inserir uma caixa de texto -->
+    <div class="sl" id="s18">
+      <div class="slhd"><span class="num">18</span><h2>Inserir uma caixa de texto</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/menu-inserir.jpg" alt="Menu Inserir com Caixa de texto destacada"></div></div>
+          <div class="col"><div class="fig"><img src="img/caixa-texto.jpg" alt="Caixa de texto desenhada no slide com a lista das classes de artrópodes"></div></div></div>
+        <div class="card grow"><ul><li><strong>Inserir &gt; Caixa de texto</strong> ou o ícone <strong>Tт</strong> da barra.</li><li><strong>Clique e arraste</strong> no slide para desenhar a caixa e comece a digitar.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Digitar a lista das quatro classes.</div>
+    </div>
+
+    <!-- SLIDE 19 — Espaçamento entre linhas e parágrafos -->
+    <div class="sl" id="s19">
+      <div class="slhd"><span class="num">19</span><h2>Espaçamento entre linhas e parágrafos</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/espacamento-menu.jpg" alt="Menu Formatar &gt; Espaçamento entre linhas e parágrafos com 1,5 e Espaçamento personalizado destacados"></div></div>
+          <div class="col"><div class="fig"><img src="img/espacamento-personalizado.jpg" alt="Janela Espaçamento personalizado com 1,15 entre linhas e 6 pontos depois do parágrafo"></div></div></div>
+        <div class="card"><h3>Formatar &gt; Espaçamento entre linhas e parágrafos</h3><ol class="passos"><li>Escolha <strong>Simples</strong>, <strong>1,15</strong>, <strong>1,5</strong> ou <strong>Duplo</strong>.</li><li>Em <strong>Espaçamento personalizado</strong>, ajuste também <strong>Antes</strong> e <strong>Depois</strong> do parágrafo.</li><li>Clique em <strong>Aplicar</strong>.</li></ol></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Em slides, 1,15 com um pouco de espaço depois do parágrafo deixa a leitura confortável.</div>
+    </div>
+
+    <!-- SLIDE 20 — Listas numeradas e com marcadores -->
+    <div class="sl" id="s20">
+      <div class="slhd"><span class="num">20</span><h2>Listas numeradas e com marcadores</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/lista-numerada.jpg" alt="Menu Marcadores e numeração com os estilos de lista numerada"></div></div>
+          <div class="col"><div class="fig"><img src="img/lista-marcadores.jpg" alt="Estilos de lista com marcadores"></div></div></div>
+        <div class="card grow"><ul><li>Selecione as linhas e abra <strong>Formatar &gt; Marcadores e numeração</strong>.</li><li><strong>Lista numerada</strong> para passos em ordem; <strong>com marcadores</strong> para itens sem ordem.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Aplicar marcadores nas quatro classes.</div>
+    </div>
+
+    <!-- SLIDE 21 — Tamanho da caixa e mais opções -->
+    <div class="sl" id="s21">
+      <div class="slhd"><span class="num">21</span><h2>Tamanho da caixa e mais opções</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/redimensionar.jpg" alt="Caixa de texto selecionada com as alças nas bordas e no canto destacadas"></div></div>
+          <div class="col"><div class="fig"><img src="img/mais-opcoes.jpg" alt="Botão de três pontos aberto mostrando Opções de formatação e os ícones de lista"></div></div></div>
+        <div class="card grow"><ul><li>Arraste as <strong>alças</strong> (quadradinhos) para aumentar ou diminuir a caixa.</li><li>Se a janela for estreita, parte dos botões fica no <strong>⋮</strong> (três pontos) da barra.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Em janelas estreitas, vários botões ficam escondidos no ⋮.</div>
+    </div>
+
+    <!-- SLIDE 22 — Opções de formatação -->
+    <div class="sl" id="s22">
+      <div class="slhd"><span class="num">22</span><h2>Opções de formatação</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/opcoes-formatacao.jpg" alt="Painel Opções de formatação com Tamanho e rotação, Posição, Ajuste do texto, Sombra e Reflexo"></div></div>
+          <div class="col"><div class="card grow"><ul><li>Abra pelo <strong>⋮</strong>, pelo botão direito ou em <strong>Formatar &gt; Opções de formatação</strong>.</li><li><strong>Tamanho e rotação</strong> e <strong>Posição</strong> com medidas exatas.</li><li><strong>Ajuste do texto</strong>, <strong>Sombra projetada</strong> e <strong>Reflexo</strong>.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> O painel vale para caixas, formas e imagens.</div>
+    </div>
+
+    <!-- SLIDE 23 — Borda da caixa de texto -->
+    <div class="sl" id="s23">
+      <div class="slhd"><span class="num">23</span><h2>Borda da caixa de texto</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/borda-cor.jpg" alt="Botão Cor da borda aberto com a cor verde do tema destacada"></div></div>
+          <div class="col"><div class="fig"><img src="img/borda-traco.jpg" alt="Botões de espessura e tipo de traço da borda com a lista de traços aberta"></div></div></div>
+        <div class="card grow"><ul><li>Com a caixa selecionada, use os três botões da borda: <strong>cor</strong> (lápis), <strong>espessura</strong> e <strong>tipo de traço</strong>.</li><li><strong>Transparente</strong> remove a borda.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> No exemplo: borda verde, 3 px, linha contínua.</div>
+    </div>
+
+    <!-- SLIDE 24 — Cor de preenchimento -->
+    <div class="sl" id="s24">
+      <div class="slhd"><span class="num">24</span><h2>Cor de preenchimento</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/preenchimento.jpg" alt="Botão Cor de preenchimento aberto com as abas Sólida e Gradiente e um verde claro destacado"></div></div>
+          <div class="col"><div class="card grow"><ol class="passos"><li>Selecione a caixa de texto.</li><li>Clique no <strong>balde de tinta</strong> (Cor de preenchimento).</li><li>Escolha uma cor <strong>Sólida</strong> ou um <strong>Gradiente</strong>.</li></ol></div><div class="bege"><h3>Dica</h3><div class="txt-bloco">Prefira cores <strong>claras</strong> no fundo e texto <strong>escuro</strong>: o contraste ajuda quem está longe da tela.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Falar de contraste e acessibilidade.</div>
+    </div>
+
+    <!-- SLIDE 25 — Imagens e organização -->
+    <div class="sl" id="s25">
+      <div class="secao-slide"><div class="divisor"><img class="bg" src="img/secao_imagens.svg" alt=""><div class="ov"></div><div class="in"><div class="rot">Bloco 3</div><h1>Imagens e organização</h1><div class="txt-bloco">Inserir, posicionar e alinhar com guias</div></div></div></div>
+    </div>
+
+    <!-- SLIDE 26 — Inserir imagem do banco de mídias -->
+    <div class="sl" id="s26">
+      <div class="slhd"><span class="num">26</span><h2>Inserir imagem do banco de mídias</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/inserir-imagem.jpg" alt="Menu Inserir &gt; Imagem com Banco de mídias e Web destacado"></div></div>
+          <div class="col"><div class="fig"><img src="img/banco-midias.jpg" alt="Painel Banco de mídias e Web com a pesquisa borboleta e fotos de banco de imagens"></div></div></div>
+        <div class="card grow"><ul><li><strong>Inserir &gt; Imagem &gt; Banco de mídias e Web</strong> abre o painel à direita.</li><li>Pesquise (ex.: <em>borboleta</em>) e clique na foto para inseri-la.</li><li>Também dá para enviar do computador, do Drive, por URL ou <strong>gerar com IA</strong>.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Discutir direitos de uso das imagens e o recurso Gerar uma imagem.</div>
+    </div>
+
+    <!-- SLIDE 27 — Tamanho e posição da imagem -->
+    <div class="sl" id="s27">
+      <div class="slhd"><span class="num">27</span><h2>Tamanho e posição da imagem</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/imagem-inserida.jpg" alt="Imagem da borboleta inserida em tamanho grande cobrindo o slide"></div></div>
+          <div class="col"><div class="fig"><img src="img/imagem-posicao.jpg" alt="Painel Opções de formatação com Posição X e Y preenchidas e a imagem ao lado da caixa de texto"></div></div></div>
+        <div class="card grow"><ul><li>A imagem entra <strong>grande</strong>: arraste um <strong>canto</strong> para diminuir sem distorcer.</li><li>Arraste o centro para mover, ou use <strong>Opções de formatação &gt; Posição</strong> para valores exatos.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Mostrar o arraste pelos cantos e as medidas exatas no painel.</div>
+    </div>
+
+    <!-- SLIDE 28 — Guias de alinhamento -->
+    <div class="sl" id="s28">
+      <div class="slhd"><span class="num">28</span><h2>Guias de alinhamento</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/guias-menu.jpg" alt="Botão direito no slide com Guias &gt; Mostrar guias destacado"></div></div>
+          <div class="col"><div class="fig"><img src="img/guias-slide.jpg" alt="Slide com as guias vertical e horizontal visíveis"></div></div></div>
+        <div class="card grow"><ul><li>Botão direito no fundo do slide &gt; <strong>Guias &gt; Mostrar guias</strong>.</li><li>Use as linhas para <strong>alinhar</strong> título, caixa e imagem; adicione guias verticais e horizontais quando precisar.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> As guias não aparecem na apresentação, só na edição.</div>
+    </div>
+
+    <!-- SLIDE 29 — Tabelas, diagramas e gráficos -->
+    <div class="sl" id="s29">
+      <div class="secao-slide"><div class="divisor"><img class="bg" src="img/secao_dados.svg" alt=""><div class="ov"></div><div class="in"><div class="rot">Bloco 4</div><h1>Tabelas, diagramas e gráficos</h1><div class="txt-bloco">Organizar dados e relações</div></div></div></div>
+    </div>
+
+    <!-- SLIDE 30 — Inserir uma tabela -->
+    <div class="sl" id="s30">
+      <div class="slhd"><span class="num">30</span><h2>Inserir uma tabela</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/inserir-tabela.jpg" alt="Menu Inserir &gt; Tabela com a grade de tamanho mostrando 3 x 5"></div></div>
+          <div class="col"><div class="card grow"><ol class="passos"><li>Crie um slide novo e abra <strong>Inserir &gt; Tabela</strong>.</li><li>Passe o mouse na grade até o tamanho desejado (<strong>colunas × linhas</strong>).</li><li>Clique para inserir e use <strong>Tab</strong> para ir de uma célula para a próxima.</li></ol></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> No exemplo: 3 colunas e 6 linhas (uma linha de título).</div>
+    </div>
+
+    <!-- SLIDE 31 — Mesclar células e colorir -->
+    <div class="sl" id="s31">
+      <div class="slhd"><span class="num">31</span><h2>Mesclar células e colorir</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/mesclar-celulas.jpg" alt="Primeira linha da tabela selecionada e a opção Mesclar células destacada"></div></div>
+          <div class="col"><div class="fig"><img src="img/tabela-preenchimento.jpg" alt="Linha mesclada da tabela com a paleta de preenchimento aberta"></div></div></div>
+        <div class="card grow"><ul><li>Selecione as células, clique com o <strong>botão direito</strong> &gt; <strong>Mesclar células</strong>.</li><li>Com as células selecionadas, o <strong>balde de tinta</strong> muda a cor de fundo. <strong>Ctrl + B</strong> deixa em negrito.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Mesclar a linha de título e pintar com verde claro.</div>
+    </div>
+
+    <!-- SLIDE 32 — Tabela pronta -->
+    <div class="sl" id="s32">
+      <div class="slhd"><span class="num">32</span><h2>Tabela pronta</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/tabela-pronta.jpg" alt="Tabela com os quatro grupos de artrópodes, exemplos e número de patas"></div></div>
+          <div class="col"><div class="card vd grow"><ul><li>Linha de título <strong>mesclada</strong> e colorida.</li><li>Cabeçalho em <strong>negrito</strong>.</li><li>Botão direito na tabela: inserir ou excluir linhas e colunas, <strong>Distribuir linhas</strong> e <strong>colunas</strong>.</li></ul></div><div class="bege"><h3>Dica</h3><div class="txt-bloco">Tabelas funcionam bem com <strong>poucas linhas</strong>. Muitos dados? Use um gráfico.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Conferir se todos chegaram até aqui.</div>
+    </div>
+
+    <!-- SLIDE 33 — Inserir um diagrama -->
+    <div class="sl" id="s33">
+      <div class="slhd"><span class="num">33</span><h2>Inserir um diagrama</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/inserir-diagrama.jpg" alt="Menu Inserir &gt; Diagrama com a opção Relação destacada"></div></div>
+          <div class="col"><div class="fig"><img src="img/diagrama-relacao.jpg" alt="Painel Relacionamento com Áreas, Cor e o modelo de dois círculos destacados"></div></div></div>
+        <div class="card grow"><ul><li><strong>Inserir &gt; Diagrama</strong>: Grade, Hierarquia, Cronograma, Processo, <strong>Relação</strong> e Ciclo.</li><li>No painel, escolha o número de <strong>Áreas</strong>, a <strong>Cor</strong> e o modelo. Depois clique no texto para editar.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Exemplo: mutualismo entre abelha e flor.</div>
+    </div>
+
+    <!-- SLIDE 34 — Inserir um gráfico -->
+    <div class="sl" id="s34">
+      <div class="slhd"><span class="num">34</span><h2>Inserir um gráfico</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/inserir-grafico.jpg" alt="Menu Inserir &gt; Gráfico com a opção Colunas destacada"></div></div>
+          <div class="col"><div class="fig"><img src="img/grafico-inserido.jpg" alt="Gráfico de colunas inserido com o aviso Gráfico inserido e o botão Editar nas Planilhas"></div></div></div>
+        <div class="card grow"><ul><li><strong>Inserir &gt; Gráfico</strong>: Barras, <strong>Colunas</strong>, Linhas, Pizza ou um gráfico já feito no Planilhas.</li><li>O gráfico é <strong>vinculado</strong> a uma planilha criada no seu Drive. Clique em <strong>Editar nas Planilhas</strong> para trocar os dados.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> O gráfico vem com dados de exemplo (Equipe 1, Equipe 2…).</div>
+    </div>
+
+    <!-- SLIDE 35 — Editar os dados no Planilhas -->
+    <div class="sl" id="s35">
+      <div class="slhd"><span class="num">35</span><h2>Editar os dados no Planilhas</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/grafico-abrir-original.jpg" alt="Menu do Gráfico vinculado com Abrir documento original destacado"></div></div>
+          <div class="col"><div class="fig"><img src="img/planilha-excluir-coluna.jpg" alt="Planilha do gráfico com a coluna C selecionada e Excluir coluna destacado"></div></div></div>
+        <div class="card grow"><ul><li>Selecione o gráfico &gt; <strong>⋮</strong> &gt; <strong>Abrir documento original</strong>.</li><li>Na planilha, botão direito no cabeçalho da coluna &gt; <strong>Excluir coluna</strong> para tirar dados que não servem.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~4 min.</strong> Excluir a coluna “2º período” para ficar só uma série.</div>
+    </div>
+
+    <!-- SLIDE 36 — Dados e título do gráfico -->
+    <div class="sl" id="s36">
+      <div class="slhd"><span class="num">36</span><h2>Dados e título do gráfico</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/planilha-dados.jpg" alt="Planilha com os grupos de artrópodes e o número de espécies em milhares"></div></div>
+          <div class="col"><div class="fig"><img src="img/planilha-titulo.jpg" alt="Editor de gráficos na aba Personalizar com o título Espécies conhecidas (em milhares)"></div></div></div>
+        <div class="card grow"><ul><li>Digite os novos dados: o gráfico da planilha <strong>muda na hora</strong>.</li><li>Dê dois cliques no gráfico &gt; <strong>Personalizar &gt; Títulos do gráfico e dos eixos</strong> para trocar o título.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~4 min.</strong> Valores aproximados de espécies descritas, em milhares.</div>
+    </div>
+
+    <!-- SLIDE 37 — Atualizar e centralizar o gráfico -->
+    <div class="sl" id="s37">
+      <div class="slhd"><span class="num">37</span><h2>Atualizar e centralizar o gráfico</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/grafico-atualizar.jpg" alt="Gráfico vinculado na apresentação com o botão Atualizar destacado"></div></div>
+          <div class="col"><div class="fig"><img src="img/centro-pagina.jpg" alt="Botão direito no gráfico com Centro da página &gt; Horizontalmente destacado"></div></div></div>
+        <div class="card grow"><ul><li>Volte à apresentação, selecione o gráfico e clique em <strong>Atualizar</strong>.</li><li>Botão direito &gt; <strong>Centro da página &gt; Horizontalmente</strong> para centralizar.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Sem Atualizar, o slide continua com os dados antigos.</div>
+    </div>
+
+    <!-- SLIDE 38 — Animar e apresentar -->
+    <div class="sl" id="s38">
+      <div class="secao-slide"><div class="divisor"><img class="bg" src="img/secao_animacao.svg" alt=""><div class="ov"></div><div class="in"><div class="rot">Bloco 5</div><h1>Animar e apresentar</h1><div class="txt-bloco">Transições, animações, anotações e plano de fundo</div></div></div></div>
+    </div>
+
+    <!-- SLIDE 39 — Transição entre slides -->
+    <div class="sl" id="s39">
+      <div class="slhd"><span class="num">39</span><h2>Transição entre slides</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/transicao.jpg" alt="Painel Movimento com a lista de transições aberta e Dissolver destacado"></div></div>
+          <div class="col"><div class="card grow"><ol class="passos"><li>Clique em <strong>Transição</strong> na barra (ou <strong>Slide &gt; Transição</strong>).</li><li>Em <strong>Transição de slides</strong>, escolha o efeito: Dissolver, Esmaecer, Deslizar, Virar, Cubo, Galeria.</li><li><strong>Aplicar a todos os slides</strong> deixa a apresentação uniforme.</li></ol></div><div class="bege"><h3>Dica</h3><div class="txt-bloco">Use <strong>uma</strong> transição discreta para a apresentação toda.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Transição acontece na troca de slide; animação, nos objetos.</div>
+    </div>
+
+    <!-- SLIDE 40 — Animar texto e imagem -->
+    <div class="sl" id="s40">
+      <div class="slhd"><span class="num">40</span><h2>Animar texto e imagem</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/animacao-efeitos.jpg" alt="Lista de efeitos de animação com Surgimento destacado"></div></div>
+          <div class="col"><div class="fig"><img src="img/animacao-inicio.jpg" alt="Opções de início da animação com Depois da anterior e o botão Reproduzir destacados"></div></div></div>
+        <div class="card"><h3>Selecione o objeto &gt; Inserir &gt; Animação</h3><ol class="passos"><li>Escolha o efeito: no exemplo, <strong>Surgimento</strong>.</li><li>Defina quando começa: <strong>Mediante clique</strong>, <strong>Depois da anterior</strong> ou <strong>Com anterior</strong>.</li><li>Clique em <strong>Reproduzir</strong> para testar e em <strong>Parar</strong> para encerrar.</li></ol></div>
+      </div>
+      <div class="nt"><strong>~4 min.</strong> Animar o parágrafo e depois a imagem da borboleta.</div>
+    </div>
+
+    <!-- SLIDE 41 — Ordem das animações -->
+    <div class="sl" id="s41">
+      <div class="slhd"><span class="num">41</span><h2>Ordem das animações</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/animacao-lista.jpg" alt="Painel Movimento com duas animações de Surgimento: o texto e a imagem da borboleta"></div></div>
+          <div class="col"><div class="card grow"><ul><li>Cada objeto animado vira um item na lista de <strong>Animações de objetos</strong>.</li><li>Arraste pelos <strong>pontinhos</strong> à direita para mudar a ordem.</li><li>A <strong>lixeira</strong> remove a animação.</li><li>Um ícone de movimento aparece ao lado da miniatura do slide animado.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Menos é mais: poucas animações, sempre com propósito.</div>
+    </div>
+
+    <!-- SLIDE 42 — Anotações do apresentador -->
+    <div class="sl" id="s42">
+      <div class="slhd"><span class="num">42</span><h2>Anotações do apresentador</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/diagrama-anotacoes.jpg" alt="Slide Relações ecológicas com diagrama de abelha e flor e o texto nas anotações do apresentador"></div></div>
+          <div class="col"><div class="card grow"><ul><li>Digite no campo <strong>Clique para adicionar as anotações do apresentador</strong>, abaixo do slide.</li><li>Escreva lembretes, perguntas e dados que <strong>não precisam</strong> aparecer no slide.</li><li>O público <strong>não vê</strong> as anotações.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Mostrar que este próprio material tem anotações para o professor.</div>
+    </div>
+
+    <!-- SLIDE 43 — Visualização do apresentador -->
+    <div class="sl" id="s43">
+      <div class="slhd"><span class="num">43</span><h2>Visualização do apresentador</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/visualizacao-apresentador.jpg" alt="Seta do botão Apresentação de slides aberta com Visualização de apresentador destacada"></div></div>
+          <div class="col"><div class="card grow"><ol class="passos"><li>Clique na <strong>seta</strong> ao lado de <strong>Apresentação de slides</strong>.</li><li>Escolha <strong>Visualização de apresentador</strong>.</li><li>Abre uma janela só para você, com as <strong>anotações</strong>, o <strong>tempo decorrido</strong> e o próximo slide.</li><li>Feche a janela no <strong>X</strong> e saia da apresentação com <strong>Esc</strong>.</li></ol></div><div class="bege"><h3>Atenção</h3><div class="txt-bloco">Se a janela não abrir, permita <strong>pop-ups</strong> para docs.google.com no navegador.</div></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Demonstrar no projetor com dois monitores, se possível.</div>
+    </div>
+
+    <!-- SLIDE 44 — Plano de fundo do slide -->
+    <div class="sl" id="s44">
+      <div class="slhd"><span class="num">44</span><h2>Plano de fundo do slide</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/plano-fundo.jpg" alt="Janela Plano de fundo com Cor, Escolher imagem e Concluir destacados"></div></div>
+          <div class="col"><div class="fig"><img src="img/plano-fundo-upload.jpg" alt="Janela Inserir imagem de plano de fundo na aba Fazer upload com o botão Procurar"></div></div></div>
+        <div class="card grow"><ul><li>Clique em <strong>Plano de fundo</strong> na barra: troque a <strong>cor</strong> ou clique em <strong>Escolher imagem</strong>.</li><li><strong>Fazer upload</strong> envia uma foto do computador. <strong>Concluir</strong> aplica; <strong>Adicionar ao tema</strong> aplica em todos.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Cuidado: imagem de fundo forte atrapalha a leitura.</div>
+    </div>
+
+    <!-- SLIDE 45 — Colaboração -->
+    <div class="sl" id="s45">
+      <div class="secao-slide"><div class="divisor"><img class="bg" src="img/secao_colaboracao.svg" alt=""><div class="ov"></div><div class="in"><div class="rot">Bloco 6</div><h1>Colaboração</h1><div class="txt-bloco">Compartilhar e trabalhar em equipe</div></div></div></div>
+    </div>
+
+    <!-- SLIDE 46 — Compartilhar a apresentação -->
+    <div class="sl" id="s46">
+      <div class="slhd"><span class="num">46</span><h2>Compartilhar a apresentação</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:2fr 1fr">
+          <div class="col"><div class="fig"><img src="img/compartilhar.jpg" alt="Janela Compartilhar com o campo de participantes, a engrenagem e Copiar link destacados"></div></div>
+          <div class="col"><div class="card grow"><ul><li>Clique no botão <strong>Compartilhar</strong> (ícone de pessoa com +), no canto superior direito.</li><li>Digite o <strong>e-mail</strong> em <strong>Adicionar participantes</strong>.</li><li>Ou use <strong>Copiar link</strong> para enviar por e-mail, WhatsApp ou SUAP.</li><li>A <strong>engrenagem</strong> abre as configurações.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Mesma janela do Documentos.</div>
+    </div>
+
+    <!-- SLIDE 47 — Papel e mensagem -->
+    <div class="sl" id="s47">
+      <div class="slhd"><span class="num">47</span><h2>Papel e mensagem</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/compartilhar-papeis.jpg" alt="E-mail adicionado e lista de papéis aberta com Leitor, Comentador e Editor"></div></div>
+          <div class="col"><div class="fig"><img src="img/compartilhar-mensagem.jpg" alt="Papel Comentador escolhido, Notificar pessoas marcado, mensagem escrita e botão Enviar"></div></div></div>
+        <div class="card grow"><ul><li><strong>Leitor</strong>: só vê. <strong>Comentador</strong>: vê e comenta. <strong>Editor</strong>: altera tudo e compartilha.</li><li>Com <strong>Notificar pessoas</strong> marcado, a pessoa recebe um e-mail com a mensagem. Clique em <strong>Enviar</strong>.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Para a atividade, compartilhar com o professor como Comentador.</div>
+    </div>
+
+    <!-- SLIDE 48 — Acesso pelo link e configurações -->
+    <div class="sl" id="s48">
+      <div class="slhd"><span class="num">48</span><h2>Acesso pelo link e configurações</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr auto;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="fig"><img src="img/acesso-geral.jpg" alt="Menu Acesso geral aberto com Restrito e Qualquer pessoa com o link"></div></div>
+          <div class="col"><div class="fig"><img src="img/compartilhar-config.jpg" alt="Configurações do compartilhamento: permissões dos editores e quem pode baixar, copiar e imprimir"></div></div></div>
+        <div class="card grow"><ul><li><strong>Restrito</strong>: só quem foi adicionado abre. <strong>Qualquer pessoa com o link</strong>: quem tiver o link abre.</li><li>Na <strong>engrenagem</strong>: impedir editores de compartilhar e controlar quem pode baixar, copiar e imprimir.</li></ul></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Para apresentar em aula, “Qualquer pessoa com o link” como Leitor é suficiente.</div>
+    </div>
+
+    <!-- SLIDE 49 — Dicas para uma boa apresentação -->
+    <div class="sl" id="s49">
+      <div class="slhd"><span class="num">49</span><h2>Dicas para uma boa apresentação</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr 1fr">
+          <div class="col"><div class="card grow"><h3>Conteúdo</h3><ul><li>Uma <strong>ideia</strong> por slide.</li><li>Frases curtas, em tópicos: o slide <strong>apoia</strong> a fala, não substitui.</li><li>Prefira <strong>imagens</strong>, tabelas e gráficos a parágrafos longos.</li><li>Termine com <strong>referências</strong> e um slide de dúvidas.</li></ul></div></div>
+          <div class="col"><div class="card vd grow"><h3>Visual</h3><ul><li>Fonte grande: no mínimo <strong>18 pt</strong> no corpo.</li><li>Bom <strong>contraste</strong> entre texto e fundo.</li><li>Poucas cores e <strong>um</strong> tema para tudo.</li><li>Use só imagens que você tem <strong>direito</strong> de usar e cite a fonte.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~3 min.</strong> Mostrar um slide ruim e um bom, se houver tempo.</div>
+    </div>
+
+    <!-- SLIDE 50 — Atividade prática -->
+    <div class="sl" id="s50">
+      <div class="slhd"><span class="num">50</span><h2>Atividade prática</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr 1.15fr">
+          <div class="col"><div style="display:contents"><div class="card vd grow ativ"><div class="tag-tempo">Atividade avaliativa</div><h3 class="ativ-tit">Monte a apresentação “Zoologia dos Invertebrados” e compartilhe.</h3><p>Use a <strong>sua</strong> Conta do Google e siga a lista ao lado. No final, compartilhe com o professor:</p><p class="mail-prof">diego.cordeiro@ifpi.edu.br</p><p class="dica">Dica: aproveite o texto do documento “Artrópodes” da aula 07.</p><p class="dica"><b><span class="mk">Encaminhe a versão em PDF no SUAP na atividade disponibilizada pelo professor.</span></b></p></div></div></div>
+          <div class="col"><div class="card grow"><h3>Lista de verificação</h3><ul><li>Slide 1: <strong>título</strong>, seu nome e um <strong>tema</strong>.</li><li>Slide 2: texto, <strong>lista com marcadores</strong> em caixa com borda e preenchimento, e uma <strong>imagem</strong>.</li><li>Slide 3: <strong>tabela</strong> com linha de título mesclada.</li><li>Slide 4: <strong>diagrama</strong> e <strong>anotações do apresentador</strong>.</li><li>Slide 5: <strong>gráfico</strong> com dados editados no Planilhas.</li><li>Uma <strong>transição</strong> e pelo menos uma <strong>animação</strong>.</li><li>Compartilhada com <strong>diego.cordeiro@ifpi.edu.br</strong> como <strong>Comentador</strong>.</li></ul></div></div></div>
+      </div>
+      <div class="nt"><strong>~30 min.</strong> Circular pela sala. Na próxima aula, o professor devolve comentários na própria apresentação.</div>
+    </div>
+
+    <!-- SLIDE 51 — Referências -->
+    <div class="sl" id="s51">
+      <div class="slhd"><span class="num">51</span><h2>Referências</h2></div>
+      <div class="slbd g" style="grid-template-rows:1fr;">
+        <div class="grade" style="grid-template-columns:1fr">
+          <div class="col"><div class="card grow"><div class="txt-bloco"><p style="font-size:15.5px;line-height:1.45;margin:0 0 10px">GOOGLE. <strong>Central de Ajuda do Editores de Documentos Google</strong>: Apresentações Google. Disponível em: https://support.google.com/docs. Acesso em: 14 dez. 2026.</p><p style="font-size:15.5px;line-height:1.45;margin:0 0 10px">GOOGLE. <strong>Central de Ajuda do Google Drive</strong>. Disponível em: https://support.google.com/drive. Acesso em: 14 dez. 2026.</p><p style="font-size:15.5px;line-height:1.45;margin:0">UNIVERSIDADE DE TAUBATÉ. <strong>Tutoriais UNITAU</strong>: Google Docs Apresentações. Disponível em: https://ead.unitau.br/pluginfile.php/85247/mod_page/content/25/Google%20Docs%20Apresenta%C3%A7%C3%B5es.pdf. Acesso em: 24 jun. 2025.</p></div></div></div></div>
+      </div>
+      <div class="nt">Capturas de tela feitas em dez/2026 com uma conta de demonstração. Número de espécies do gráfico: valores aproximados, apenas para exercício.</div>
+    </div>
+
+    <!-- SLIDE 52 — Alguma dúvida? -->
+    <div class="sl" id="s52">
+      <div class="capa">
+        <div class="esq">
+          <div class="rot">Encerramento</div>
+          <h1>Alguma dúvida?</h1>
+          <div class="faixa"></div>
+          <div class="sub">Este é o momento para esclarecer qualquer questão sobre o conteúdo que vimos.</div>
+          <div class="sub">Não tenha receio de perguntar: as dúvidas de hoje são o conhecimento de amanhã!</div>
+        </div>
+        <div class="dir"><img src="img/duvidas.svg" alt=""></div>
+      </div>
+      <div class="nt"><strong>~2 min.</strong> Recapitular: tema, texto, imagens, tabela, diagrama, gráfico, animação e compartilhamento. Lembrar do prazo de entrega no SUAP.</div>
+    </div>
+
+  </div>
+  <footer class="ft">
+    <img src="img/logo_aula.svg" alt=""><span class="txt"><strong>Aula 08 · Google Apresentações</strong> · Informática Aplicada — Meio Ambiente · IFPI · Prof. Diego Cordeiro</span>
+  </footer>
+  <nav class="ctr" aria-label="Navegação da apresentação">
+    <button class="bz" id="bprev" onclick="pv()">Anterior</button>
+    <div class="dots" id="dots" role="group" aria-label="Ir para o slide"></div>
+    <button class="bv" id="bnext" onclick="nx()">Próximo</button>
+    <button class="bp" id="bexp" onclick="exportarPDF()" title="Exportar os slides em PDF — na janela de impressão escolha 'Salvar como PDF', margens 'Nenhuma' e mantenha 'Gráficos de fundo'">Exportar PDF</button>
+  </nav>
+  <script src="aula08.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,488 @@
+{
+  "versao": 1,
+  "motor": "editor",
+  "estado": "editor",
+  "meta": {
+    "titulo": "Relato situacional · Coordenação do Curso Técnico em Informática · 15/12/2026",
+    "titulo_barra": "Relato situacional · Informática 2027",
+    "arquivo": "relato.html",
+    "cronometro_min": 20,
+    "rodape": "<strong>Relato situacional · Informática</strong> · Comissão de implantação do Curso Técnico em Informática · IFPI Campus Barras · 15/12/2026",
+    "numerar": true,
+    "mostrar_pdf": true,
+    "lang": "pt-BR"
+  },
+  "tema": {
+    "base": "neutro",
+    "vars": {
+      "--az": "#14342B",
+      "--aze": "#0B231C",
+      "--azc": "#E8F3EE",
+      "--azc-bd": "#C5E0D3",
+      "--ve": "#0E9F6E",
+      "--ves": "#E7F7F0",
+      "--mk": "#CDEFE0",
+      "--bg": "#F1F5F3",
+      "--p": "#0F1F1A",
+      "--c": "#41524C",
+      "--bem": "#0B7A55",
+      "--bem2": "#115E59",
+      "--capa-dir": "#1F4D3F",
+      "--fita2": "#34D399",
+      "--rot-claro": "#A7F3D0",
+      "--destaque": "#6EE7B7",
+      "--tela": "#F1F5F3",
+      "--card-bg": "#F8FAF9",
+      "--linha": "#E2E8E5",
+      "--nota-bg": "#ECFDF5",
+      "--nota-bd": "#A7F3D0",
+      "--ov1": "rgba(11, 35, 28, .55)",
+      "--ov2": "rgba(17, 94, 89, .35)",
+      "--vd-bg": "#ECFDF5",
+      "--vd-bd": "#A7F3D0",
+      "--vd-tx": "#047857",
+      "--aviso-bg": "#FFF7E6",
+      "--aviso-tx": "#7A4B00",
+      "--tx-apoio": "#41524C"
+    },
+    "logos": {
+      "barra": "img/logo_aula.svg",
+      "capa": null,
+      "rodape": "img/logo_aula.svg",
+      "marca": null
+    }
+  },
+  "css_extra": "/* ===== Aula 07 — componentes (base da Aula 06) ===== */\n.ic { width:22px; height:22px; flex-shrink:0 }\n.lead { font-size:18px; line-height:1.5; color:var(--c); margin:0 }\n.lead strong { color:var(--p) }\n.slbd.g > .grade:first-child:has(.lead) { align-self:start }\n.lead-card { justify-content:center; gap:14px; padding:20px 24px }\n.lead-card .lead + .lead { margin-top:12px }\n.slbd.g a { color:var(--bem); font-weight:600 }\n.mini { font-size:15px !important; color:var(--tx-apoio); line-height:1.4 }\n/* cartões com ícone e cor de acento */\n.card.cx { --k:var(--ve); border-top:4px solid var(--k); flex:1 1 0; gap:8px; justify-content:center; padding:16px 20px }\n.cx-bd p { font-size:17.5px !important; line-height:1.5 }\n.card.cx.k2 { --k:#0EA5E9 } .card.cx.k3 { --k:#F59E0B } .card.cx.k4 { --k:#8B5CF6 }\n.cx-hd { display:flex; align-items:center; gap:10px }\n.cx-hd h3 { margin:0 !important; color:var(--p) !important; font-size:18px }\n.cic { width:38px; height:38px; border-radius:10px; display:grid; place-items:center; color:var(--k);\n  background:color-mix(in srgb, var(--k) 13%, #fff); flex-shrink:0 }\n.cx-bd p { margin:0 } .cx-bd p + p { margin-top:8px }\n/* linha do tempo */\n.tl { list-style:none; margin:0; display:flex; flex-direction:column; justify-content:space-between; height:100%; position:relative; padding-left:6px }\n.tl::before { content:\"\"; position:absolute; left:15px; top:12px; bottom:12px; width:3px; background:linear-gradient(var(--ve),var(--fita2)) }\n.tl li { position:relative; padding:4px 0 4px 40px !important; margin:0 !important }\n.tl li::before { content:\"\" !important; position:absolute; left:2px !important; top:7px !important; width:20px !important; height:20px !important;\n  border-radius:50%; background:#fff !important; border:4px solid var(--ve); margin:0 !important }\n.tl li.hoje::before { background:var(--ve) !important }\n.tl b { display:block; color:var(--bem); font-size:17px }\n.tl span { display:block; font-size:16px; line-height:1.4; color:var(--c) }\n/* figuras sem moldura */\n.fig.fig-limpa { border:0; background:transparent; padding:0 }\n.fig svg.browser { width:100%; height:100%; max-height:100% }\n/* atividade */\n.ativ { justify-content:center; gap:10px; padding:22px 26px }\n.ativ-tit { font-size:24px !important; line-height:1.25; color:var(--p) !important; margin:0 !important }\n.ativ p { margin:0 }\n.ativ .dica { font-size:15px; color:var(--vd-tx); font-style:italic }\n.tag-tempo { align-self:flex-start; display:inline-flex; gap:6px; align-items:center; background:var(--ve); color:#fff; font-weight:700;\n  font-size:14px; padding:5px 12px; border-radius:20px }\n.tag-tempo .ic { width:18px; height:18px }\n/* níveis de ISP */\n.niveis { display:flex; flex-direction:column; gap:10px; justify-content:center; height:100% }\n.nv { border-radius:12px; padding:10px 14px; border-left:6px solid; background:var(--card-bg) }\n.nv b { display:block; font-size:17px } .nv span { font-size:15.5px; line-height:1.4; color:var(--c) }\n.nv.l { border-color:#A7F3D0 } .nv.m { border-color:#115E59 } .nv.a { border-color:#0B231C } .nv.p { border-color:#F59E0B; background:#FFF7E6 }\n/* links externos */\n.lk { display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--p) !important; background:#fff; border:1px solid var(--linha);\n  border-radius:12px; padding:10px 14px; transition:border-color .15s, box-shadow .15s; flex:0 0 auto }\n.lk:hover { border-color:var(--ve); box-shadow:0 4px 14px rgba(14,159,110,.15) }\n.lk > .ic:first-child { width:30px; height:30px; color:var(--ve) }\n.lk span { display:flex; flex-direction:column; min-width:0; flex:1 }\n.lk b { font-size:16px } .lk small { font-size:14px; color:var(--c); font-weight:400; line-height:1.35 }\n.lk em { font-size:13px; color:var(--bem); font-style:normal; font-weight:600 }\n.lk .lk-ext { width:18px; height:18px; color:var(--c) }\n.lks2 { display:grid; grid-template-columns:1fr 1fr; gap:14px }\n.destaque-local { display:flex; gap:12px; align-items:flex-start; margin-top:14px; background:#FFF7E6; border:1px solid #FCD9A0; border-radius:12px; padding:12px 14px }\n.destaque-local .ic { color:#B45309; width:26px; height:26px; margin-top:2px }\n.destaque-local span { font-size:16.5px; line-height:1.45 }\n/* incorporados */\n.emb { position:relative; flex:1; min-height:0; border-radius:14px; overflow:hidden; border:1px solid var(--linha); background:#fff; display:flex }\n.emb iframe { position:relative; flex:1; width:100%; height:100%; border:0; background:transparent }\n.emb::before { content:\"Carregando conteúdo interativo… (requer internet)\"; position:absolute; inset:0; display:grid; place-items:center; color:var(--tx-apoio); font-size:16px }\n.video-emb::before { color:#94A3B8 }\n.passos { margin:auto 0 }\n.video-emb { background:#000 }\n.kpi-col { display:flex; flex-direction:column; gap:10px; flex:1 }\n.kpi-col > div { flex:1; padding:10px 16px }\n.kpi-col b { font-size:28px }\n/* URL */\n.url { display:flex; flex-wrap:wrap; justify-content:center; flex-wrap:nowrap; white-space:nowrap; font:700 31px/1 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; margin:auto 0 8px; position:relative; padding-bottom:96px; padding-top:20px }\n.u { position:static; padding:8px 3px 10px; border-bottom:5px solid var(--uc); cursor:help; color:var(--uc); outline:none }\n.u i { display:none; position:absolute; left:0; right:0; bottom:0; font:500 16px/1.4 var(--fonte); color:var(--p);\n  background:color-mix(in srgb, var(--uc) 10%, #fff); border-left:5px solid var(--uc); border-radius:8px; padding:10px 14px; font-style:normal }\n.u:hover i, .u:focus i { display:block }\n.url:not(:hover):not(:focus-within) .u3 i { display:block }\n.u1 { --uc:#0E9F6E } .u2 { --uc:#0EA5E9 } .u3 { --uc:#8B5CF6 } .u4 { --uc:#F59E0B } .u5 { --uc:#DC2626 }\n.url-dica { font-size:14px !important; color:var(--tx-apoio); margin:0 0 auto; text-align:center }\n.u i { font-size:18px !important }\n.tb2.dom td { padding:7px 10px !important; text-align:left !important }\n.tb2.dom code { font-weight:700; color:var(--bem); font-size:16px }\n/* navegadores */\n.card.nav { align-items:center; text-align:center; justify-content:center; gap:8px; padding:18px 16px; height:100% }\n.nav-ic { width:66px; height:66px; border-radius:50%; display:grid; place-items:center; font-size:30px; font-weight:800; color:#fff;\n  background:radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--c) 60%, #fff), var(--c)); box-shadow:0 6px 16px color-mix(in srgb, var(--c) 35%, transparent) }\n.card.nav h3 { margin:4px 0 0 !important; color:var(--p) }\n.card.nav p { margin:0; font-size:17px !important; line-height:1.5 }\n.nav-ic { width:84px !important; height:84px !important; font-size:38px !important; margin-bottom:8px }\n/* elementos do navegador */\n.elem { list-style:none; margin:0; display:flex; flex-direction:column; gap:8px; counter-reset:el; height:100%; justify-content:center }\n.elem li { counter-increment:el; display:flex; gap:12px; align-items:flex-start; padding:0 !important; margin:0 !important }\n.elem li::before { content:counter(el) !important; position:static !important; flex-shrink:0; width:30px !important; height:30px !important; border-radius:50%;\n  background:#F59E0B !important; color:#fff; font-weight:800; display:grid; place-items:center; font-size:15px; margin:0 !important }\n.elem li > div > b { display:block; font-size:17px } .elem li > div > span { display:block; font-size:15.5px; line-height:1.4; color:var(--c) }\n/* operadores de busca */\n.ops { display:grid; grid-template-columns:1fr 1fr; gap:10px; height:100%; align-content:center }\n.op { display:grid; grid-template-columns:150px 1fr; grid-template-rows:auto auto; column-gap:12px; align-items:center; text-decoration:none;\n  background:var(--card-bg); border:1px solid var(--linha); border-radius:12px; padding:9px 14px; color:var(--p) !important; font-weight:400 !important }\n.op:hover { border-color:var(--ve); background:#fff }\n.op-n { grid-row:1 / 3; font-weight:800; color:var(--bem); font-size:16px }\n.op code { font-size:15.5px; font-weight:600; color:var(--p); background:#fff; border:1px solid var(--linha); border-radius:6px; padding:2px 8px; justify-self:start }\n.op small { font-size:14.5px; color:var(--c); margin-top:3px }\n.op:hover code::after { content:\" ↗\"; color:var(--ve) }\n/* aviso */\n.aviso { display:flex; gap:12px; align-items:center; background:var(--aviso-bg); border:1px solid #FCD9A0; border-radius:12px; padding:10px 16px; color:var(--aviso-tx) }\n.aviso .ic { width:26px; height:26px; color:#D97706 }\n.aviso span { font-size:15.5px; line-height:1.45 }\n/* download / upload */\n.dupla { display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center }\n.dupla > div { display:grid; grid-template-columns:40px 1fr; column-gap:10px; background:var(--card-bg); border:1px solid var(--linha); border-radius:12px; padding:10px 14px }\n.dupla .ic { grid-row:1 / 3; width:32px; height:32px; color:var(--ve); align-self:center }\n.dupla b { font-size:17px } .dupla span { font-size:15.5px; line-height:1.4; color:var(--c) }\nul.chk li { margin:6px 0 }\n/* e-mail */\n.mail { display:flex; font:700 30px/1 ui-monospace, Menlo, Consolas, monospace; margin:10px 0 14px; flex-wrap:wrap }\n.mail span { padding:6px 2px 8px; border-bottom:5px solid }\n.mail .m1 { color:#0E9F6E } .mail .m2 { color:#64748B } .mail .m3 { color:#8B5CF6 } .mail .m4 { color:#F59E0B }\n.rev { text-align:left; margin:6px 0; display:block }\n.rev > span { font-size:18px }\n.rev:not(.rv) > span::after { content:\"  · clique\"; font-weight:400; color:var(--tx-apoio); font-size:14px }\n/* passos do Gmail */\n.passo { flex:1; display:grid; grid-template-columns:auto auto 1fr; gap:14px; align-items:center; background:var(--card-bg); border:1px solid var(--linha); border-radius:14px; padding:12px 18px }\n.passo .pn { font-size:26px; font-weight:800; color:var(--destaque); -webkit-text-stroke:1px var(--bem) }\n.passo > .ic { width:32px; height:32px; color:var(--ve) }\n.passo div > b { display:block; font-size:18px } .passo div > span { display:block; font-size:16px; line-height:1.45; color:var(--c) }\n/* softwares ambientais */\n.soft { flex:1 1 0; display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--p) !important; font-weight:400 !important;\n  background:var(--card-bg); border:1px solid var(--linha); border-top:4px solid var(--ve); border-radius:14px; padding:12px 16px; transition:box-shadow .15s }\n.soft:hover { box-shadow:0 6px 18px rgba(14,159,110,.18) }\n.soft-hd { display:flex; align-items:center; gap:8px; flex-wrap:wrap }\n.soft-hd .ic { width:26px; height:26px; color:var(--ve) }\n.soft-hd b { font-size:17.5px }\n.soft .tag { margin-left:auto; font-size:12px; font-weight:700; background:var(--azc); color:var(--bem2); border-radius:20px; padding:2px 9px }\n.soft p { margin:0; font-size:15px !important; line-height:1.4 }\n.soft em { margin-top:auto; font-size:13px; color:var(--bem); font-style:normal; font-weight:600 }\n.col > .soft { flex:1 1 0 }\n/* capa */\n.capa .esq .lk { margin-top:18px; background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.25); color:#fff !important; max-width:520px }\n.capa .esq .lk b { color:#fff } .capa .esq .lk small { color:#D1FAE5 } .capa .esq .lk em { color:var(--destaque) }\n.capa .esq .lk > .ic:first-child { color:var(--destaque) } .capa .esq .lk .lk-ext { color:#fff }\n.capa .esq .sub.aula { font-size:22px; font-weight:800; color:var(--destaque); opacity:1 }\n.capa .dir img.ilu { max-width:82%; max-height:80% }\n.capa.fim .esq .sub { font-size:19px; max-width:620px }\n/* divisórias com fundo gerado */\n.divisor .in h1 { font-size:46px }\n.divisor .in p { font-size:20px; opacity:.9 }\n.divisor .in .rot { font-size:14px }\n/* prática de e-mail */\n.bp-mail { gap:6px; justify-content:space-evenly }\n.bp-mail li > div > span { font-size:15px }\n.mailbox { flex:1 1 auto; display:flex; flex-direction:column; background:#fff; border:1px solid var(--linha); border-radius:14px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.06) }\n.mb-hd { display:flex; align-items:center; gap:8px; background:var(--az); color:#fff; padding:9px 16px; font-size:15px }\n.mb-hd .ic { color:var(--destaque) }\n.mb-l { display:flex; gap:12px; align-items:baseline; padding:7px 16px; border-bottom:1px solid var(--linha); font-size:15.5px }\n.mb-l > span { width:62px; flex-shrink:0; color:var(--tx-apoio); font-size:14px }\n.mb-l code { font-size:15px; font-weight:700; color:var(--bem) }\n.mb-l em { color:var(--tx-apoio) }\n.mb-bd { padding:10px 16px; flex:1 }\n.mb-bd p { margin:0 0 8px; font-size:15.5px !important; line-height:1.45 }\n.mb-ft { display:flex; gap:8px; align-items:center; padding:7px 16px; background:var(--card-bg); border-top:1px solid var(--linha); font-size:14px; color:var(--c) }\n.mb-ft .ic { width:18px; height:18px; color:var(--ve) }\n@media print { .emb iframe { display:none } .emb::before { content:\"Conteúdo interativo: abra a versão web da apresentação\" } }\n/* ===== Aula 07 ===== */\n.slbd.g .card ol.passos { margin:0 }\n.slbd.g .card ol.passos li { font-size:16.5px; line-height:1.42; margin:5px 0 }\n.slbd.g .card ul li { font-size:16.5px; line-height:1.42 }\n.slbd.g .card .cd, .slbd.g .card .bege { margin-top:10px }\n.slbd.g .cd .txt-bloco, .slbd.g .bege .txt-bloco { font-size:15px; line-height:1.42 }\n.slbd.g .fig { flex:1 1 auto; min-height:0 }\n.slbd.g .fig img { object-fit:contain }\n/* prática de digitação: texto grande para a TV, formatação do original */\n.pratica { flex:1; background:#fff; border:1px solid var(--linha); border-radius:14px; padding:22px 34px; color:#111; font-family:Arial, Helvetica, sans-serif; overflow:hidden; box-shadow:0 2px 10px rgba(0,0,0,.05) }\n.pratica h3 { font-size:30px !important; line-height:1.25; margin:0 0 14px !important; color:#111 !important; font-weight:700 }\n.pratica h4 { font-size:27px; line-height:1.25; margin:2px 0 12px; color:#111; font-weight:700 }\n.pratica p { font-size:24px !important; line-height:1.55 !important; margin:0 0 14px !important; color:#111 !important; text-align:left }\n.pratica ul { margin:0; padding-left:30px }\n.pratica li { font-size:24px !important; line-height:1.55 !important; margin:0 0 12px !important; color:#111; list-style:disc; padding:0 !important }\n.pratica li::before { content:none !important }\n.pratica strong { color:#000; font-weight:700 }\n.mail-prof { font:700 22px/1.2 ui-monospace, Menlo, Consolas, monospace; color:var(--bem); background:#fff; border:1px solid var(--vd-bd); border-radius:10px; padding:10px 14px; align-self:flex-start; margin:0 !important }\n.slbd.g .col > .fig + .fig { margin-top:0 }\n.slbd.g > .card, .slbd.g > .grade > .card { padding:12px 18px }\n.slbd.g > .card ol.passos, .slbd.g > .grade > .card ol.passos, .slbd.g > .card ul, .slbd.g > .grade > .card ul { display:grid; grid-template-columns:1fr 1fr; column-gap:30px; align-items:start }\n.slbd.g > .card li, .slbd.g > .grade > .card li { break-inside:avoid; font-size:15.5px !important; margin:2px 0 6px !important }\n.slbd.g > .card h3, .slbd.g > .grade > .card h3 { margin-bottom:4px !important }\n.slbd.g .tb2 td:last-child { text-align:left }\n.slbd.g .tb2 th:last-child { text-align:left }\n.slbd.g .tb2 td, .slbd.g .tb2 th { padding:7px 12px }\n\n/* ===== Relato situacional v2 ===== */\n.rl { height:100%; display:flex; flex-direction:column; gap:14px; min-height:0 }\n.rl-row { display:grid; gap:14px; min-height:0 }\n.rl-ic { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0 }\n.rl-badge { width:44px; height:44px; border-radius:12px; display:grid; place-items:center; color:var(--k,#0E9F6E); background:color-mix(in srgb, var(--k,#0E9F6E) 14%, #fff); flex-shrink:0 }\n.k-vd { --k:#0E9F6E } .k-az { --k:#0EA5E9 } .k-am { --k:#D97706 } .k-ro { --k:#8B5CF6 } .k-vm { --k:#DC2626 } .k-te { --k:#115E59 }\n/* tiles */\n.rl-tile { position:relative; background:#fff; border:1px solid #DDE7E2; border-radius:16px; padding:20px 22px; display:flex; flex-direction:column; gap:10px; overflow:hidden;\n  box-shadow:0 2px 0 rgba(11,35,28,.03), 0 8px 24px -14px rgba(11,35,28,.25) }\n.rl-tile::before { content:\"\"; position:absolute; left:0; top:0; right:0; height:5px; background:var(--k,#0E9F6E) }\n.rl-tile h4 { margin:0; font-size:21px; line-height:1.2; color:var(--p) }\n.rl-tile p { margin:0; font-size:17px; line-height:1.45; color:var(--c) }\n.rl-tile .n { position:absolute; right:16px; top:6px; font-size:76px; font-weight:800; color:color-mix(in srgb, var(--k) 10%, #fff); line-height:1 }\n.rl-tile .rl-ft { margin-top:auto; font-size:15px; font-weight:700; color:var(--k); align-self:flex-start; padding:6px 14px; border-radius:20px; background:color-mix(in srgb, var(--k) 12%, #fff) }\n.rl-tile ul { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:9px }\n.rl-tile li { position:relative; padding-left:20px !important; font-size:17px; line-height:1.4; color:var(--c); margin:0 !important }\n.rl-tile li::before { content:\"\" !important; position:absolute; left:2px !important; top:9px !important; width:8px !important; height:8px !important; border-radius:50%; background:var(--k) !important; margin:0 !important }\n.rl-tile li strong, .rl-tile p strong { color:var(--p) }\n.rl-hd { display:flex; align-items:center; gap:12px }\n/* KPIs */\n.rl-kpi { background:#fff; border:1px solid #DDE7E2; border-radius:16px; padding:16px 20px; display:flex; align-items:center; gap:16px; min-height:0;\n  box-shadow:0 8px 24px -16px rgba(11,35,28,.3) }\n.rl-kpi b { display:block; font-size:44px; line-height:1; font-weight:800; color:var(--p); letter-spacing:-.02em }\n.rl-kpi b small { font-size:22px; color:#94A3B8; font-weight:700 }\n.rl-kpi span { display:block; font-size:15.5px; line-height:1.35; color:var(--c); margin-top:6px }\n.rl-kpi .rl-badge { width:52px; height:52px; border-radius:14px }\n.rl-kpi.v { flex-direction:column; align-items:flex-start; justify-content:center; gap:10px }\n/* painel */\n.rl-panel { background:#fff; border:1px solid #DDE7E2; border-radius:16px; padding:18px 22px; display:flex; flex-direction:column; min-height:0; flex:1;\n  box-shadow:0 8px 24px -16px rgba(11,35,28,.3) }\n.rl-panel > h4 { margin:0 0 12px; font-size:18px; color:var(--p); display:flex; align-items:center; justify-content:space-between }\n.rl-leg { display:flex; gap:16px; font-size:14px; font-weight:500; color:var(--c) }\n.rl-leg i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px }\n.rl-bars { display:flex; flex-direction:column; justify-content:space-around; flex:1 }\n.rl-bar { display:grid; grid-template-columns:300px 1fr 70px; align-items:center; gap:16px }\n.rl-bar > span { font-size:17px; font-weight:600; color:var(--p) } .rl-bar > span em { font-style:normal; color:#94A3B8; font-weight:700; margin-right:6px }\n.rl-bar > b { font-size:16px; color:var(--c); text-align:right; font-weight:700 }\n.rl-trk { display:flex; gap:4px; height:30px }\n.rl-trk i { flex:1; border-radius:7px; background:#E5EBE8 }\n.rl-trk i.ok { background:#0E9F6E } .rl-trk i.an { background:#F59E0B }\n/* chart */\n.rl-chart { flex:1; min-height:0; display:flex; align-items:center; justify-content:center }\n.rl-chart img { width:100%; height:100%; object-fit:contain }\n/* fluxo */\n.rl-flow { display:flex; flex-direction:column; gap:0; height:100%; justify-content:center }\n.rl-step { display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid #DDE7E2; border-radius:14px; padding:14px 18px }\n.rl-step h4 { margin:0 0 3px; font-size:18px; color:var(--p) } .rl-step p { margin:0; font-size:16px; line-height:1.4; color:var(--c) }\n.rl-arrow { height:22px; width:3px; background:#0E9F6E; margin-left:39px; opacity:.5 }\n/* etapas */\n.rl-et { display:grid; grid-template-columns:1fr 1fr; gap:12px; height:100% }\n.rl-et > div { background:#fff; border:1px solid #DDE7E2; border-left:6px solid var(--k); border-radius:12px; padding:12px 16px; display:flex; flex-direction:column; justify-content:center; gap:4px }\n.rl-et b { font-size:13px; color:var(--k); letter-spacing:.06em; text-transform:uppercase } .rl-et h4 { margin:0; font-size:18px; color:var(--p) }\n.rl-et p { margin:0; font-size:14.5px; color:var(--c); line-height:1.35 }\n/* tabela */\n.rl-tb { width:100%; border-collapse:separate; border-spacing:0 8px; margin-top:-8px }\n.rl-tb th { text-align:left; font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:#64748B; padding:0 14px }\n.rl-tb td { background:#fff; padding:13px 14px; font-size:16.5px; line-height:1.4; color:var(--c); border-top:1px solid #DDE7E2; border-bottom:1px solid #DDE7E2; vertical-align:middle }\n.rl-tb td:first-child { border-left:6px solid var(--k,#0E9F6E); border-radius:12px 0 0 12px; font-weight:800; color:var(--p); font-size:18px; white-space:nowrap }\n.rl-tb td:last-child { border-right:1px solid #DDE7E2; border-radius:0 12px 12px 0 }\n.rl-tb .pr { display:inline-block; margin-top:4px; font-size:13px; font-weight:700; color:#115E59; background:#E1F5EE; border-radius:6px; padding:2px 8px; white-space:nowrap }\n.rl-tb .dt { font-weight:700; color:var(--p) }\n/* banner */\n.rl-ban { display:flex; gap:14px; align-items:center; border-radius:14px; padding:14px 20px; font-size:17px; line-height:1.45; color:#7C4A03; background:#FFF6E5; border:1px solid #F8D9A0 }\n.rl-ban .rl-ic { color:#D97706; width:28px; height:28px } .rl-ban strong { color:#5B3502 }\n.rl-ban.vd { color:#0B4B3A; background:#E7F6EF; border-color:#BFE6D3 } .rl-ban.vd .rl-ic { color:#0E9F6E } .rl-ban.vd strong { color:#063B2D }\n.rl-ban.dk { color:#D7F3E7; background:linear-gradient(120deg,#0B231C,#115E59); border:0; font-size:19px; padding:22px 26px } .rl-ban.dk strong { color:#fff } .rl-ban.dk .rl-ic { color:#5EEAD4 }\n/* chips */\n.rl-chips { display:flex; gap:10px; align-items:center; flex-wrap:wrap; font-size:14px; color:var(--c) }\n.rl-chip { display:inline-flex; gap:6px; align-items:center; background:#fff; border:1px solid #DDE7E2; border-radius:20px; padding:5px 12px; font-weight:600; color:var(--p) }\n.rl-chip b { color:#0E9F6E; font-size:15px } .rl-chip.am b { color:#D97706 }\n.rl-sep { flex:1 }\n.rl-lg i { display:inline-block; width:13px; height:13px; border-radius:3px; margin:0 5px 0 10px; vertical-align:-2px; border:1.5px solid }\n.rl-grade { flex:1; min-height:0; display:flex; justify-content:center; background:#fff; border:1px solid #DDE7E2; border-radius:14px; padding:10px }\n.rl-grade img { max-width:100%; max-height:100%; object-fit:contain }\n/* heatmap */\n.rl-hm { width:100%; border-collapse:separate; border-spacing:6px; }\n.rl-hm th { font-size:14px; color:#fff; background:#14342B; border-radius:8px; padding:7px; font-weight:700 }\n.rl-hm th.l { background:transparent; color:var(--p); text-align:right; font-size:15px; padding-right:6px }\n.rl-hm td { border-radius:8px; text-align:center; font-weight:800; font-size:17px; height:40px; color:var(--p) }\n.rl-hm td.z { color:#B6C3BD; font-weight:600 }\n.rl-hm td.lb { background:transparent; text-align:right; font-size:15px; font-weight:600; color:var(--c); white-space:nowrap }\n.rl-hm tr.g td.lb { font-weight:800; color:var(--p) }\n/* recomendações */\n.rl-rec { display:flex; flex-direction:column; justify-content:space-between; gap:8px; flex:1 }\n.rl-rec > div { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid #DDE7E2; border-radius:12px; padding:9px 14px; font-size:16.5px; line-height:1.35; color:var(--c) }\n.rl-rec > div > i { font-style:normal; width:30px; height:30px; border-radius:50%; display:grid; place-items:center; font-weight:800; font-size:15px; color:#fff; background:var(--k); flex-shrink:0 }\n.rl-rec strong { color:var(--p) }\n.rl-col { display:flex; flex-direction:column; gap:10px; height:100% }\n.rl-col > h4 { margin:0; display:flex; align-items:center; gap:10px; font-size:19px; color:var(--p) }\n/* timeline datas */\n.tl b { display:inline-block !important; background:#E1F5EE; color:#0B4B3A !important; border-radius:6px; padding:1px 8px; font-size:15px !important; margin-bottom:3px }\n.tl li.hoje b { background:#0E9F6E; color:#fff !important }\n.tl span { font-size:17px !important }\n\n/* ajustes v2.1 */\nsvg.rl-ic { width:24px !important; height:24px !important; max-width:none !important; display:block }\n.rl-kpi .rl-badge svg.rl-ic { width:28px !important; height:28px !important }\n.rl-ban svg.rl-ic { width:28px !important; height:28px !important }\n.rl-tile ul { gap:16px; margin-top:6px }\n.rl-tile li { font-size:20px !important; line-height:1.42 }\n.rl-ban.big { flex:1; font-size:24px; padding:30px 40px; line-height:1.5 } .rl-ban.big svg.rl-ic { width:44px !important; height:44px !important }\n.rl-tile li::before { top:10px !important }\n.rl-tile p { font-size:18.5px }\n.rl-tile.rt { justify-content:center; gap:16px; padding:26px 24px }\n.rl-tile.rt h4 { font-size:24px } .rl-tile.rt p { font-size:19px; line-height:1.5 }\n.rl-tile.rt .n { top:auto; bottom:-8px; right:14px; font-size:120px }\n.rl-tile.rt .t { margin-top:0; font-size:15px; background:color-mix(in srgb, var(--k) 12%, #fff); align-self:flex-start; padding:4px 12px; border-radius:20px }\n.rl-tile.rt .rl-hd { flex-direction:column; align-items:flex-start }\n.rl-tile.rt .rl-badge { width:56px; height:56px; border-radius:16px }\n.rl-tile.rt .rl-badge svg.rl-ic { width:30px !important; height:30px !important }\n.rl-kpi.v { gap:14px; padding:20px 22px }\n.rl-kpi.v b { font-size:56px }\n.rl-kpi.v span { font-size:17px }\n.rl-tile p + p { margin-top:4px }\n.rl-tb td { padding:17px 14px; font-size:17.5px }\n.rl-rec > div { font-size:18px; padding:10px 16px }\n.rl-et h4 { font-size:19px } .rl-et p { font-size:15.5px }\n.rl-step p { font-size:17px } .rl-step h4 { font-size:19px }\n.rl-ban { font-size:18px }\n",
+  "slides": [
+    {
+      "layout": "capa",
+      "rotulo": "Informática",
+      "titulo": "Relato das atividades",
+      "subtitulos": [
+        "<div>Comissão de Gestão do Curso Técnico em Informática PORTARIA 13/2026 - CABAR/IFPI</div>",
+        "Professor Diego Cordeiro de Oliveira · Presidente<div>Professora Hérica Marília Barbosa Soares · Membro</div><div>Professor Lourenço Rodrigues Matos Júnior · Membro</div>"
+      ],
+      "etiquetas": [
+        "15/12/2026"
+      ],
+      "imagem": "img/capa.svg",
+      "notas": "<strong>~1 min.</strong> Apresentar a comissão (Portaria 13/2026-CABAR): Diego (coordenação), Hérica Marilia Barbosa Soares e Lourenço Rodrigues Matos Júnior. Objetivo: mostrar onde estamos, o que trava e o que precisamos de cada setor."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Roteiro",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:repeat(4,1fr);flex:1\"><div class=\"rl-tile k-vd rt\"><span class=\"n\">01</span><div class=\"rl-hd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"></path><path d=\"M9 4v14M15 6v14\"></path></svg></span><h4>Contexto</h4></div><p>A oferta aprovada para 2027 e como a comissão se organiza.</p><span class=\"t\">~3 min</span></div><div class=\"rl-tile k-az rt\"><span class=\"n\">02</span><div class=\"rl-hd\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"m8 12 3 3 5-6\"></path></svg></span><h4>O que já foi feito</h4></div><p>Andamento do plano, linha do tempo, ofícios e processos.</p><span class=\"t\">~5 min</span></div><div class=\"rl-tile k-am rt\"><span class=\"n\">03</span><div class=\"rl-hd\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20z\"></path><path d=\"M12 10v4M12 17h.01\"></path></svg></span><h4>Desafios e horário</h4></div><p>Docentes, laboratórios, acervo e a <strong>previsão de horário</strong> de todas as turmas.</p><span class=\"t\">~6 min</span></div><div class=\"rl-tile k-ro rt\"><span class=\"n\">04</span><div class=\"rl-hd\"><span class=\"rl-badge k-ro\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 18h6M10 21h4\"></path><path d=\"M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z\"></path></svg></span><h4>Estratégias e recomendações</h4></div><p>Próximos passos até março e o que recomendamos à Direção.</p><span class=\"t\">~6 min</span></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~0,5 min.</strong> 20 minutos no total. O horário das outras turmas fica no fim, para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Oferta 2027.1",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:1.35fr 1fr;flex:1\"><div class=\"rl-row\" style=\"grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;\"><div class=\"rl-kpi k-vd v\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"m2 9 10-5 10 5-10 5z\"></path><path d=\"M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6\"></path></svg></span><div><b>80</b><span>vagas no <strong>Integrado</strong> · turmas A e B<br>PPC Res. 99/2025 · 3.492 h</span></div></div><div class=\"rl-kpi k-az v\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"></circle><path d=\"M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5\"></path><circle cx=\"17\" cy=\"9\" r=\"2.5\"></circle><path d=\"M17.5 14.5c2.3.3 3.7 2 4 4.5\"></path></svg></span><div><b>40</b><span>vagas no <strong>Subsequente</strong> · 1 turma à tarde<br>PPC Res. 9/2024 · 1.200 h + 200 h de estágio</span></div></div><div class=\"rl-kpi k-am v\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><circle cx=\"12\" cy=\"12\" r=\"5\"></circle><circle cx=\"12\" cy=\"12\" r=\"1\"></circle></svg></span><div><b>120</b><span>vagas em <strong>3 turmas</strong> no primeiro semestre de 2027</span></div></div><div class=\"rl-kpi k-ro v\"><span class=\"rl-badge k-ro\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M8 3v4M16 3v4\"></path></svg></span><div><b>02/03</b><span>início do ano letivo<br>Jornada Pedagógica de 01 a 03/03</span></div></div></div><div class=\"rl-tile k-te\"><div class=\"rl-hd\"><span class=\"rl-badge k-te\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\"></path><path d=\"M14 3v5h5M9 13h6M9 17h6\"></path></svg></span><h4>Marco legal</h4></div><ul><li><strong>Res. 40/2026-CONSUP</strong> (17/09/2026): criação e oferta do curso.</li><li><strong>Portaria 13/2026-CABAR</strong> (23/09/2026): comissão de implantação.</li><li>Execução do plano: <strong>set/2026 a fev/2027</strong>; relatório final na <strong>2ª quinzena de março</strong>.</li></ul></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1,5 min.</strong> Reforçar que o subsequente funciona à tarde (14h–18h), compatível com o horário proposto e com o Ofício 04/2026."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Como a comissão trabalha",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:0.85fr 1.15fr;flex:1\"><div class=\"rl-flow\"><div class=\"rl-step\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 6h11M9 12h11M9 18h11\"></path><path d=\"m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2\"></path></svg></span><div><h4>Plano aprovado em 30/09</h4><p>Ata 01 · 6 etapas e <strong>21 ações</strong> com responsável e prazo.</p></div></div><div class=\"rl-arrow\"></div><div class=\"rl-step\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"m8 12 3 3 5-6\"></path></svg></span><div><h4>Cada ação tem checklist</h4><p><strong>105 itens</strong> verificáveis, acompanhados nas reuniões <strong>quinzenais</strong>.</p></div></div><div class=\"rl-arrow\"></div><div class=\"rl-step\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\"></path><path d=\"M14 3v5h5M9 13h6M9 17h6\"></path></svg></span><div><h4>Demandas formalizadas</h4><p>O que depende de outros setores segue por <strong>ofício</strong> e <strong>processo</strong>.</p></div></div></div><div class=\"rl-et\"><div class=\"k-vd\"><b>Etapa 1</b><h4>Organização e normas</h4><p>Plano de trabalho, revisão dos PPCs, componentes</p></div><div class=\"k-az\"><b>Etapa 2</b><h4>Oferta e ingresso</h4><p>Turmas, divulgação, matrícula</p></div><div class=\"k-te\"><b>Etapa 3</b><h4>Docentes, labs e acervo</h4><p>Demanda docente, laboratórios, acervo</p></div><div class=\"k-am\"><b>Etapa 4</b><h4>Planejamento 2027.1</h4><p>Horários, planos de ensino, SUAP</p></div><div class=\"k-ro\"><b>Etapa 5</b><h4>Acolhimento e permanência</h4><p>PRAEI, permanência e êxito, monitoria, inclusão</p></div><div class=\"k-vm\"><b>Etapa 6</b><h4>Articulação e relatório</h4><p>Parcerias, reunião docente, relatório final</p></div></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1 min.</strong> A gestão das ações é feita em um repositório da comissão, com uma ação por registro e marcos por etapa."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Painel de andamento · 14/12/2026",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:repeat(4,1fr);\"><div class=\"rl-kpi k-vd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/></svg></span><div><b>8<small>/21</small></b><span>ações concluídas</span></div></div><div class=\"rl-kpi k-am\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/></svg></span><div><b>2</b><span>ações em andamento</span></div></div><div class=\"rl-kpi k-az\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 6h11M9 12h11M9 18h11\"/><path d=\"m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2\"/></svg></span><div><b>44%</b><span>dos itens de checklist (46 de 105)</span></div></div><div class=\"rl-kpi k-ro\"><span class=\"rl-badge k-ro\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h6\"/></svg></span><div><b>4 · 3</b><span>ofícios · processos abertos</span></div></div></div><div class=\"rl-panel\"><h4>Ações por etapa<span class=\"rl-leg\"><span><i style=\"background:#0E9F6E\"></i>Concluída</span><span><i style=\"background:#F59E0B\"></i>Em andamento</span><span><i style=\"background:#E5EBE8\"></i>Não iniciada</span></span></h4><div class=\"rl-bars\"><div class=\"rl-bar\"><span><em>1</em>Organização e normas</span><div class=\"rl-trk\"><i class=\"ok\"></i><i class=\"ok\"></i><i class=\"ok\"></i><i class=\"ok\"></i></div><b>4/4</b></div><div class=\"rl-bar\"><span><em>2</em>Oferta e ingresso</span><div class=\"rl-trk\"><i class=\"ok\"></i><i class=\"ok\"></i><i></i></div><b>2/3</b></div><div class=\"rl-bar\"><span><em>3</em>Docentes, labs e acervo</span><div class=\"rl-trk\"><i class=\"ok\"></i><i class=\"ok\"></i><i class=\"an\"></i></div><b>2/3</b></div><div class=\"rl-bar\"><span><em>4</em>Planejamento 2027.1</span><div class=\"rl-trk\"><i class=\"an\"></i><i></i><i></i><i></i></div><b>0/4</b></div><div class=\"rl-bar\"><span><em>5</em>Acolhimento e permanência</span><div class=\"rl-trk\"><i></i><i></i><i></i><i></i></div><b>0/4</b></div><div class=\"rl-bar\"><span><em>6</em>Articulação e relatório</span><div class=\"rl-trk\"><i></i><i></i><i></i></div><b>0/3</b></div></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1,5 min.</strong> Etapas 1 a 3 (preparação) estão avançadas; 4 a 6 dependem do início do ano letivo e começam agora. As 11 não iniciadas têm prazo entre 18/12 e 31/03."
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Parte 2",
+      "titulo": "O que já foi feito",
+      "texto": "Ações concluídas, ofícios e processos",
+      "imagem": "img/secao_feito.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Linha do tempo",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:1fr 1fr;flex:1\"><div class=\"rl-panel\"><ol class=\"tl\"><li><b>30/09</b><span>Plano de trabalho aprovado (Ata 01)</span></li><li><b>09/10</b><span>Ofício 01/2026: laboratório de montagem e reparação</span></li><li><b>16/10</b><span>Revisão dos PPCs do Integrado e do Subsequente</span></li><li><b>20/10</b><span>Demanda docente 2027–2029 enviada à Direção-Geral</span></li><li><b>09/11</b><span>Componentes do 1º período e plano de divulgação</span></li></ol></div><div class=\"rl-panel\"><ol class=\"tl\"><li><b>26/11</b><span>Calendários 2027 revisados enviados à Direção de Ensino</span></li><li><b>30/11</b><span>Ofícios 02 e 03/2026: oferta, turmas e acervo</span></li><li><b>02/12</b><span>Ata: ofícios aprovados e turmas definidas</span></li><li><b>10/12</b><span>Ofício 04/2026 e processo dos laboratórios</span></li><li class=\"hoje\"><b>15/12</b><span>Relato das atividades (hoje)</span></li></ol></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1,5 min.</strong> Percorrer rapidamente; o detalhe dos documentos está no próximo slide."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Ofícios e processos",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><table class=\"rl-tb\"><thead><tr><th>Documento</th><th>Data · destino</th><th>Processo</th><th>Assunto</th></tr></thead><tbody><tr style=\"--k:var(--k-vd)\"><td class=\"k-vd\" style=\"border-left-color:var(--k)\">Ofício 01/2026</td><td><span class=\"dt\">09/10</span><br>Direção-Geral</td><td><span class=\"pr\">23898.000018/2026-05</span><br></td><td>Laboratório exclusivo de montagem e reparação: ~60 m², 10 bancadas e kits</td></tr><tr style=\"--k:var(--k-az)\"><td class=\"k-az\" style=\"border-left-color:var(--k)\">Ofício 02/2026</td><td><span class=\"dt\">30/11</span><br>Direção de Ensino</td><td><span class=\"pr\">23898.000041/2026-91</span></td><td>Oferta de 3 turmas/120 vagas, reserva de salas e labs, demanda de 84 aulas/sem e 16 docentes</td></tr><tr style=\"--k:var(--k-te)\"><td class=\"k-te\" style=\"border-left-color:var(--k)\">Ofício 03/2026</td><td><span class=\"dt\">30/11</span><br>Direção de Ensino</td><td><span class=\"pr\">23898.000042/2026-36</span></td><td>Acervo bibliográfico: lista prioritária e acervo virtual</td></tr><tr style=\"--k:var(--k-am)\"><td class=\"k-am\" style=\"border-left-color:var(--k)\">Ofício 04/2026</td><td><span class=\"dt\">10/12</span><br>Direção de Ensino</td><td><span class=\"pr\">23898.000047/2026-69</span></td><td>Laboratórios: uso semanal, ≥ 40 computadores por lab e cronograma de montagem</td></tr><tr style=\"--k:var(--k-ro)\"><td class=\"k-ro\" style=\"border-left-color:var(--k)\">Encaminhamentos</td><td><span class=\"dt\">11/12</span><br>DG · DE</td><td>—</td><td>Ofício conjunto encaminhado a pedido da direção de ensino e direção geral para cotratação docente 2027 </td></tr></tbody></table></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1,5 min.</strong> Apenas os números e assuntos; os documentos estão nos processos citados."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Divulgação, ingresso e currículo",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:1fr 1fr 1fr;flex:1\"><div class=\"rl-tile k-vd\"><div class=\"rl-hd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M3 11v3a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z\"></path><path d=\"M17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11\"></path></svg></span><h4>Divulgação</h4></div><ul><li>Visitas às escolas da região.</li><li>Material informativo do curso e do processo seletivo.</li></ul><span class=\"rl-ft\">Ação concluída em 09/11</span></div><div class=\"rl-tile k-az\"><div class=\"rl-hd\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"m2 9 10-5 10 5-10 5z\"></path><path d=\"M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6\"></path></svg></span><h4>Currículo</h4></div><ul><li>PPCs revisados <strong>(16/10)</strong>.</li><li>Componentes do 1º período definidos <strong>(09/11)</strong>.</li></ul><span class=\"rl-ft\">Concluído em 16/10 e 09/11</span></div><div class=\"rl-tile k-am\"><div class=\"rl-hd\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path></svg></span><h4>Ainda em aberto</h4></div><ul><li><strong>Matrícula</strong>: fluxo e apoio aos ingressantes.</li><li><strong>Planos de ensino</strong> no SUAP (~15/01 e 29/01).</li><li>Confirmação formal da turma <strong>subsequente (tarde)</strong>.</li></ul><span class=\"rl-ft\">Prazos de 15/01 a 29/01</span></div></div><div class=\"rl-ban \"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20z\"></path><path d=\"M12 10v4M12 17h.01\"></path></svg><div>A matrícula e o acolhimento dependem do calendário institucional.</div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1 min.</strong>"
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Parte 3",
+      "titulo": "Desafios",
+      "texto": "Docentes, laboratórios, acervo e prazos",
+      "imagem": "img/secao_desafios.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Desafio 1 · Docentes",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:1.5fr 1fr;flex:1\"><div class=\"rl-panel\"><h4>Docentes necessários por ano</h4><div class=\"rl-chart\"><img src=\"img/grafico_docentes.svg\" alt=\"Docentes necessários: 17 em 2027, 20 em 2028 e 23 em 2029\"></div></div><div class=\"rl-col\"><div class=\"rl-kpi k-vd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17.5 14.5c2.3.3 3.7 2 4 4.5\"/></svg></span><div><b>4</b><span>docentes de Informática em 2027 (17 no total), 82 aulas/sem</span></div></div><div class=\"rl-kpi k-az\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17.5 14.5c2.3.3 3.7 2 4 4.5\"/></svg></span><div><b>6</b><span>de Informática em 2028 (20 no total), 168 aulas/sem</span></div></div><div class=\"rl-kpi k-te\"><span class=\"rl-badge k-te\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M17.5 14.5c2.3.3 3.7 2 4 4.5\"/></svg></span><div><b>7</b><span>de Informática em 2029 (23 no total), 234 aulas/sem</span></div></div><div class=\"rl-ban \"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20z\"/><path d=\"M12 10v4M12 17h.01\"/></svg><div>Sem os <strong>4 docentes de Informática</strong> em março, <strong>7 componentes técnicos</strong> do 1º período ficam sem professor.</div></div></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1,5 min.</strong> Proposta de contratação escalonada 4 + 2 + 1. No horário, os docentes aparecem como “A definir”."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Desafio 2 · Laboratórios",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:repeat(4,1fr);\"><div class=\"rl-kpi k-vd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"></rect><path d=\"M8 20h8M12 16v4\"></path></svg></span><div><b>25</b><span>aulas/sem no <strong>Lab. 01</strong> (4 cursos)</span></div></div><div class=\"rl-kpi k-te\"><span class=\"rl-badge k-te\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"></rect><path d=\"M8 20h8M12 16v4\"></path></svg></span><div><b>13</b><span>aulas/sem no <strong>Lab. 02</strong> (Subsequente)</span></div></div><div class=\"rl-kpi k-az\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"3\"></circle><path d=\"M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1\"></path></svg></span><div><b>7</b><span>aulas/sem no <strong>Lab. de Manutenção</strong></span></div></div><div class=\"rl-kpi k-am\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><circle cx=\"12\" cy=\"12\" r=\"5\"></circle><circle cx=\"12\" cy=\"12\" r=\"1\"></circle></svg></span><div><b>≥110</b><span>computadores: 40 por laboratório</span></div></div></div><div class=\"rl-panel\"><h4>Aulas por semana em cada laboratório, por curso</h4><div class=\"rl-chart\"><img src=\"img/grafico_labs.svg\" alt=\"Aulas por semana em cada laboratório, por curso\"></div></div><div class=\"rl-ban vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M8 3v4M16 3v4\"></path></svg><div>Cronograma encaminhado a Direção: inventário até <strong>20/12</strong> · montagem <strong>08–15/01</strong> · softwares e Lab. de Manutenção <strong>18–29/01</strong> · conferência na Jornada <strong>01–03/03</strong>.</div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1,5 min.</strong> Labs 01 e 02 somam 38 aulas/sem, 29 da Informática. O Lab. 01 é compartilhado com Meio Ambiente e PROEJA. Falta técnico de laboratório nos três turnos."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Desafio 3 · Acervo, prazos e articulação",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:1fr 1fr 1fr;flex:1\"><div class=\"rl-tile k-te\"><div class=\"rl-hd\"><span class=\"rl-badge k-te\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z\"></path><path d=\"M20 4h-4a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h5z\"></path></svg></span><h4>Acervo</h4></div><ul><li>O campus <strong>não tem acervo físico</strong> para o curso.</li><li>Lista prioritária enviada no Ofício 03/2026.</li></ul><span class=\"rl-ft\">Proc. 23898.000042/2026-36</span></div><div class=\"rl-tile k-az\"><div class=\"rl-hd\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"></path><path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"></path></svg></span><h4>Articulação</h4></div><ul><li>Negociar a <strong>base comum</strong> com Administração e Meio Ambiente.</li><li>As turmas dividem salas, o Lab. 01 e docentes da base.</li></ul><span class=\"rl-ft\">Reunião com Adm. e MA pendente, solicitada por ofício a DE</span></div><div class=\"rl-tile k-am\"><div class=\"rl-hd\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path></svg></span><h4>Prazos curtos</h4></div><ul><li>Horários: <strong>sem definição</strong></li><li>Planejamento PRAEI</li><li>Demais atividades em aberto</li></ul></div></div><div class=\"rl-ban \"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20z\"></path><path d=\"M12 10v4M12 17h.01\"></path></svg><div>O recesso de fim de ano e as férias docentes reduzem o tempo útil até março.</div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1 min.</strong>"
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Parte 4",
+      "titulo": "Previsão do horário 2027",
+      "texto": "Proposta unificada para as 12 turmas do campus",
+      "imagem": "img/secao_horario.svg",
+      "notas": "Horário gerado no FET a partir da proposta unificada do campus."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Como o horário foi montado",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:repeat(4,1fr);flex:1\"><div class=\"rl-kpi k-vd v\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"></rect><path d=\"M3 10h18M3 15h18M9 4v16M15 4v16\"></path></svg></span><div><b>12</b><span>turmas no horário unificado</span></div></div><div class=\"rl-kpi k-az v\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path></svg></span><div><b>199</b><span>aulas semanais alocadas</span></div></div><div class=\"rl-kpi k-te v\"><span class=\"rl-badge k-te\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"m5.6 5.6 12.8 12.8\"></path></svg></span><div><b>0</b><span>conflitos de turma, docente ou sala</span></div></div><div class=\"rl-kpi k-ro v\"><span class=\"rl-badge k-ro\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M4 21h16M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17\"></path><path d=\"M14 12h.01\"></path></svg></span><div><b>12</b><span>salas e laboratórios</span></div></div></div><div class=\"rl-row\" style=\"grid-template-columns:1.4fr 1fr;flex:1.1\"><div class=\"rl-tile k-vd\"><div class=\"rl-hd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 6h11M9 12h11M9 18h11\"></path><path d=\"m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2\"></path></svg></span><h4>Premissas</h4></div><ul><li>Aulas de 60 min; intervalo das 12h às 14h.</li><li>Integrado: manhã com complemento à tarde · Subsequente de Informática: <strong>tarde (14h–18h)</strong>.</li><li>Aulas técnicas práticas nos Labs 01, 02 e de Manutenção; docentes ainda “a definir”.</li></ul><span class=\"rl-ft\">Arquivo FET · 199 aulas fixadas</span></div><div class=\"rl-tile k-am\"><div class=\"rl-hd\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3 2 20h20z\"></path><path d=\"M12 10v4M12 17h.01\"></path></svg></span><h4>Pendente</h4></div><p>Validar a proposta com as coordenações de curso e DE&nbsp;e com o <strong>calendário 2027</strong>.</p><span class=\"rl-ft\">Necessário atenção</span></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1 min.</strong> O horário mostra a vaga, não a pessoa."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Informática Integrado · 1º ano A",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_01.svg\" alt=\"Grade semanal proposta: Informática Integrado · 1º ano A\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>31</b> aulas/sem</span><span class=\"rl-chip\"><b>18</b> componentes</span><span class=\"rl-chip\"><b>10</b> em laboratório</span><span class=\"rl-chip am\">manhã + tarde · Sala 01</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "31 aulas semanais, 13 de componentes técnicos/específicos. <strong>~1 min.</strong>"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Informática Integrado · 1º ano B",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_02.svg\" alt=\"Grade semanal proposta: Informática Integrado · 1º ano B\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>31</b> aulas/sem</span><span class=\"rl-chip\"><b>18</b> componentes</span><span class=\"rl-chip\"><b>10</b> em laboratório</span><span class=\"rl-chip am\">manhã + tarde · Sala 02</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "31 aulas semanais, 13 de componentes técnicos/específicos. <strong>~1 min.</strong>"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Subsequente · Informática · módulo 1 (tarde)",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_03.svg\" alt=\"Grade semanal proposta: Subsequente · Informática · módulo 1 (tarde)\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>20</b> aulas/sem</span><span class=\"rl-chip\"><b>7</b> componentes</span><span class=\"rl-chip\"><b>16</b> em laboratório</span><span class=\"rl-chip am\">tarde · Sala 07</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "20 aulas semanais, 18 de componentes técnicos/específicos. <strong>~1 min.</strong>"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Ocupação dos laboratórios no horário proposto",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-panel\"><h4>Aulas por dia e turno <span class=\"rl-leg\">capacidade por turno: manhã 5 h · tarde 4 h · noite 4 h</span></h4><table class=\"rl-hm\"><tr><th class=\"l\"></th><th class=\"l\"></th><th>Segunda</th><th>Terça</th><th>Quarta</th><th>Quinta</th><th>Sexta</th><th>Total</th></tr><tr class=\"g\"><td class=\"lb\">Lab. de Informática 01</td><td class=\"lb\">Manhã</td><td class=\"\" style=\"background:rgba(14,159,110,0.47);color:var(--p)\">2</td><td class=\"\" style=\"background:rgba(14,159,110,0.76);color:#fff\">4</td><td class=\"\" style=\"background:rgba(14,159,110,0.47);color:var(--p)\">2</td><td class=\"\" style=\"background:rgba(14,159,110,0.76);color:#fff\">4</td><td class=\"\" style=\"background:rgba(14,159,110,0.76);color:#fff\">4</td><td style=\"background:#fff;border:1px solid #DDE7E2\">16</td></tr><tr class=\"\"><td class=\"lb\"></td><td class=\"lb\">Tarde</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td style=\"background:#fff;border:1px solid #DDE7E2\">4</td></tr><tr class=\"\"><td class=\"lb\"></td><td class=\"lb\">Noite</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td class=\"\" style=\"background:rgba(14,159,110,0.36);color:var(--p)\">1</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td style=\"background:#fff;border:1px solid #DDE7E2\">5</td></tr><tr class=\"g\"><td class=\"lb\">Lab. de Informática 02</td><td class=\"lb\">Manhã</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td style=\"background:#fff;border:1px solid #DDE7E2\">0</td></tr><tr class=\"\"><td class=\"lb\"></td><td class=\"lb\">Tarde</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td class=\"\" style=\"background:rgba(14,159,110,0.72);color:#fff\">3</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td class=\"\" style=\"background:rgba(14,159,110,0.90);color:#fff\">4</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td style=\"background:#fff;border:1px solid #DDE7E2\">13</td></tr><tr class=\"\"><td class=\"lb\"></td><td class=\"lb\">Noite</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td style=\"background:#fff;border:1px solid #DDE7E2\">0</td></tr><tr class=\"g\"><td class=\"lb\">Lab. de Manutenção</td><td class=\"lb\">Manhã</td><td class=\"\" style=\"background:rgba(14,159,110,0.47);color:var(--p)\">2</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td style=\"background:#fff;border:1px solid #DDE7E2\">2</td></tr><tr class=\"\"><td class=\"lb\"></td><td class=\"lb\">Tarde</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td class=\"\" style=\"background:rgba(14,159,110,0.36);color:var(--p)\">1</td><td class=\"\" style=\"background:rgba(14,159,110,0.54);color:var(--p)\">2</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td style=\"background:#fff;border:1px solid #DDE7E2\">5</td></tr><tr class=\"\"><td class=\"lb\"></td><td class=\"lb\">Noite</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td class=\"z\" style=\"background:#F3F6F5;color:\">·</td><td style=\"background:#fff;border:1px solid #DDE7E2\">0</td></tr></table></div><div class=\"rl-row\" style=\"grid-template-columns:1fr 1fr;\"><div class=\"rl-ban vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z\"/></svg><div>A <strong>manhã</strong> concentra o Lab. 01; o <strong>Lab. 02</strong> fica livre pela manhã e à noite: espaço para monitoria e projetos.</div></div><div class=\"rl-ban vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8 12 3 3 5-6\"/></svg><div>Totais iguais aos do <strong>Ofício 04/2026</strong>: 25 + 13 + 7 aulas semanais.</div></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~0,5 min.</strong> Fecha a parte da Informática; as demais turmas seguem para análise conjunta."
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Para análise",
+      "titulo": "Horário das demais turmas",
+      "texto": "Administração, Meio Ambiente, PROEJA e Pedagogia",
+      "imagem": "img/secao_apendice.svg",
+      "notas": "Slides de apoio para a discussão na reunião; não precisam ser apresentados um a um."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Administração Integrado · 1º ano A",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_04.svg\" alt=\"Grade semanal proposta: Administração Integrado · 1º ano A\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>30</b> aulas/sem</span><span class=\"rl-chip\"><b>21</b> componentes</span><span class=\"rl-chip\"><b>0</b> em laboratório</span><span class=\"rl-chip am\">manhã + tarde · Sala 03</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "30 aulas semanais, 12 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Administração Integrado · 1º ano B",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_05.svg\" alt=\"Grade semanal proposta: Administração Integrado · 1º ano B\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>30</b> aulas/sem</span><span class=\"rl-chip\"><b>21</b> componentes</span><span class=\"rl-chip\"><b>0</b> em laboratório</span><span class=\"rl-chip am\">manhã + tarde · Sala 04</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "30 aulas semanais, 12 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Meio Ambiente Integrado · 1º ano A",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_06.svg\" alt=\"Grade semanal proposta: Meio Ambiente Integrado · 1º ano A\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>32</b> aulas/sem</span><span class=\"rl-chip\"><b>20</b> componentes</span><span class=\"rl-chip\"><b>2</b> em laboratório</span><span class=\"rl-chip am\">manhã + tarde · Sala 05</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "32 aulas semanais, 14 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Meio Ambiente Integrado · 1º ano B",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_07.svg\" alt=\"Grade semanal proposta: Meio Ambiente Integrado · 1º ano B\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>32</b> aulas/sem</span><span class=\"rl-chip\"><b>20</b> componentes</span><span class=\"rl-chip\"><b>2</b> em laboratório</span><span class=\"rl-chip am\">manhã + tarde · Sala 06</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "32 aulas semanais, 14 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Administração PROEJA · módulo 1 (noite)",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_08.svg\" alt=\"Grade semanal proposta: Administração PROEJA · módulo 1 (noite)\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>12</b> aulas/sem</span><span class=\"rl-chip\"><b>9</b> componentes</span><span class=\"rl-chip\"><b>1</b> em laboratório</span><span class=\"rl-chip am\">noite · Sala 01</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "12 aulas semanais, 5 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Administração PROEJA · módulo 2 (noite)",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_09.svg\" alt=\"Grade semanal proposta: Administração PROEJA · módulo 2 (noite)\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>12</b> aulas/sem</span><span class=\"rl-chip\"><b>10</b> componentes</span><span class=\"rl-chip\"><b>0</b> em laboratório</span><span class=\"rl-chip am\">noite · Sala 02</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "12 aulas semanais, 4 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Subsequente · Meio Ambiente · módulo 2 (noite)",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_10.svg\" alt=\"Grade semanal proposta: Subsequente · Meio Ambiente · módulo 2 (noite)\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>20</b> aulas/sem</span><span class=\"rl-chip\"><b>6</b> componentes</span><span class=\"rl-chip\"><b>4</b> em laboratório</span><span class=\"rl-chip am\">noite · Sala 05</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "20 aulas semanais, 20 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Licenciatura · Pedagogia · módulo I (noite)",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_11.svg\" alt=\"Grade semanal proposta: Licenciatura · Pedagogia · módulo I (noite)\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>19</b> aulas/sem</span><span class=\"rl-chip\"><b>8</b> componentes</span><span class=\"rl-chip\"><b>0</b> em laboratório</span><span class=\"rl-chip am\">noite · Sala 03</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "19 aulas semanais, 19 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Horário · Licenciatura · Pedagogia · módulo II (noite)",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"gap:10px\"><div class=\"rl-grade\"><img src=\"img/horario_12.svg\" alt=\"Grade semanal proposta: Licenciatura · Pedagogia · módulo II (noite)\"></div><div class=\"rl-chips\"><span class=\"rl-chip\"><b>22</b> aulas/sem</span><span class=\"rl-chip\"><b>10</b> componentes</span><span class=\"rl-chip\"><b>0</b> em laboratório</span><span class=\"rl-chip am\">manhã + noite · Sala 04</span><span class=\"rl-sep\"></span><span class=\"rl-lg\"><i style=\"background:#E1F5EE;border-color:#0F6E56\"></i>Técnico<i style=\"background:#F1F5F3;border-color:#9CA3AF\"></i>Base comum<i style=\"background:#FAEEDA;border-color:#BA7517\"></i>Integrador<i style=\"background:#fff;border-color:#0F6E56;border-left:5px solid #0F6E56\"></i>Laboratório</span></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "22 aulas semanais, 22 de componentes técnicos/específicos. Material para análise na reunião."
+    },
+    {
+      "layout": "secao",
+      "rotulo": "Parte 5",
+      "titulo": "Estratégias e recomendações",
+      "texto": "O que fazer até março de 2027",
+      "imagem": "img/secao_estrategias.svg"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Estratégias de superação",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:1fr 1fr 1fr;flex:1\"><div class=\"rl-tile k-vd\"><div class=\"rl-hd\"><span class=\"rl-badge k-vd\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"m8 12 3 3 5-6\"></path></svg></span><h4>Já em curso</h4></div><ul><li>Demandas formalizadas por <strong>ofício e processo</strong>, com prazos.</li><li>Horário unificado <strong>sem conflitos</strong> para avaliação.</li><li>Cronograma de montagem dos laboratórios pactuado.</li></ul><span class=\"rl-ft\">4 ofícios · 3 processos</span></div><div class=\"rl-tile k-az\"><div class=\"rl-hd\"><span class=\"rl-badge k-az\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><circle cx=\"12\" cy=\"12\" r=\"5\"></circle><circle cx=\"12\" cy=\"12\" r=\"1\"></circle></svg></span><h4>Curto prazo</h4></div><ul><li><strong>Aquisição do Acervo</strong>.</li><li>Planejamento conjunto da <strong>base comum</strong>.</li></ul></div><div class=\"rl-tile k-am\"><div class=\"rl-hd\"><span class=\"rl-badge k-am\"><svg class=\"rl-ic\" viewBox=\"0 0 24 24\"><path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"></path><path d=\"m9 12 2 2 4-4\"></path></svg></span><h4>Riscos</h4></div><ul><li>Sem os 4 docentes de informática: não há como <strong>redistribuir</strong> componentes técnicos.</li><li>Sem 110 computadores: componentes técnicos prejudicados.</li><li>Sem acervo: material didático da área técnica comprometida.</li></ul></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1,5 min.</strong> O plano B é proposta da coordenação, para discussão."
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Próximos passos · dez/2026 a mar/2027",
+      "colunas": [
+        [
+          {
+            "tipo": "html",
+            "html": "<div class=\"rl\" style=\"\"><div class=\"rl-row\" style=\"grid-template-columns:1fr 1fr;flex:1\"><div class=\"rl-panel\"><ol class=\"tl\"><li><b>18/12</b><span>Permanência e êxito · monitoria · parcerias</span></li><li><b>20/12</b><span>Inventário de computadores</span></li><li><b>08–15/01</b><span>Montagem dos laboratórios</span></li><li><b>~15/01</b><span>PRAEI</span></li></ol></div><div class=\"rl-panel\"><ol class=\"tl\"><li><b>18–29/01</b><span>Softwares e Lab. de Manutenção · planos no SUAP (29/01)</span></li><li><b>26/02</b><span>Inclusão · reunião com os docentes do curso</span></li><li class=\"hoje\"><b>01–03/03</b><span>Jornada Pedagógica e conferência dos labs · aulas em 02/03</span></li><li><b>31/03</b><span>Relatório final da comissão</span></li></ol></div></div></div>"
+          }
+        ]
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~1 min.</strong>"
+    },
+    {
+      "layout": "conteudo",
+      "titulo": "Resumo",
+      "colunas": [
+        []
+      ],
+      "proporcao": "1fr",
+      "notas": "<strong>~0,5 min.</strong> Abrir para perguntas e encaminhamentos.",
+      "topo": [
+        {
+          "tipo": "html",
+          "html": "<p style=\"text-align:center; margin-top:300px; font-size:50px;\"><b>Obrigado</b></p>"
+        }
+      ]
+    }
+  ]
+}

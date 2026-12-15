@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="1200" height="540" fill="#fff"/>
+<rect x="72.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="183.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Segunda</text>
+<rect x="298.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="409.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Terça</text>
+<rect x="524.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="635.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Quarta</text>
+<rect x="750.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="861.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Quinta</text>
+<rect x="976.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="1087.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Sexta</text>
+<text x="60" y="86.2" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">07:00</text>
+<rect x="72.0" y="42.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="42.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="42.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="42.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="42.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="168.5" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">11:00</text>
+<rect x="72.0" y="124.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="124.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="124.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="124.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="124.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="250.8" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">18:00</text>
+<rect x="72.0" y="206.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="206.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="206.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="206.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="206.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="333.2" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">19:00</text>
+<rect x="72.0" y="289.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="289.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="289.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="289.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="289.0" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="415.5" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">20:00</text>
+<rect x="72.0" y="371.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="371.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="371.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="371.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="371.3" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="497.8" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">21:00</text>
+<rect x="72.0" y="453.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="453.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="453.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="453.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="453.7" width="222.0" height="78.3" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="206.7" width="222.0" height="160.7" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="762.0" y="269.5" fill="#085041" font-size="15" font-weight="700">Infância e</text>
+<text x="762.0" y="286.5" fill="#085041" font-size="15" font-weight="700">Desenvolvimento</text>
+<text x="762.0" y="303.5" fill="#085041" font-size="15" font-weight="700">(ACCE5)</text>
+<text x="762.0" y="321.5" fill="#0F6E56" font-size="11">Sala 04 · Prof. Pedagogia 3</text>
+<rect x="976.0" y="371.3" width="222.0" height="160.7" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="988.0" y="434.2" fill="#085041" font-size="15" font-weight="700">Infância e</text>
+<text x="988.0" y="451.2" fill="#085041" font-size="15" font-weight="700">Desenvolvimento</text>
+<text x="988.0" y="468.2" fill="#085041" font-size="15" font-weight="700">(ACCE5)</text>
+<text x="988.0" y="486.2" fill="#0F6E56" font-size="11">Sala 04 · Prof. Pedagogia 3</text>
+<rect x="524.0" y="289.0" width="222.0" height="160.7" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="536.0" y="360.3" fill="#085041" font-size="15" font-weight="700">Corpo e Movimento</text>
+<text x="536.0" y="377.3" fill="#085041" font-size="15" font-weight="700">(ACCE6)</text>
+<text x="536.0" y="395.3" fill="#0F6E56" font-size="11">Sala 04 · Prof. Educação Física</text>
+<rect x="298.0" y="206.7" width="222.0" height="78.3" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="310.0" y="244.3" fill="#085041" font-size="13" font-weight="700">Corpo e Movimento (ACCE6)</text>
+<text x="310.0" y="260.3" fill="#0F6E56" font-size="11">Sala 04 · Prof. Educação Física</text>
+<rect x="72.0" y="206.7" width="222.0" height="160.7" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="84.0" y="278.0" fill="#085041" font-size="15" font-weight="700">Filosofia da Educação</text>
+<text x="84.0" y="295.0" fill="#085041" font-size="15" font-weight="700">II (ACCE7)</text>
+<text x="84.0" y="313.0" fill="#0F6E56" font-size="11">Sala 04 · Prof. Filosofia</text>
+<rect x="750.0" y="371.3" width="222.0" height="160.7" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="762.0" y="442.7" fill="#085041" font-size="15" font-weight="700">Linguística e</text>
+<text x="762.0" y="459.7" fill="#085041" font-size="15" font-weight="700">Alfabetização (ACCE8)</text>
+<text x="762.0" y="477.7" fill="#0F6E56" font-size="11">Sala 04 · Prof. Pedagogia 3</text>
+<rect x="976.0" y="206.7" width="222.0" height="160.7" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="988.0" y="278.0" fill="#085041" font-size="15" font-weight="700">Linguística e</text>
+<text x="988.0" y="295.0" fill="#085041" font-size="15" font-weight="700">Alfabetização (ACCE8)</text>
+<text x="988.0" y="313.0" fill="#0F6E56" font-size="11">Sala 04 · Prof. Pedagogia 3</text>
+<rect x="524.0" y="206.7" width="222.0" height="78.3" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="536.0" y="236.8" fill="#085041" font-size="13" font-weight="700">Planejamento Extensionista</text>
+<text x="536.0" y="251.8" fill="#085041" font-size="13" font-weight="700">(AAE2)</text>
+<text x="536.0" y="267.8" fill="#0F6E56" font-size="11">Sala 04 · Prof. Pedagogia 2</text>
+<rect x="524.0" y="453.7" width="222.0" height="78.3" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="536.0" y="483.8" fill="#085041" font-size="13" font-weight="700">Educação em Direitos</text>
+<text x="536.0" y="498.8" fill="#085041" font-size="13" font-weight="700">Humanos (EFG4)</text>
+<text x="536.0" y="514.8" fill="#0F6E56" font-size="11">Sala 04 · Prof. Pedagogia 3</text>
+<rect x="298.0" y="289.0" width="222.0" height="160.7" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="310.0" y="360.3" fill="#085041" font-size="15" font-weight="700">Sociologia da Educação</text>
+<text x="310.0" y="377.3" fill="#085041" font-size="15" font-weight="700">(EFG5)</text>
+<text x="310.0" y="395.3" fill="#0F6E56" font-size="11">Sala 04 · Prof. Sociologia</text>
+<rect x="72.0" y="371.3" width="222.0" height="160.7" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="84.0" y="434.2" fill="#085041" font-size="15" font-weight="700">Política e Organização</text>
+<text x="84.0" y="451.2" fill="#085041" font-size="15" font-weight="700">da Educação Nacional</text>
+<text x="84.0" y="468.2" fill="#085041" font-size="15" font-weight="700">(EFG6)</text>
+<text x="84.0" y="486.2" fill="#0F6E56" font-size="11">Sala 04 · Prof. Pedagogia 2</text>
+<rect x="298.0" y="453.7" width="222.0" height="78.3" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="310.0" y="483.8" fill="#085041" font-size="13" font-weight="700">Política e Organização da</text>
+<text x="310.0" y="498.8" fill="#085041" font-size="13" font-weight="700">Educação Nacional (EFG6)</text>
+<text x="310.0" y="514.8" fill="#0F6E56" font-size="11">Sala 04 · Prof. Pedagogia 2</text>
+<rect x="72.0" y="42.0" width="222.0" height="78.3" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="84.0" y="72.2" fill="#085041" font-size="13" font-weight="700">Planejamento Extensionista</text>
+<text x="84.0" y="87.2" fill="#085041" font-size="13" font-weight="700">(AAE2) - prática</text>
+<text x="84.0" y="103.2" fill="#0F6E56" font-size="11">Sala Práticas · Prof. Pedagogia 2</text>
+<rect x="524.0" y="124.3" width="222.0" height="78.3" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="536.0" y="154.5" fill="#085041" font-size="13" font-weight="700">Educação em Direitos</text>
+<text x="536.0" y="169.5" fill="#085041" font-size="13" font-weight="700">Humanos (EFG4) - prática</text>
+<text x="536.0" y="185.5" fill="#0F6E56" font-size="11">Sala Práticas · Prof. Pedagogia 3</text>
+</svg>

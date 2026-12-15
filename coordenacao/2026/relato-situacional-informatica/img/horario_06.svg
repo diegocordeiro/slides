@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect width="1200" height="540" fill="#fff"/>
+<rect x="72.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="183.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Segunda</text>
+<rect x="298.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="409.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Terça</text>
+<rect x="524.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="635.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Quarta</text>
+<rect x="750.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="861.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Quinta</text>
+<rect x="976.0" y="4" width="222.0" height="30" rx="6" fill="#14342B"/><text x="1087.0" y="23.0" fill="#fff" font-size="15" font-weight="700" text-anchor="middle">Sexta</text>
+<text x="60" y="67.5" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">07:00</text>
+<rect x="72.0" y="42.0" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="42.0" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="42.0" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="42.0" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="42.0" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="112.4" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">08:00</text>
+<rect x="72.0" y="86.9" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="86.9" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="86.9" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="86.9" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="86.9" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="157.3" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">09:00</text>
+<rect x="72.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="202.2" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">10:00</text>
+<rect x="72.0" y="176.7" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="176.7" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="176.7" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="176.7" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="176.7" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="247.1" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">11:00</text>
+<rect x="72.0" y="221.6" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="221.6" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="221.6" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="221.6" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="221.6" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="292.0" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">12:00</text>
+<rect x="72.0" y="266.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<rect x="298.0" y="266.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<rect x="524.0" y="266.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<rect x="750.0" y="266.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<rect x="976.0" y="266.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<text x="60" y="336.9" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">13:00</text>
+<rect x="72.0" y="311.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<rect x="298.0" y="311.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<rect x="524.0" y="311.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<rect x="750.0" y="311.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<rect x="976.0" y="311.5" width="222.0" height="40.9" rx="6" fill="#EEF2F0" stroke="#E2E8E5"/>
+<text x="60" y="381.8" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">14:00</text>
+<rect x="72.0" y="356.4" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="356.4" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="356.4" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="356.4" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="356.4" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="426.7" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">15:00</text>
+<rect x="72.0" y="401.3" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="401.3" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="401.3" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="401.3" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="401.3" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="471.6" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">16:00</text>
+<rect x="72.0" y="446.2" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="446.2" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="446.2" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="446.2" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="446.2" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="60" y="516.5" fill="#41524C" font-size="13" font-weight="600" text-anchor="end">17:00</text>
+<rect x="72.0" y="491.1" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="298.0" y="491.1" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="524.0" y="491.1" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="750.0" y="491.1" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<rect x="976.0" y="491.1" width="222.0" height="40.9" rx="6" fill="#F8FAF9" stroke="#E2E8E5"/>
+<text x="635.0" y="314.5" fill="#94A3B8" font-size="14" text-anchor="middle" font-style="italic">intervalo</text>
+<rect x="750.0" y="176.7" width="222.0" height="85.8" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="762.0" y="219.1" fill="#374151" font-size="15" font-weight="700">Matemática I</text>
+<text x="762.0" y="237.1" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Matemática 2</text>
+<rect x="298.0" y="401.3" width="222.0" height="85.8" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="310.0" y="443.7" fill="#374151" font-size="15" font-weight="700">Matemática I</text>
+<text x="310.0" y="461.7" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Matemática 2</text>
+<rect x="298.0" y="176.7" width="222.0" height="85.8" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="310.0" y="219.1" fill="#374151" font-size="15" font-weight="700">Língua Portuguesa I</text>
+<text x="310.0" y="237.1" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Língua Portuguesa </text>
+<rect x="72.0" y="42.0" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="84.0" y="60.5" fill="#374151" font-size="12" font-weight="700">Língua Portuguesa I</text>
+<text x="84.0" y="75.5" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Língua Portuguesa </text>
+<rect x="72.0" y="176.7" width="222.0" height="85.8" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="84.0" y="219.1" fill="#374151" font-size="15" font-weight="700">Química I</text>
+<text x="84.0" y="237.1" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Química</text>
+<rect x="524.0" y="86.9" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="536.0" y="105.4" fill="#374151" font-size="12" font-weight="700">Filosofia I</text>
+<text x="536.0" y="120.4" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Filosofia</text>
+<rect x="298.0" y="42.0" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="310.0" y="60.5" fill="#374151" font-size="12" font-weight="700">Arte/Música</text>
+<text x="310.0" y="75.5" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Música</text>
+<rect x="72.0" y="86.9" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="84.0" y="105.4" fill="#374151" font-size="12" font-weight="700">Sociologia I</text>
+<text x="84.0" y="120.4" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Sociologia</text>
+<rect x="298.0" y="491.1" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="310.0" y="509.5" fill="#374151" font-size="12" font-weight="700">Educação Física I</text>
+<text x="310.0" y="524.5" fill="#9CA3AF" font-size="11">Quadra · Prof. Educação Física</text>
+<rect x="750.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="762.0" y="150.3" fill="#374151" font-size="12" font-weight="700">História I</text>
+<text x="762.0" y="165.3" fill="#9CA3AF" font-size="11">Sala 05 · Prof. História</text>
+<rect x="72.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="84.0" y="150.3" fill="#374151" font-size="12" font-weight="700">Física I</text>
+<text x="84.0" y="165.3" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Física 1</text>
+<rect x="750.0" y="356.4" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="762.0" y="374.8" fill="#374151" font-size="12" font-weight="700">Biologia I</text>
+<text x="762.0" y="389.8" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Biologia 1</text>
+<rect x="298.0" y="356.4" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="310.0" y="374.8" fill="#374151" font-size="12" font-weight="700">Geografia I</text>
+<text x="310.0" y="389.8" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Geografia</text>
+<rect x="524.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#F1F5F3" stroke="#9CA3AF" stroke-width="1"/>
+<text x="536.0" y="150.3" fill="#374151" font-size="12" font-weight="700">Espanhol I</text>
+<text x="536.0" y="165.3" fill="#9CA3AF" font-size="11">Sala 05 · Prof. Espanhol</text>
+<rect x="976.0" y="42.0" width="222.0" height="85.8" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="988.0" y="75.9" fill="#085041" font-size="15" font-weight="700">Meio Ambiente e</text>
+<text x="988.0" y="92.9" fill="#085041" font-size="15" font-weight="700">Sociedade</text>
+<text x="988.0" y="110.9" fill="#0F6E56" font-size="11">Sala 05 · Prof. Biologia 2</text>
+<rect x="750.0" y="401.3" width="222.0" height="85.8" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="2"/>
+<rect x="750.0" y="401.3" width="6" height="85.8" rx="3" fill="#0F6E56"/>
+<text x="762.0" y="435.2" fill="#085041" font-size="15" font-weight="700">Informática Aplicada</text>
+<text x="762.0" y="452.2" fill="#085041" font-size="15" font-weight="700">às Ciências Ambientais</text>
+<text x="762.0" y="470.2" fill="#0F6E56" font-size="11">Lab. Inf. 01 · Prof. Informática 4</text>
+<rect x="976.0" y="131.8" width="222.0" height="40.9" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="988.0" y="150.3" fill="#085041" font-size="12" font-weight="700">Empreendedorismo</text>
+<text x="988.0" y="165.3" fill="#0F6E56" font-size="11">Sala 05 · Prof. Administração 3</text>
+<rect x="524.0" y="176.7" width="222.0" height="85.8" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="536.0" y="219.1" fill="#085041" font-size="15" font-weight="700">Ciência Ambiental</text>
+<text x="536.0" y="237.1" fill="#0F6E56" font-size="11">Sala 05 · Prof. Meio Ambiente</text>
+<rect x="298.0" y="86.9" width="222.0" height="85.8" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="310.0" y="120.8" fill="#085041" font-size="15" font-weight="700">Saúde e Segurança no</text>
+<text x="310.0" y="137.8" fill="#085041" font-size="15" font-weight="700">Trabalho</text>
+<text x="310.0" y="155.8" fill="#0F6E56" font-size="11">Sala 05 · Prof. Física 2</text>
+<rect x="750.0" y="42.0" width="222.0" height="85.8" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="762.0" y="84.4" fill="#085041" font-size="15" font-weight="700">Educação Ambiental</text>
+<text x="762.0" y="102.4" fill="#0F6E56" font-size="11">Sala 05 · Prof. Geografia</text>
+<rect x="976.0" y="176.7" width="222.0" height="85.8" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="988.0" y="210.6" fill="#085041" font-size="15" font-weight="700">Solos e Recuperação de</text>
+<text x="988.0" y="227.6" fill="#085041" font-size="15" font-weight="700">Áreas Degradadas</text>
+<text x="988.0" y="245.6" fill="#0F6E56" font-size="11">Sala 05 · Prof. Meio Ambiente</text>
+<rect x="524.0" y="42.0" width="222.0" height="40.9" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="536.0" y="60.5" fill="#085041" font-size="12" font-weight="700">Áreas Protegidas</text>
+<text x="536.0" y="75.5" fill="#0F6E56" font-size="11">Sala 05 · Prof. Geografia</text>
+</svg>
