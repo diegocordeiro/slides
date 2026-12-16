@@ -9,7 +9,7 @@
     "cronometro_min": 25,
     "rodape": "<strong>CPA Central · IFPI</strong> · Reunião com a CPA Local · Campus Barras · 16/12/2026 · 14h",
     "numerar": true,
-    "mostrar_pdf": false,
+    "mostrar_pdf": true,
     "lang": "pt-BR"
   },
   "tema": {
