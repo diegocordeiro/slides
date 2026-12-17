@@ -57,7 +57,7 @@
     {
       "layout": "capa",
       "rotulo": "Informática Aplicada · Aula 07",
-      "titulo": "Google Documentos:<br>textos na nuvem",
+      "titulo": "Google Documentos<br>",
       "subtitulos": [
         "Professor Diego Cordeiro de Oliveira"
       ],
@@ -1596,27 +1596,11 @@
         [
           {
             "tipo": "html",
-            "html": "<div class=\"card vd grow ativ\"><div class=\"tag-tempo\">Atividade avaliativa</div><h3 class=\"ativ-tit\">Entregue o trabalho “Artrópodes” formatado e compartilhado.</h3><p>Use a <strong>sua</strong> Conta do Google e siga a lista ao lado. No final, compartilhe com o professor:</p><p class=\"mail-prof\">diego.cordeiro@ifpi.edu.br</p><p class=\"dica\">Dica: confira tudo em Arquivo &gt; Configuração da página e no histórico de versões.</p><p class=\"dica\"><b><span class=\"mk\" style=\"\">Encaminhe a versão em PDF no SUAP na atividade disponibilizada pelo professor.</span></b></p></div>"
-          }
-        ],
-        [
-          {
-            "tipo": "card",
-            "crescer": true,
-            "titulo": "Lista de verificação",
-            "itens": [
-              "Documento “<strong>Artrópodes – Seu nome</strong>” com o texto completo.",
-              "Página A4, margens <strong>3/2/3/2 cm</strong>, formato Páginas.",
-              "Arial ou Times <strong>12</strong>, justificado, entrelinhas <strong>1,5</strong>, recuo <strong>1,25 cm</strong>.",
-              "Uma <strong>citação longa</strong> formatada (recuo 4 cm, fonte menor, simples).",
-              "Uma <strong>imagem</strong> centralizada, com legenda e fonte.",
-              "Um parágrafo ditado por <strong>voz</strong>.",
-              "Compartilhado com <strong>diego.cordeiro@ifpi.edu.br</strong> como <strong>Comentador</strong>."
-            ]
+            "html": "<div class=\"card vd grow ativ\"><div class=\"tag-tempo\">Atividade avaliativa</div><h3 class=\"ativ-tit\">Entregue o trabalho Solicitado no suap formatado.</h3><p>Use a <strong>sua</strong> Conta do Google e siga a lista ao lado.&nbsp;</p><p class=\"dica\">Dica: confira tudo em Arquivo &gt; Configuração da página e no histórico de versões.</p><p class=\"dica\"><b><span class=\"mk\" style=\"\">Encaminhe a versão em PDF no SUAP na atividade disponibilizada pelo professor.</span></b></p></div>"
           }
         ]
       ],
-      "proporcao": "1fr 1.15fr",
+      "proporcao": "1fr",
       "notas": "<strong>~30 min.</strong> Recolher os links. Na próxima aula, o professor devolve comentários e sugestões no próprio documento."
     },
     {
